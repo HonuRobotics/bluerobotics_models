@@ -40,6 +40,7 @@
         ),
         frames=dict(
             imu=dict(xyz='0 0 0', rpy='0 0 0'),
+            gps=dict(xyz='-0.20 0 0.15', rpy='0 0 0'),
         ))}"/>
   </xacro:macro>
 

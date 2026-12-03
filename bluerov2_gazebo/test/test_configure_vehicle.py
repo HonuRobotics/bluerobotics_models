@@ -84,7 +84,7 @@ def test_custom_config_flows_to_every_artifact(tmp_path):
     assert 'dvl' in urdf_links and 'camera' not in urdf_links
     model = ET.parse(out / 'model.sdf').getroot()
     sensors = {sensor.get('name') for sensor in model.iter('sensor')}
-    assert sensors == {'dvl'}
+    assert sensors == {'dvl', 'imu', 'magnetometer', 'bar30'}
     # The DVL backend rides along exactly when a DVL is fitted.
     assert [p for p in model.iter('plugin')
             if p.get('filename') == 'gz-sim-dvl-system']

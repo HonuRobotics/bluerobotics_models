@@ -95,7 +95,9 @@ def test_custom_config_flows_to_every_artifact(tmp_path):
     out = configure(config, tmp_path / 'v')
     urdf_links = links(out / 'blueboat.urdf')
     assert 'mast' in urdf_links and 'ping' not in urdf_links
-    assert not list(ET.parse(out / 'model.sdf').getroot().iter('sensor'))
+    # Only what the boat carries on board is left.
+    sensors = {s.get('name') for s in ET.parse(out / 'model.sdf').getroot().iter('sensor')}
+    assert sensors == {'imu', 'magnetometer', 'gps'}
     bridge = yaml.safe_load((out / 'ros_gz_bridge.yaml').read_text())
     topics = {e['ros_topic_name'] for e in bridge}
     assert '/blueboat/ping/range' not in topics

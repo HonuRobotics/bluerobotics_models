@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<!--
+  The sensors every Blue Robotics vehicle carries on board, for the Gazebo
+  models: the Navigator flight controller's IMU and compass, the BlueBoat's
+  GPS and the BlueROV2's Bar30 depth sensor. Stock equipment, so they are
+  always there, not parts a config fits. Included by each vehicle's
+  model.sdf.xacro, which gives the frame each one sits at: a frame of the
+  chassis part, so the URDF and TF carry it.
+
+  Each macro emits a massless link at the frame, fixed to the root link,
+  holding the sensors. Topics are <ns>/imu, <ns>/mag, <ns>/gps/fix and
+  <ns>/pressure; the bridge entries are bluerobotics_parts.topics.ONBOARD.
+  The world needs the matching systems: gz-sim-imu-system,
+  gz-sim-magnetometer-system, gz-sim-navsat-system (and spherical
+  coordinates) and gz-maritime-water-pressure-system.
+-->
+<robot xmlns:xacro="http://ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema">
+
+  <xacro:macro name="onboard_link" params="name base frame **sensors">
+    <link name="${name}">
+      <pose relative_to="${frame}">0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>1e-5</mass>
+        <inertia>
+          <ixx>1e-8</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1e-8</iyy><iyz>0</iyz><izz>1e-8</izz>
+        </inertia>
+      </inertial>
+      <xacro:insert_block name="sensors"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent>${base}</parent>
+      <child>${name}</child>
+    </joint>
+  </xacro:macro>
+
+  <!-- Navigator: its IMU at 100 Hz and its compass at 50 Hz, at the
+       chassis's imu frame. Consumer MEMS noise, the values PX4 simulates. -->
+  <xacro:macro name="navigator_sensors" params="ns base">
+    <xacro:onboard_link name="navigator" base="${base}" frame="${base}_imu">
+      <sensors>
+        <sensor name="imu" type="imu">
+          <frame_id>${ns}/${base}_imu</frame_id>
+          <topic>${ns}/imu</topic>
+          <always_on>1</always_on>
+          <update_rate>100</update_rate>
+          <imu>
+            <angular_velocity>
+              <x><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></x>
+              <y><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></y>
+              <z><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></x>
+              <y><noise type="gaussian"><mean>0</mean><stddev>0.00637</stddev></noise></y>
+              <z><noise type="gaussian"><mean>0</mean><stddev>0.00686</stddev></noise></z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
+        <sensor name="magnetometer" type="magnetometer">
+          <frame_id>${ns}/${base}_imu</frame_id>
+          <topic>${ns}/mag</topic>
+          <always_on>1</always_on>
+          <update_rate>50</update_rate>
+          <!-- 0.1 mG, PX4's figure, written in tesla: a ROS MagneticField is
+               in tesla, so the world's magnetometer system must set
+               use_units_gauss to false, as gz-maritime's worlds do. -->
+          <magnetometer>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.00000001</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.00000001</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.00000001</stddev></noise></z>
+          </magnetometer>
+        </sensor>
+      </sensors>
+    </xacro:onboard_link>
+  </xacro:macro>
+
+  <!-- The BlueBoat's GPS, at the chassis's gps frame: 5 Hz, the rate
+       ArduRover asks of it, 1.5 m across and 3 m up, no RTK. gz-sensors
+       adds the horizontal noise to the latitude and longitude, so it is in
+       degrees: 1.5 m is 0.0000135 degrees. -->
+  <xacro:macro name="gps_sensor" params="ns base">
+    <xacro:onboard_link name="gps" base="${base}" frame="${base}_gps">
+      <sensors>
+        <sensor name="gps" type="navsat">
+          <frame_id>${ns}/${base}_gps</frame_id>
+          <topic>${ns}/gps/fix</topic>
+          <always_on>1</always_on>
+          <update_rate>5</update_rate>
+          <navsat>
+            <position_sensing>
+              <horizontal><noise type="gaussian"><mean>0</mean><stddev>0.0000135</stddev></noise></horizontal>
+              <vertical><noise type="gaussian"><mean>0</mean><stddev>3.0</stddev></noise></vertical>
+            </position_sensing>
+            <velocity_sensing>
+              <horizontal><noise type="gaussian"><mean>0</mean><stddev>0.05</stddev></noise></horizontal>
+              <vertical><noise type="gaussian"><mean>0</mean><stddev>0.05</stddev></noise></vertical>
+            </velocity_sensing>
+          </navsat>
+        </sensor>
+      </sensors>
+    </xacro:onboard_link>
+  </xacro:macro>
+
+  <!-- The BlueROV2's Bar30, at the chassis's bar30 frame: the absolute
+       water pressure, 0.2 mbar of noise (2 mm of depth), which is what
+       ArduSub holds depth with. -->
+  <xacro:macro name="bar30_sensor" params="ns base">
+    <xacro:onboard_link name="bar30" base="${base}" frame="${base}_bar30">
+      <sensors>
+        <sensor name="bar30" type="custom" gz:type="water_pressure">
+          <frame_id>${ns}/${base}_bar30</frame_id>
+          <topic>${ns}/pressure</topic>
+          <always_on>1</always_on>
+          <update_rate>20</update_rate>
+          <gz:water_pressure>
+            <noise type="gaussian"><mean>0</mean><stddev>20</stddev></noise>
+          </gz:water_pressure>
+        </sensor>
+      </sensors>
+    </xacro:onboard_link>
+  </xacro:macro>
+
+</robot>

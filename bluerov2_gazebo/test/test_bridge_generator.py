@@ -26,7 +26,9 @@ _spec = importlib.util.spec_from_file_location('bridge_gen', _SCRIPT)
 bridge_gen = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bridge_gen)
 
-ALWAYS = {'/clock', '/bluerov2/joint_states'}
+# The clock, the joint states and what the vehicle carries on board.
+ONBOARD = {'/bluerov2/imu', '/bluerov2/mag', '/bluerov2/pressure'}
+ALWAYS = {'/clock', '/bluerov2/joint_states'} | ONBOARD
 PROPS = [('t200_prop_ccw', 'thruster_1'), ('t200_prop_cw', 'thruster_3')]
 
 
@@ -37,8 +39,12 @@ def entries_for(cfg, instances):
 
 
 def test_only_clock_and_joint_states_without_parts():
-    """Nothing is hardcoded: with no parts only /clock and the joint states remain."""
-    assert set(entries_for({}, [])) == ALWAYS
+    """No part is hardcoded: with none, the clock, the joint states and the on board sensors."""
+    entries = entries_for({}, [])
+    assert set(entries) == ALWAYS
+    for topic in ONBOARD:
+        assert entries[topic]['direction'] == 'GZ_TO_ROS' and entries[topic]['lazy']
+    assert entries['/bluerov2/pressure']['ros_type_name'] == 'sensor_msgs/msg/FluidPressure'
 
 
 def test_propellers_bridge_their_thrust_command():

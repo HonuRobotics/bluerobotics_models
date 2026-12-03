@@ -19,6 +19,7 @@
   <!-- The assembly dispatcher, run here with Gazebo side emitters. -->
   <xacro:include filename="$(find bluerobotics_parts)/urdf/assembly.xacro"/>
   <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_sonar.xacro"/>
+  <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_onboard_sensors.xacro"/>
 
   <xacro:arg name="config_file"
              default="$(find bluerov2_description)/config/bluerov2.yaml"/>
@@ -494,6 +495,10 @@
       <mQabsQ>-3.992</mQabsQ>
       <nRabsR>-2.11</nRabsR>
     </plugin>
+
+    <!-- On board, always: the Navigator's IMU and compass, and the Bar30. -->
+    <xacro:navigator_sensors ns="${topic_ns}" base="${base_name}"/>
+    <xacro:bar30_sensor ns="${topic_ns}" base="${base_name}"/>
 
     <!-- Thrusters, sensors and claw controllers: one per matching part
          the assembly resolves to. No manifest: that lives in the merged

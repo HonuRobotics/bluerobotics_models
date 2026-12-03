@@ -120,6 +120,10 @@ def plugins(root, filename):
     return [p for p in root.iter('plugin') if p.get('filename') == filename]
 
 
+# The sensors the boat always carries (bluerobotics_parts' gz_onboard_sensors.xacro).
+ONBOARD = {'imu', 'magnetometer', 'gps'}
+
+
 def test_model_generation_follows_config():
     """Plugin and sensor counts track the config; no xacro residue."""
     root, text = xacro(MODEL_XACRO, FULL_CONFIG)
@@ -134,7 +138,8 @@ def test_model_generation_follows_config():
         {f'{n}_joint' for n in props}
     assert len(plugins(root, 'gz-maritime-hydrodynamics-system')) == 1
     assert not plugins(root, 'gz-sim-hydrodynamics-system')
-    sensors = list(root.iter('sensor'))
+    assert {s.get('name') for s in root.iter('sensor')} >= ONBOARD
+    sensors = [s for s in root.iter('sensor') if s.get('name') not in ONBOARD]
     assert {s.get('type') for s in sensors} == {'gpu_lidar', 'custom'}
     # The Ping2's lidar, and gz_sonar's sensors: one per sidescan side and
     # the profiler.
@@ -143,7 +148,8 @@ def test_model_generation_follows_config():
                          for s in sensors if s.get('type') == 'custom')
     assert sonar_types == ['profiling_sonar', 'sidescan_sonar', 'sidescan_sonar']
     empty_root, _ = xacro(MODEL_XACRO, NO_SENSOR_CONFIG)
-    assert not list(empty_root.iter('sensor')), 'emptying the Ping slot removes the sensor'
+    assert {s.get('name') for s in empty_root.iter('sensor')} == ONBOARD, \
+        'emptying the Ping slot removes the sensor'
     assert len(plugins(empty_root, 'gz-maritime-thruster-system')) == 2
 
 
@@ -175,7 +181,7 @@ def test_sensors_follow_their_part_frame():
     sensor_links = [li for li in root.iter('link') if li.get('name') == 'ping_sensor']
     assert len(sensor_links) == 1
     assert sensor_links[0].find('pose').get('relative_to') == 'ping_beam'
-    sensor = next(root.iter('sensor'))
+    sensor = sensor_links[0].find('sensor')
     assert sensor.find('frame_id').text == 'blueboat/ping_beam'
 
 

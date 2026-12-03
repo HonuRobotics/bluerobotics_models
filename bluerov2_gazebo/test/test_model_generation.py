@@ -116,11 +116,14 @@ def test_model_generation_follows_config():
     # gz-maritime's Hydrodynamics, which damps against the ocean current.
     assert len(plugins(root, 'gz-maritime-hydrodynamics-system')) == 1
     assert not plugins(root, 'gz-sim-hydrodynamics-system')
-    by_type = {s.get('type') for s in root.iter('sensor')}
+    # What the vehicle always carries (bluerobotics_parts' gz_onboard_sensors.xacro).
+    onboard = {'imu', 'magnetometer', 'bar30'}
+    assert {s.get('name') for s in root.iter('sensor')} >= onboard
+    by_type = {s.get('type') for s in root.iter('sensor') if s.get('name') not in onboard}
     assert by_type == {'camera', 'rgbd_camera', 'gpu_lidar', 'custom'}
     root, _ = gen_model(kit_config_text())
     assert len(plugins(root, 'gz-maritime-thruster-system')) == 6
-    assert {s.get('type') for s in root.iter('sensor')} == {'camera'}
+    assert {s.get('name') for s in root.iter('sensor')} == onboard | {'camera'}
 
 
 def test_thrusters_follow_the_propeller_parts():
