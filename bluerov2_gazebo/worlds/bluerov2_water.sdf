@@ -34,6 +34,16 @@
       <render_engine>ogre2</render_engine>
     </plugin>
 
+    <!-- The on board sensors: the Navigator's IMU and its compass, which
+         reads in tesla. -->
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-magnetometer-system"
+            name="gz::sim::systems::Magnetometer">
+      <use_units_gauss>false</use_units_gauss>
+      <use_earth_frame_ned>false</use_earth_frame_ned>
+    </plugin>
+
     <!-- Graded buoyancy: seawater (1025) below z=0, air above, so the vehicle
          has a real free surface (and can share a world with surface vessels).
          Displacement comes from the model's dedicated buoyancy_displacement

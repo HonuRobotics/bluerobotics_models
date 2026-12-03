@@ -25,11 +25,12 @@ Each has noise.
 | ROS Topic | Description | Message type |
 |---|---|---|
 | `/<name>/imu` | The Navigator's IMU, 100 Hz, in `<name>/base_link_imu` | [sensor_msgs/msg/Imu](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/Imu.html) |
-| `/<name>/mag` | The Navigator's compass, 50 Hz, in tesla where the world's magnetometer system sets `use_units_gauss` to false, as gz-maritime's worlds do | [sensor_msgs/msg/MagneticField](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/MagneticField.html) |
+| `/<name>/mag` | The Navigator's compass, 50 Hz, in tesla where the world's magnetometer system sets `use_units_gauss` to false, as the worlds here and gz-maritime's do | [sensor_msgs/msg/MagneticField](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/MagneticField.html) |
 | `/<name>/gps/fix` | GPS, 5 Hz, about 1.5 m across and 3 m up, in `<name>/base_link_gps` | [sensor_msgs/msg/NavSatFix](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/NavSatFix.html) |
 
 The world needs `gz-sim-imu-system`, `gz-sim-magnetometer-system` and
-`gz-sim-navsat-system`, which gz-maritime's worlds run.
+`gz-sim-navsat-system`, which the worlds here and gz-maritime's run. The GPS
+also needs the world's `<spherical_coordinates>`.
 
 ### Echosounder
 
