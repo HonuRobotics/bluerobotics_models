@@ -215,6 +215,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../blueboat/sensors.html">Sensors</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../blueboat/sensors.html#available-sensors">Available sensors</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../blueboat/sensors.html#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../blueboat/sensors.html#on-board">On board</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../blueboat/sensors.html#echosounder">Echosounder</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../blueboat/sensors.html#sonars">Sonars</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="../blueboat/sensors.html#sonar-settings">Sonar settings</a></li>
@@ -252,6 +253,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Sensors</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#available-sensors">Available sensors</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#on-board">On board</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#camera">Camera</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#stereo-camera">Stereo camera</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#scanning-sonar">Scanning sonar</a></li>
@@ -532,27 +534,32 @@ live with the <a class="reference internal" href="actuators.html"><span class="s
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>exploreHD camera</p></td>
+<tr class="row-even"><td><p>IMU, compass, Bar30 depth sensor</p></td>
+<td><p>the vehicle itself</p></td>
+<td><p></p></td>
+<td><p>always</p></td>
+</tr>
+<tr class="row-odd"><td><p>exploreHD camera</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">explorehd_camera</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">camera</span></code></p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p>MarineSitu C3 stereo camera</p></td>
+<tr class="row-even"><td><p>MarineSitu C3 stereo camera</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">marinesitu_c3</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">camera</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p>Ping360 scanning sonar</p></td>
+<tr class="row-odd"><td><p>Ping360 scanning sonar</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ping360</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sonar</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p>A50 DVL</p></td>
+<tr class="row-even"><td><p>A50 DVL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dvl_a50</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dvl</span></code></p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-even"><td><p>Sonoptix ECHO imaging sonar</p></td>
+<tr class="row-odd"><td><p>Sonoptix ECHO imaging sonar</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">sonoptix_echo_multibeam</span></code></p></td>
 <td><p>free placed</p></td>
 <td><p>no (<code class="docutils literal notranslate"><span class="pre">bluerov2_sonar.yaml</span></code>)</p></td>
@@ -562,6 +569,40 @@ live with the <a class="reference internal" href="actuators.html"><span class="s
 </section>
 <section id="sensors-ros-api">
 <h2>Sensors ROS API<a class="headerlink" href="#sensors-ros-api" title="Link to this heading"></a></h2>
+<section id="on-board">
+<h3>On board<a class="headerlink" href="#on-board" title="Link to this heading"></a></h3>
+<p>The vehicle always carries these, as the real one does; they are not parts.
+Each has noise.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ROS Topic</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Message type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/imu</span></code></p></td>
+<td><p>The Navigator’s IMU, 100 Hz, in <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/base_link_imu</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/Imu.html">sensor_msgs/msg/Imu</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/mag</span></code></p></td>
+<td><p>The Navigator’s compass, 50 Hz, in tesla where the world’s magnetometer system sets <code class="docutils literal notranslate"><span class="pre">use_units_gauss</span></code> to false, as the worlds here and gz-maritime’s do</p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/MagneticField.html">sensor_msgs/msg/MagneticField</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/pressure</span></code></p></td>
+<td><p>The Bar30: absolute water pressure, 20 Hz, 0.2 mbar of noise, in <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/base_link_bar30</span></code>. Depth is (pressure - 101325) / (density x 9.8).</p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/FluidPressure.html">sensor_msgs/msg/FluidPressure</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The world needs <code class="docutils literal notranslate"><span class="pre">gz-sim-imu-system</span></code>, <code class="docutils literal notranslate"><span class="pre">gz-sim-magnetometer-system</span></code> and, for
+the Bar30, gz-maritime’s <code class="docutils literal notranslate"><span class="pre">gz-maritime-water-pressure-system</span></code>; without the
+last the pressure topic stays silent. The water, pool and playground worlds
+here run the first two. The SITL world runs the IMU system alone, so the
+compass topic is silent there.</p>
+<p>The IMU’s orientation is against the world’s east, north and up: a vehicle
+facing north reads a yaw of 90 degrees wherever it was spawned.</p>
+</section>
 <section id="camera">
 <h3>Camera<a class="headerlink" href="#camera" title="Link to this heading"></a></h3>
 <table class="docutils align-default">
@@ -631,6 +672,11 @@ live with the <a class="reference internal" href="actuators.html"><span class="s
 </section>
 <section id="dvl">
 <h3>DVL<a class="headerlink" href="#dvl" title="Link to this heading"></a></h3>
+<p>The DVL needs <code class="docutils literal notranslate"><span class="pre">gz-sim-dvl-system</span></code> in the world. The worlds of this repository do not load it, because it slows the simulation down as soon as a camera or a sonar runs, whether a DVL is fitted or not. Add it to the world you run a DVL in:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;plugin</span><span class="w"> </span><span class="na">filename=</span><span class="s">"gz-sim-dvl-system"</span>
+<span class="w">        </span><span class="na">name=</span><span class="s">"gz::sim::systems::DopplerVelocityLogSystem"</span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>ROS Topic</p></th>

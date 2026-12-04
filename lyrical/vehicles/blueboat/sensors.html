@@ -215,6 +215,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Sensors</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#available-sensors">Available sensors</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#on-board">On board</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#echosounder">Echosounder</a></li>
 <li class="toctree-l5"><a class="reference internal" href="#sonars">Sonars</a><ul>
 <li class="toctree-l6"><a class="reference internal" href="#sonar-settings">Sonar settings</a></li>
@@ -252,6 +253,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../bluerov2/sensors.html">Sensors</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../bluerov2/sensors.html#available-sensors">Available sensors</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../bluerov2/sensors.html#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../bluerov2/sensors.html#on-board">On board</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../bluerov2/sensors.html#camera">Camera</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../bluerov2/sensors.html#stereo-camera">Stereo camera</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../bluerov2/sensors.html#scanning-sonar">Scanning sonar</a></li>
@@ -530,17 +532,22 @@ sensors can be added following the
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Ping2 echosounder</p></td>
+<tr class="row-even"><td><p>IMU, compass, GPS</p></td>
+<td><p>the boat itself</p></td>
+<td><p></p></td>
+<td><p>always</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ping2 echosounder</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ping_singlebeam</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ping</span></code> (on the integration kit bracket, itself in the chassis <code class="docutils literal notranslate"><span class="pre">ping_mount</span></code> slot)</p></td>
 <td><p>no</p></td>
 </tr>
-<tr class="row-odd"><td><p>Omniscan 450 SS sidescan</p></td>
+<tr class="row-even"><td><p>Omniscan 450 SS sidescan</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">omniscan_450_sidescan</span></code></p></td>
 <td><p>free placed</p></td>
 <td><p>no (<code class="docutils literal notranslate"><span class="pre">blueboat_sonar.yaml</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p>Surveyor 240-16 profiler</p></td>
+<tr class="row-odd"><td><p>Surveyor 240-16 profiler</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">surveyor_multibeam</span></code></p></td>
 <td><p>free placed</p></td>
 <td><p>no (<code class="docutils literal notranslate"><span class="pre">blueboat_sonar.yaml</span></code>)</p></td>
@@ -550,6 +557,40 @@ sensors can be added following the
 </section>
 <section id="sensors-ros-api">
 <h2>Sensors ROS API<a class="headerlink" href="#sensors-ros-api" title="Link to this heading"></a></h2>
+<section id="on-board">
+<h3>On board<a class="headerlink" href="#on-board" title="Link to this heading"></a></h3>
+<p>The vehicle always carries these, as the real one does; they are not parts.
+Each has noise.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ROS Topic</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Message type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/imu</span></code></p></td>
+<td><p>The Navigator’s IMU, 100 Hz, in <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/base_link_imu</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/Imu.html">sensor_msgs/msg/Imu</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/mag</span></code></p></td>
+<td><p>The Navigator’s compass, 50 Hz, in tesla where the world’s magnetometer system sets <code class="docutils literal notranslate"><span class="pre">use_units_gauss</span></code> to false, as the worlds here and gz-maritime’s do</p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/MagneticField.html">sensor_msgs/msg/MagneticField</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;name&gt;/gps/fix</span></code></p></td>
+<td><p>GPS, 5 Hz, about 1.5 m across and 3 m up, in <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;/base_link_gps</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/NavSatFix.html">sensor_msgs/msg/NavSatFix</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The world needs <code class="docutils literal notranslate"><span class="pre">gz-sim-imu-system</span></code>, <code class="docutils literal notranslate"><span class="pre">gz-sim-magnetometer-system</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gz-sim-navsat-system</span></code>, which the water and playground worlds here and
+gz-maritime’s run. The GPS also needs the world’s <code class="docutils literal notranslate"><span class="pre">&lt;spherical_coordinates&gt;</span></code>.
+The SITL world runs the IMU system alone, so the compass and the GPS topics
+are silent there.</p>
+<p>The IMU’s orientation is against the world’s east, north and up: a boat
+facing north reads a yaw of 90 degrees wherever it was spawned.</p>
+</section>
 <section id="echosounder">
 <h3>Echosounder<a class="headerlink" href="#echosounder" title="Link to this heading"></a></h3>
 <p>The Ping2 single beam echosounder is modeled as a one ray downward

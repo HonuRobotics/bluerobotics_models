@@ -10,11 +10,32 @@ sensors can be added following the
 
 | Sensor | Part | Slot | Fitted in the shipped config |
 |---|---|---|---|
+| IMU, compass, GPS | the boat itself | | always |
 | Ping2 echosounder | `ping_singlebeam` | `ping` (on the integration kit bracket, itself in the chassis `ping_mount` slot) | no |
 | Omniscan 450 SS sidescan | `omniscan_450_sidescan` | free placed | no (`blueboat_sonar.yaml`) |
 | Surveyor 240-16 profiler | `surveyor_multibeam` | free placed | no (`blueboat_sonar.yaml`) |
 
 ## Sensors ROS API
+
+### On board
+
+The vehicle always carries these, as the real one does; they are not parts.
+Each has noise.
+
+| ROS Topic | Description | Message type |
+|---|---|---|
+| `/<name>/imu` | The Navigator's IMU, 100 Hz, in `<name>/base_link_imu` | [sensor_msgs/msg/Imu](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/Imu.html) |
+| `/<name>/mag` | The Navigator's compass, 50 Hz, in tesla where the world's magnetometer system sets `use_units_gauss` to false, as the worlds here and gz-maritime's do | [sensor_msgs/msg/MagneticField](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/MagneticField.html) |
+| `/<name>/gps/fix` | GPS, 5 Hz, about 1.5 m across and 3 m up, in `<name>/base_link_gps` | [sensor_msgs/msg/NavSatFix](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/NavSatFix.html) |
+
+The world needs `gz-sim-imu-system`, `gz-sim-magnetometer-system` and
+`gz-sim-navsat-system`, which the water and playground worlds here and
+gz-maritime's run. The GPS also needs the world's `<spherical_coordinates>`.
+The SITL world runs the IMU system alone, so the compass and the GPS topics
+are silent there.
+
+The IMU's orientation is against the world's east, north and up: a boat
+facing north reads a yaw of 90 degrees wherever it was spawned.
 
 ### Echosounder
 
