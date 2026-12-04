@@ -35,7 +35,12 @@ Each has noise.
 
 The world needs `gz-sim-imu-system`, `gz-sim-magnetometer-system` and, for
 the Bar30, gz-maritime's `gz-maritime-water-pressure-system`; without the
-last the pressure topic stays silent.
+last the pressure topic stays silent. The water, pool and playground worlds
+here run the first two. The SITL world runs the IMU system alone, so the
+compass topic is silent there.
+
+The IMU's orientation is against the world's east, north and up: a vehicle
+facing north reads a yaw of 90 degrees wherever it was spawned.
 
 ### Camera
 

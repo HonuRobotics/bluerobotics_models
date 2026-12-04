@@ -153,6 +153,28 @@ def test_model_generation_follows_config():
     assert len(plugins(empty_root, 'gz-maritime-thruster-system')) == 2
 
 
+def test_the_onboard_sensors_sit_on_links_of_their_own_name():
+    """On <name>_onboard, clear of a part a config names gps or navigator."""
+    root, _ = xacro(MODEL_XACRO, FULL_CONFIG)
+    holders = {sensor.get('name'): link.get('name') for link in root.iter('link')
+               for sensor in link.findall('sensor') if sensor.get('name') in ONBOARD}
+    assert holders == {'imu': 'navigator_onboard', 'magnetometer': 'navigator_onboard',
+                       'gps': 'gps_onboard'}
+    # The IMU's orientation is against the world, not the spawn pose.
+    imu = next(s for s in root.iter('sensor') if s.get('name') == 'imu')
+    assert imu.findtext('imu/orientation_reference_frame/localization') == 'ENU'
+
+
+def test_the_worlds_run_what_the_onboard_sensors_need():
+    """The IMU, compass and GPS systems, and where the world is."""
+    for world in ('blueboat_water.sdf', 'blueboat_playground.sdf'):
+        w = ET.parse(GZ_SHARE / 'worlds' / world).getroot().find('world')
+        loaded = {p.get('filename') for p in w.findall('plugin')}
+        needed = {'gz-sim-imu-system', 'gz-sim-magnetometer-system', 'gz-sim-navsat-system'}
+        assert needed <= loaded, f'{world}: {needed - loaded}'
+        assert w.find('spherical_coordinates/latitude_deg') is not None, world
+
+
 def test_thrusters_follow_the_propeller_parts():
     """One Thruster per propeller instance, on its joint, with the part's drive data."""
     root, _ = xacro(MODEL_XACRO, KIT_CONFIG)

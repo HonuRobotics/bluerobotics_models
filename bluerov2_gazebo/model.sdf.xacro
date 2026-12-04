@@ -374,6 +374,7 @@
        on (<enable>bluerov2::buoyancy_displacement</enable>), so the parts'
        own collisions are contact geometry and never displace. Solved here:
          fluid_density * volume = total_mass + net_buoyancy
+       (total_mass with the two on board sensor links counted in)
        with the box centroid on the declared CoB (cob_offset from the CoM
        or from the root link). total_mass / com come from the assembled
        URDF via generate_model.py. Fixed jointed: physics sees one body.
@@ -416,7 +417,10 @@
     </xacro:if>
     <xacro:property name="footprint"
       value="${[float(v) for v in str(buoyancy_cfg.get('footprint', '0.457 0.338')).split()]}"/>
-    <xacro:property name="displaced_volume" value="${(total_mass + net_buoyancy) / water_density}"/>
+    <!-- The Navigator's and the Bar30's links are the model's, not the
+         URDF's, so the assembled mass does not have them. -->
+    <xacro:property name="displaced_volume"
+      value="${(total_mass + 2 * onboard_link_mass + net_buoyancy) / water_density}"/>
     <xacro:property name="box_height" value="${displaced_volume / (footprint[0] * footprint[1])}"/>
     <xacro:property name="cob_target"
       value="${[(com[i] if cob_frame == 'com' else 0.0) + cob_offset[i] for i in [0, 1, 2]]}"/>

@@ -7,8 +7,9 @@
   model.sdf.xacro, which gives the frame each one sits at: a frame of the
   chassis part, so the URDF and TF carry it.
 
-  Each macro emits a massless link at the frame, fixed to the root link,
-  holding the sensors. Topics are <ns>/imu, <ns>/mag, <ns>/gps/fix and
+  Each macro emits a near massless link at the frame, fixed to the root
+  link, holding the sensors. The link is <name>_onboard, so that a part a
+  config names navigator, gps or bar30 does not meet it. Topics are <ns>/imu, <ns>/mag, <ns>/gps/fix and
   <ns>/pressure; the bridge entries are bluerobotics_parts.topics.ONBOARD.
   The world needs the matching systems: gz-sim-imu-system,
   gz-sim-magnetometer-system, gz-sim-navsat-system (and spherical
@@ -16,11 +17,15 @@
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema">
 
+  <!-- What each of these links weighs (kg). A vehicle that solves its
+       buoyancy from its mass counts them in (bluerov2_gazebo). -->
+  <xacro:property name="onboard_link_mass" value="1e-5"/>
+
   <xacro:macro name="onboard_link" params="name base frame **sensors">
-    <link name="${name}">
+    <link name="${name}_onboard">
       <pose relative_to="${frame}">0 0 0 0 0 0</pose>
       <inertial>
-        <mass>1e-5</mass>
+        <mass>${onboard_link_mass}</mass>
         <inertia>
           <ixx>1e-8</ixx><ixy>0</ixy><ixz>0</ixz>
           <iyy>1e-8</iyy><iyz>0</iyz><izz>1e-8</izz>
@@ -28,14 +33,17 @@
       </inertial>
       <xacro:insert_block name="sensors"/>
     </link>
-    <joint name="${name}_joint" type="fixed">
+    <joint name="${name}_onboard_joint" type="fixed">
       <parent>${base}</parent>
-      <child>${name}</child>
+      <child>${name}_onboard</child>
     </joint>
   </xacro:macro>
 
   <!-- Navigator: its IMU at 100 Hz and its compass at 50 Hz, at the
-       chassis's imu frame. Consumer MEMS noise, the values PX4 simulates. -->
+       chassis's imu frame. Consumer MEMS noise, the values PX4 simulates.
+       The IMU's orientation is against the world's east, north and up, not
+       against the pose the vehicle was spawned at: spawned facing north,
+       it reads a yaw of 90 degrees. -->
   <xacro:macro name="navigator_sensors" params="ns base">
     <xacro:onboard_link name="navigator" base="${base}" frame="${base}_imu">
       <sensors>
@@ -45,6 +53,9 @@
           <always_on>1</always_on>
           <update_rate>100</update_rate>
           <imu>
+            <orientation_reference_frame>
+              <localization>ENU</localization>
+            </orientation_reference_frame>
             <angular_velocity>
               <x><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></x>
               <y><noise type="gaussian"><mean>0</mean><stddev>0.0008726646</stddev></noise></y>

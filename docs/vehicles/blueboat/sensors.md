@@ -29,8 +29,13 @@ Each has noise.
 | `/<name>/gps/fix` | GPS, 5 Hz, about 1.5 m across and 3 m up, in `<name>/base_link_gps` | [sensor_msgs/msg/NavSatFix](https://docs.ros.org/en/rolling/p/sensor_msgs/interfaces/msg/NavSatFix.html) |
 
 The world needs `gz-sim-imu-system`, `gz-sim-magnetometer-system` and
-`gz-sim-navsat-system`, which the worlds here and gz-maritime's run. The GPS
-also needs the world's `<spherical_coordinates>`.
+`gz-sim-navsat-system`, which the water and playground worlds here and
+gz-maritime's run. The GPS also needs the world's `<spherical_coordinates>`.
+The SITL world runs the IMU system alone, so the compass and the GPS topics
+are silent there.
+
+The IMU's orientation is against the world's east, north and up: a boat
+facing north reads a yaw of 90 degrees wherever it was spawned.
 
 ### Echosounder
 

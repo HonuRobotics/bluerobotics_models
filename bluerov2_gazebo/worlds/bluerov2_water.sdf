@@ -10,6 +10,15 @@
 -->
 <sdf version="1.12" xmlns:gz="http://gazebosim.org/schema">
   <world name="bluerov2_water">
+    <!-- Where the world is, for the compass: Monterey Bay. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>36.693509</latitude_deg>
+      <longitude_deg>-121.936568</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
 
     <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>

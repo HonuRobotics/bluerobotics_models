@@ -126,6 +126,29 @@ def test_model_generation_follows_config():
     assert {s.get('name') for s in root.iter('sensor')} == onboard | {'camera'}
 
 
+def test_the_onboard_sensors_sit_on_links_of_their_own_name():
+    """On <name>_onboard, clear of a part a config names bar30 or navigator."""
+    root, _ = gen_model(FULL_CONFIG)
+    onboard = {'imu', 'magnetometer', 'bar30'}
+    holders = {sensor.get('name'): link.get('name') for link in root.iter('link')
+               for sensor in link.findall('sensor') if sensor.get('name') in onboard}
+    assert holders == {'imu': 'navigator_onboard', 'magnetometer': 'navigator_onboard',
+                       'bar30': 'bar30_onboard'}
+    # The IMU's orientation is against the world, not the spawn pose.
+    imu = next(s for s in root.iter('sensor') if s.get('name') == 'imu')
+    assert imu.findtext('imu/orientation_reference_frame/localization') == 'ENU'
+
+
+def test_the_worlds_run_what_the_onboard_sensors_need():
+    """The IMU and compass systems, and where the world is, which the compass asks for."""
+    for world in ('bluerov2_water.sdf', 'bluerov2_pool.sdf', 'bluerov2_playground.sdf'):
+        w = ET.parse(GZ_SHARE / 'worlds' / world).getroot().find('world')
+        loaded = {p.get('filename') for p in w.findall('plugin')}
+        needed = {'gz-sim-imu-system', 'gz-sim-magnetometer-system'}
+        assert needed <= loaded, f'{world}: {needed - loaded}'
+        assert w.find('spherical_coordinates/latitude_deg') is not None, world
+
+
 def test_thrusters_follow_the_propeller_parts():
     """One Thruster per propeller, on its joint, with balanced coefficients."""
     root, _ = gen_model(kit_config_text())
