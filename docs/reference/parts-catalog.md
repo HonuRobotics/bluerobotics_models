@@ -21,7 +21,7 @@ parts too: an assembly is a chassis plus whatever its slots carry.
 | `blueboat_ping_singlebeam_mount` | Ping2 integration kit bracket | [link](https://bluerobotics.com/store/boat/blueboat-accessories/blueboat-ping2-integration-kit/) | geometry; declares the `ping` slot |
 | `ping_singlebeam` | Ping2 echosounder | [link](https://bluerobotics.com/store/sonars/echosounders/ping-sonar-r2-rp/) | single beam range sensor at its `beam` frame |
 | `ping360` | Ping360 scanning sonar | [link](https://bluerobotics.com/store/sonars/imaging-sonars/ping360-sonar-r1-rp/) | planar scanning sensor |
-| `dvl_a50` | Water Linked DVL A50 | [link](https://bluerobotics.com/store/the-reef/dvl-a50/) | native DVL sensor; its backend loads only when fitted |
+| `dvl_a50` | Water Linked DVL A50 | [link](https://bluerobotics.com/store/the-reef/dvl-a50/) | native DVL sensor; needs `gz-sim-dvl-system` in the world |
 | `explorehd_camera` | exploreHD underwater camera | [link](https://bluerobotics.com/store/sensors-cameras/cameras/deepwater-exploration-explorehd-usb-camera/) | camera sensor |
 | `marinesitu_c3` | MarineSitu C3 stereo camera | [link](https://bluerobotics.com/store/the-reef/marinesitu-c3-stereo-camera/) | rgbd sensor; macro pending delivery |
 | `newton_gripper` | Newton gripper | [link](https://bluerobotics.com/store/thrusters/grippers/newton-gripper-asm-r2-rp/) | one DOF claw with a position controller; macro pending delivery |

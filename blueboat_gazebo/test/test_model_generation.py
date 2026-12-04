@@ -120,6 +120,10 @@ def plugins(root, filename):
     return [p for p in root.iter('plugin') if p.get('filename') == filename]
 
 
+# The sensors the boat always carries (bluerobotics_parts' gz_onboard_sensors.xacro).
+ONBOARD = {'imu', 'magnetometer', 'gps'}
+
+
 def test_model_generation_follows_config():
     """Plugin and sensor counts track the config; no xacro residue."""
     root, text = xacro(MODEL_XACRO, FULL_CONFIG)
@@ -134,7 +138,8 @@ def test_model_generation_follows_config():
         {f'{n}_joint' for n in props}
     assert len(plugins(root, 'gz-maritime-hydrodynamics-system')) == 1
     assert not plugins(root, 'gz-sim-hydrodynamics-system')
-    sensors = list(root.iter('sensor'))
+    assert {s.get('name') for s in root.iter('sensor')} >= ONBOARD
+    sensors = [s for s in root.iter('sensor') if s.get('name') not in ONBOARD]
     assert {s.get('type') for s in sensors} == {'gpu_lidar', 'custom'}
     # The Ping2's lidar, and gz_sonar's sensors: one per sidescan side and
     # the profiler.
@@ -143,8 +148,31 @@ def test_model_generation_follows_config():
                          for s in sensors if s.get('type') == 'custom')
     assert sonar_types == ['profiling_sonar', 'sidescan_sonar', 'sidescan_sonar']
     empty_root, _ = xacro(MODEL_XACRO, NO_SENSOR_CONFIG)
-    assert not list(empty_root.iter('sensor')), 'emptying the Ping slot removes the sensor'
+    assert {s.get('name') for s in empty_root.iter('sensor')} == ONBOARD, \
+        'emptying the Ping slot removes the sensor'
     assert len(plugins(empty_root, 'gz-maritime-thruster-system')) == 2
+
+
+def test_the_onboard_sensors_sit_on_links_of_their_own_name():
+    """On <name>_onboard, clear of a part a config names gps or navigator."""
+    root, _ = xacro(MODEL_XACRO, FULL_CONFIG)
+    holders = {sensor.get('name'): link.get('name') for link in root.iter('link')
+               for sensor in link.findall('sensor') if sensor.get('name') in ONBOARD}
+    assert holders == {'imu': 'navigator_onboard', 'magnetometer': 'navigator_onboard',
+                       'gps': 'gps_onboard'}
+    # The IMU's orientation is against the world, not the spawn pose.
+    imu = next(s for s in root.iter('sensor') if s.get('name') == 'imu')
+    assert imu.findtext('imu/orientation_reference_frame/localization') == 'ENU'
+
+
+def test_the_worlds_run_what_the_onboard_sensors_need():
+    """The IMU, compass and GPS systems, and where the world is."""
+    for world in ('blueboat_water.sdf', 'blueboat_playground.sdf'):
+        w = ET.parse(GZ_SHARE / 'worlds' / world).getroot().find('world')
+        loaded = {p.get('filename') for p in w.findall('plugin')}
+        needed = {'gz-sim-imu-system', 'gz-sim-magnetometer-system', 'gz-sim-navsat-system'}
+        assert needed <= loaded, f'{world}: {needed - loaded}'
+        assert w.find('spherical_coordinates/latitude_deg') is not None, world
 
 
 def test_thrusters_follow_the_propeller_parts():
@@ -175,7 +203,7 @@ def test_sensors_follow_their_part_frame():
     sensor_links = [li for li in root.iter('link') if li.get('name') == 'ping_sensor']
     assert len(sensor_links) == 1
     assert sensor_links[0].find('pose').get('relative_to') == 'ping_beam'
-    sensor = next(root.iter('sensor'))
+    sensor = sensor_links[0].find('sensor')
     assert sensor.find('frame_id').text == 'blueboat/ping_beam'
 
 

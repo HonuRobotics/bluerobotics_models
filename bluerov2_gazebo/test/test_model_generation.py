@@ -116,11 +116,37 @@ def test_model_generation_follows_config():
     # gz-maritime's Hydrodynamics, which damps against the ocean current.
     assert len(plugins(root, 'gz-maritime-hydrodynamics-system')) == 1
     assert not plugins(root, 'gz-sim-hydrodynamics-system')
-    by_type = {s.get('type') for s in root.iter('sensor')}
+    # What the vehicle always carries (bluerobotics_parts' gz_onboard_sensors.xacro).
+    onboard = {'imu', 'magnetometer', 'bar30'}
+    assert {s.get('name') for s in root.iter('sensor')} >= onboard
+    by_type = {s.get('type') for s in root.iter('sensor') if s.get('name') not in onboard}
     assert by_type == {'camera', 'rgbd_camera', 'gpu_lidar', 'custom'}
     root, _ = gen_model(kit_config_text())
     assert len(plugins(root, 'gz-maritime-thruster-system')) == 6
-    assert {s.get('type') for s in root.iter('sensor')} == {'camera'}
+    assert {s.get('name') for s in root.iter('sensor')} == onboard | {'camera'}
+
+
+def test_the_onboard_sensors_sit_on_links_of_their_own_name():
+    """On <name>_onboard, clear of a part a config names bar30 or navigator."""
+    root, _ = gen_model(FULL_CONFIG)
+    onboard = {'imu', 'magnetometer', 'bar30'}
+    holders = {sensor.get('name'): link.get('name') for link in root.iter('link')
+               for sensor in link.findall('sensor') if sensor.get('name') in onboard}
+    assert holders == {'imu': 'navigator_onboard', 'magnetometer': 'navigator_onboard',
+                       'bar30': 'bar30_onboard'}
+    # The IMU's orientation is against the world, not the spawn pose.
+    imu = next(s for s in root.iter('sensor') if s.get('name') == 'imu')
+    assert imu.findtext('imu/orientation_reference_frame/localization') == 'ENU'
+
+
+def test_the_worlds_run_what_the_onboard_sensors_need():
+    """The IMU and compass systems, and where the world is, which the compass asks for."""
+    for world in ('bluerov2_water.sdf', 'bluerov2_pool.sdf', 'bluerov2_playground.sdf'):
+        w = ET.parse(GZ_SHARE / 'worlds' / world).getroot().find('world')
+        loaded = {p.get('filename') for p in w.findall('plugin')}
+        needed = {'gz-sim-imu-system', 'gz-sim-magnetometer-system'}
+        assert needed <= loaded, f'{world}: {needed - loaded}'
+        assert w.find('spherical_coordinates/latitude_deg') is not None, world
 
 
 def test_thrusters_follow_the_propeller_parts():
@@ -136,18 +162,19 @@ def test_thrusters_follow_the_propeller_parts():
     assert one.find('max_thrust_cmd') is not None
 
 
-def test_dvl_backend_loads_only_with_a_dvl():
+def test_dvl_backend_is_the_worlds_to_load():
     """
-    Load gz-sim-dvl-system with the model iff a DVL is configured.
+    Neither the model nor the worlds here load gz-sim-dvl-system.
 
-    Loaded unconditionally (e.g. from the world), the idle
-    DopplerVelocityLogSystem joins every render iteration once any rendering
-    sensor exists and costs half or more of the real time factor.
+    A copy that arrives with a spawned model seldom finds its sensor, and
+    two copies leave the DVL silent, so the model brings none, DVL or no
+    DVL. The worlds here do not load it either: once any rendering sensor
+    exists the DopplerVelocityLogSystem joins every render iteration, idle
+    or not, and costs a good part of the real time factor.
     """
-    root, _ = gen_model(kit_config_text())
-    assert not plugins(root, 'gz-sim-dvl-system')
-    root, _ = gen_model(FULL_CONFIG)
-    assert len(plugins(root, 'gz-sim-dvl-system')) == 1
+    for config in (kit_config_text(), FULL_CONFIG):
+        root, _ = gen_model(config)
+        assert not plugins(root, 'gz-sim-dvl-system')
     for world in ('bluerov2_water.sdf', 'bluerov2_pool.sdf',
                   'bluerov2_playground.sdf'):
         text = (GZ_SHARE / 'worlds' / world).read_text()
