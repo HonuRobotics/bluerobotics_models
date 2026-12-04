@@ -16,6 +16,9 @@
 # * gz_waves_provider_fft, gz_waves_rendering, gz_waves_buoyancy: the wave
 #   engine, the water surface that draws it and the buoyancy that floats the
 #   BlueBoat on it, which blueboat_waves.sdf loads.
+# * gz_buoyancy, gz_waves_provider_gerstner: test dependencies of
+#   gz_waves_buoyancy. rosdep needs them to resolve its keys, and it needs
+#   them to configure its tests.
 #
 # Only those packages are copied into the workspace (see
 # .github/workflows/ci.yml), and Ehukai, the spectral library the FFT engine
@@ -28,4 +31,4 @@ repositories:
   ehukai:
     type: git
     url: https://github.com/HonuRobotics/ehukai.git
-    version: main
+    version: 0.0.4

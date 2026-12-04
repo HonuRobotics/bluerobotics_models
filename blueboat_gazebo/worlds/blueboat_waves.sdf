@@ -66,8 +66,8 @@
          3 slight, 4 moderate, 5 rough, 6 very rough). The sea ramps in
          over <tau> seconds, at the start and at every change. Updated at
          100 Hz: at 30 Hz the surface under the hull moves in steps against
-         1 ms physics, and 40 % of the boat's vertical acceleration (what an
-         IMU reads) sits at 30 Hz and its multiples. -->
+         1 ms physics, and 40 % of the power of the boat's vertical
+         acceleration (what an IMU reads) sits at 30 Hz and its multiples. -->
     <plugin filename="gz-sim-waves-fft-system"
             name="gz::sim::systems::FftWaves">
       <update_rate>100</update_rate>

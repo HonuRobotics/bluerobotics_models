@@ -41,7 +41,8 @@ jobs:
           mkdir -p /tmp/deps
           vcs import /tmp/deps < src/bluerobotics_models/gz_maritime.repos
           for pkg in gz_thruster gz_hydrodynamics gz_ocean_current gz_marked_shapes \
-                     gz_waves gz_waves_provider_fft gz_waves_rendering gz_waves_buoyancy; do
+                     gz_waves gz_waves_provider_fft gz_waves_rendering gz_waves_buoyancy \
+                     gz_buoyancy gz_waves_provider_gerstner; do
             cp -r /tmp/deps/gz-maritime/$pkg src/$pkg
           done
           cp -r /tmp/deps/ehukai src/ehukai

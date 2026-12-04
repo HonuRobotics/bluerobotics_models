@@ -25,6 +25,9 @@ boxes it marks gz:buoyancy="true", under the wave surface.
   * Raised to sea state 4 while running, it rides the waves: it heaves about
     as much as the sea does, and stays upright and afloat. On gz-sim's flat
     buoyancy it would not move at all.
+  * It also stays near where it was spawned. Its hydrodynamics damps it
+    against the water's motion in the waves; without that, the waves push
+    it back.
 
 The world starts paused, so the vehicle is released at sim time 0. The
 samples come from one subscription to the dynamic poses, each with its time
@@ -80,6 +83,17 @@ RIDE = 30.0
 HEAVE_RANGE = (0.4, 1.6)
 # Upright: neither roll nor pitch ever passes this, degrees.
 MAX_TILT = 30.0
+# Held in place: the lowest x the boat may reach while it rides, m. It is
+# spawned at x = 0. The hydrodynamics damps it against the water's own
+# motion in the waves, and it stays between -0.25 and +1.1 m. If the
+# hydrodynamics stops seeing the waves, the waves push it back from
+# -1.15 m down to -13 m. Heave and tilt hardly change, so only this
+# tells the two apart.
+MIN_X = -1.0
+# How late the first sample of a watch may come after its start, s. Poses
+# arrive about 60 times per sim second, so a later one means the
+# subscription missed part of the window.
+START_SLACK = 0.5
 
 _NUM = r'-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?'
 
@@ -146,7 +160,7 @@ POSES = f'/world/{WORLD_NAME}/dynamic_pose/info'
 
 def parse_pose(text):
     """
-    Return (sim time, z, roll, pitch) of the vehicle from one dynamic_pose.
+    Return (sim time, z, roll, pitch, x) of the vehicle from one dynamic_pose.
 
     None if the message does not have the vehicle. Text format leaves out
     fields that are zero, so a missing one reads 0 (and a missing w, 1 only
@@ -164,16 +178,18 @@ def parse_pose(text):
         return float(match.group(1)) if match else default
 
     t = field(stamp.group(1), 'sec') + field(stamp.group(1), 'nsec') / 1e9
+    position = pose.group(1)
     q = pose.group(2)
     x, y, z = (field(q, k) for k in ('x', 'y', 'z'))
     w = field(q, 'w', 1.0 if q is None else 0.0)
     roll = math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y))
     pitch = math.asin(max(-1.0, min(1.0, 2 * (w * y - z * x))))
-    return t, field(pose.group(1), 'z'), math.degrees(roll), math.degrees(pitch)
+    return (t, field(position, 'z'), math.degrees(roll), math.degrees(pitch),
+            field(position, 'x'))
 
 
 def stamped_pose(env):
-    """Return (sim time, z, roll, pitch) of the vehicle, once."""
+    """Return (sim time, z, roll, pitch, x) of the vehicle, once."""
     code, out, err = gz(env, 'topic', '-e', '-n', '1', '-t', POSES, timeout=15)
     sample = parse_pose(out)
     assert code == 0 and sample, \
@@ -208,13 +224,18 @@ def watch(env, start, until, wall_limit=600.0):
         return bool(sample) and sample[0] >= until
 
     deadline = time.monotonic() + wall_limit
+    too_slow = f'sim did not reach {until}s in {wall_limit:.0f}s of wall time'
     try:
         while True:
+            # Checked after every line, so poses that keep coming at a stuck
+            # sim time cannot hold the wait open past the deadline.
+            left = deadline - time.monotonic()
+            if left <= 0:
+                pytest.fail(too_slow)
             try:
-                line = lines.get(timeout=max(0.1, deadline - time.monotonic()))
+                line = lines.get(timeout=left)
             except queue.Empty:
-                pytest.fail(f'sim did not reach {until}s in {wall_limit:.0f}s '
-                            'of wall time')
+                pytest.fail(too_slow)
             if line is None:
                 pytest.fail('the pose subscription ended')
             # Each message starts with its header, at the line's start
@@ -227,6 +248,9 @@ def watch(env, start, until, wall_limit=600.0):
         os.killpg(proc.pid, signal.SIGKILL)
         proc.wait()
     assert len(samples) >= 20, f'only {len(samples)} samples from {start}s to {until}s'
+    assert samples[0][0] - start <= START_SLACK, \
+        f'the subscription started late: first sample at {samples[0][0]:.2f}s, ' \
+        f'the window starts at {start:.2f}s'
     return samples
 
 
@@ -294,10 +318,14 @@ def test_rides_the_waves(sim):
     hs = significant_wave_height(SEA_STATE)
     heave = statistics.pstdev(z) / (hs / 4.0)
     tilt = max(max(abs(s[2]), abs(s[3])) for s in samples)
+    x = [s[4] for s in samples]
     print(f'sea state {SEA_STATE}: {len(samples)} samples, heave sd '
           f'{statistics.pstdev(z):.3f} m = {heave:.2f} x Hs/4, z from '
-          f'{min(z):+.2f} to {max(z):+.2f}, tilt up to {tilt:.1f} deg')
+          f'{min(z):+.2f} to {max(z):+.2f}, tilt up to {tilt:.1f} deg, '
+          f'x from {min(x):+.2f} to {max(x):+.2f}')
     assert HEAVE_RANGE[0] <= heave <= HEAVE_RANGE[1], \
         f'heaves {heave:.2f} x Hs/4 of the sea, expected {HEAVE_RANGE}'
     assert tilt < MAX_TILT, f'tilted {tilt:.1f} deg'
     assert min(z) > -hs, f'went down to {min(z):+.2f} m'
+    assert min(x) > MIN_X, \
+        f'pushed back to x {min(x):+.2f} m; does the hydrodynamics see the waves?'
