@@ -61,6 +61,13 @@ last the pressure topic stays silent.
 
 ### DVL
 
+The DVL needs `gz-sim-dvl-system` in the world. The worlds of this repository do not load it, because it slows the simulation down as soon as a camera or a sonar runs, whether a DVL is fitted or not. Add it to the world you run a DVL in:
+
+```xml
+<plugin filename="gz-sim-dvl-system"
+        name="gz::sim::systems::DopplerVelocityLogSystem"/>
+```
+
 | ROS Topic | Description | Message type |
 |---|---|---|
 | `/<name>/dvl/velocity` | Bottom track velocity | [marine_acoustic_msgs/msg/Dvl](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/marine_acoustic_msgs/msg/Dvl.msg) |

@@ -231,10 +231,9 @@
   <!-- Water Linked DVL-A50: native DopplerVelocityLog custom sensor, 4-beam Janus
        (tilt 22.5 deg). Publishes gz.msgs.DVLVelocityTracking, bridged to
        marine_acoustic_msgs/msg/Dvl by ros_gz_bridge. Its backend system
-       (gz-sim-dvl-system) is emitted with the model, ONLY when a DVL is
-       fitted: loaded unconditionally, the idle backend joins every render
-       iteration once any rendering sensor exists and costs half or more of
-       the real time factor. -->
+       (gz-sim-dvl-system) belongs to the world, as the other sensor systems
+       do: the model brings no copy, because one that arrives with a spawned
+       model seldom finds its sensor, and two copies leave the DVL silent. -->
   <xacro:macro name="dvl_sensor" params="name frame topic_base">
     <xacro:sensor_link name="${name}" frame="${frame}">
       <sensor name="${name}" type="custom" gz:type="dvl">
@@ -451,12 +450,6 @@
       <topic>${topic_ns}/joint_states</topic>
     </plugin>
 
-    <!-- The DVL backend, ONLY when a DVL is fitted (see the dvl_sensor
-         comment). One instance serves every DVL in the model. -->
-    <xacro:if value="${len([e for e in (cfg.get('parts') or []) if e.get('type') == 'dvl_a50']) > 0}">
-      <plugin filename="gz-sim-dvl-system"
-              name="gz::sim::systems::DopplerVelocityLogSystem"/>
-    </xacro:if>
 
     <!-- Hydrodynamic damping: Fossen quadratic drag only, linear terms zero.
          Surge, sway, heave and yaw are a coarse identification from the

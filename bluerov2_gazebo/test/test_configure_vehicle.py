@@ -85,9 +85,9 @@ def test_custom_config_flows_to_every_artifact(tmp_path):
     model = ET.parse(out / 'model.sdf').getroot()
     sensors = {sensor.get('name') for sensor in model.iter('sensor')}
     assert sensors == {'dvl', 'imu', 'magnetometer', 'bar30'}
-    # The DVL backend rides along exactly when a DVL is fitted.
-    assert [p for p in model.iter('plugin')
-            if p.get('filename') == 'gz-sim-dvl-system']
+    # The DVL backend is the world's to load, never the model's.
+    assert not [p for p in model.iter('plugin')
+                if p.get('filename') == 'gz-sim-dvl-system']
     bridge = yaml.safe_load((out / 'ros_gz_bridge.yaml').read_text())
     topics = {e['ros_topic_name'] for e in bridge}
     assert '/bluerov2/camera/image' not in topics

@@ -206,10 +206,10 @@
 
     <!-- Renders the vehicle's camera / rgbd / gpu_lidar (Ping360) sensors; needs a
          render path (GPU, or software GL headless). The DVL backend
-         (gz-sim-dvl-system) is NOT loaded here: the composed model brings it
-         along only when a DVL is configured, because once any rendering
-         sensor exists the idle DVL system joins every render iteration and
-         costs half or more of the real time factor. -->
+         (gz-sim-dvl-system) is NOT loaded here: once any rendering sensor
+         exists it joins every render iteration, DVL or no DVL, and costs a
+         good part of the real time factor. A world for a vehicle with a
+         DVL loads it next to this system. -->
     <plugin filename="gz-sim-sensors-system"
             name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>

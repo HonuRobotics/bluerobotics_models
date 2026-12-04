@@ -139,18 +139,19 @@ def test_thrusters_follow_the_propeller_parts():
     assert one.find('max_thrust_cmd') is not None
 
 
-def test_dvl_backend_loads_only_with_a_dvl():
+def test_dvl_backend_is_the_worlds_to_load():
     """
-    Load gz-sim-dvl-system with the model iff a DVL is configured.
+    Neither the model nor the worlds here load gz-sim-dvl-system.
 
-    Loaded unconditionally (e.g. from the world), the idle
-    DopplerVelocityLogSystem joins every render iteration once any rendering
-    sensor exists and costs half or more of the real time factor.
+    A copy that arrives with a spawned model seldom finds its sensor, and
+    two copies leave the DVL silent, so the model brings none, DVL or no
+    DVL. The worlds here do not load it either: once any rendering sensor
+    exists the DopplerVelocityLogSystem joins every render iteration, idle
+    or not, and costs a good part of the real time factor.
     """
-    root, _ = gen_model(kit_config_text())
-    assert not plugins(root, 'gz-sim-dvl-system')
-    root, _ = gen_model(FULL_CONFIG)
-    assert len(plugins(root, 'gz-sim-dvl-system')) == 1
+    for config in (kit_config_text(), FULL_CONFIG):
+        root, _ = gen_model(config)
+        assert not plugins(root, 'gz-sim-dvl-system')
     for world in ('bluerov2_water.sdf', 'bluerov2_pool.sdf',
                   'bluerov2_playground.sdf'):
         text = (GZ_SHARE / 'worlds' / world).read_text()
