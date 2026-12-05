@@ -81,7 +81,12 @@ def read_delivery(part_dir):
     sdf_path = part_dir / 'model.sdf'
     if not sdf_path.exists():
         raise ConversionError(f'{sdf_path} missing')
-    model = ET.parse(sdf_path).getroot().find('model')
+    try:
+        model = ET.parse(sdf_path).getroot().find('model')
+    except ET.ParseError as exc:
+        raise ConversionError(f'{sdf_path}: not well formed XML ({exc})') from exc
+    if model is None:
+        raise ConversionError(f'{sdf_path}: no <model> in it')
     links = model.findall('link')
     if len(links) != 1:
         raise ConversionError(f'{sdf_path}: expected one link, found {len(links)}')
