@@ -16,6 +16,8 @@
 # * gz_waves_provider_fft, gz_waves_rendering, gz_waves_buoyancy: the wave
 #   engine, the water surface that draws it and the buoyancy that floats the
 #   BlueBoat on it, which blueboat_waves.sdf loads.
+# * gz_water_optics: the water's optics, which gz_waves_rendering builds
+#   on to draw the surface as a camera under it sees it.
 # * gz_buoyancy, gz_waves_provider_gerstner: test dependencies of
 #   gz_waves_buoyancy. rosdep needs them to resolve its keys, and it needs
 #   them to configure its tests.

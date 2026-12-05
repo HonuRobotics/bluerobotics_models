@@ -88,8 +88,8 @@ MAX_TILT = 30.0
 # motion in the waves, and it stays between -0.25 and +1.1 m. If the
 # hydrodynamics stops seeing the waves, the waves push it back from
 # -1.15 m down to -13 m. Heave and tilt hardly change, so only this
-# tells the two apart.
-MIN_X = -1.0
+# tells the two apart. The limit sits halfway between the two cases.
+MIN_X = -0.7
 # How late the first sample of a watch may come after its start, s. Poses
 # arrive about 60 times per sim second, so a later one means the
 # subscription missed part of the window.
