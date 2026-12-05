@@ -167,7 +167,7 @@ def test_the_onboard_sensors_sit_on_links_of_their_own_name():
 
 def test_the_worlds_run_what_the_onboard_sensors_need():
     """The IMU, compass and GPS systems, and where the world is."""
-    for world in ('blueboat_water.sdf', 'blueboat_playground.sdf'):
+    for world in ('blueboat_water.sdf', 'blueboat_playground.sdf', 'blueboat_waves.sdf'):
         w = ET.parse(GZ_SHARE / 'worlds' / world).getroot().find('world')
         loaded = {p.get('filename') for p in w.findall('plugin')}
         needed = {'gz-sim-imu-system', 'gz-sim-magnetometer-system', 'gz-sim-navsat-system'}
