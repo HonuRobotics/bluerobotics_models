@@ -17,11 +17,11 @@
       that moves with the waves, so the boat is carried back and forth by
       them, as well as lifted.
 
-  The sea is a WMO sea state, set here and changed while running:
-
-    gz service -s /world/blueboat_waves/wave/set_parameters \
-      --reqtype gz.msgs.Param --reptype gz.msgs.Boolean --timeout 2000 \
-      --req 'params { key: "sea_state" value { type: INT32 int_value: 4 } }'
+  The sea is a WMO sea state, set here and changed while running with the
+  service /world/blueboat_waves/wave/set_parameters, which takes a
+  gz.msgs.Param with the key sea_state. The command is in
+  docs/vehicles/blueboat/running.md. It is not written here: its options
+  start with two dashes, which XML does not allow inside a comment.
 
   0 is still water: the boat rests at its static draft, as in
   blueboat_water.sdf. Past sea state 6 the field's default 200 m tile is
@@ -36,6 +36,15 @@
 -->
 <sdf version="1.12">
   <world name="blueboat_waves">
+    <!-- Where the world is, for the GPS: Monterey Bay. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>36.693509</latitude_deg>
+      <longitude_deg>-121.936568</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
 
     <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>
@@ -61,6 +70,20 @@
             name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
+
+    <!-- The on board sensors: the Navigator's IMU and its compass, which
+         reads in tesla. -->
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-magnetometer-system"
+            name="gz::sim::systems::Magnetometer">
+      <use_units_gauss>false</use_units_gauss>
+      <use_earth_frame_ned>false</use_earth_frame_ned>
+    </plugin>
+
+    <!-- The boat's GPS, which reads the world's coordinates above. -->
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
 
     <!-- The waves: the FFT engine at a WMO sea state (0 still, 1 rippled,
          3 slight, 4 moderate, 5 rough, 6 very rough). The sea ramps in
