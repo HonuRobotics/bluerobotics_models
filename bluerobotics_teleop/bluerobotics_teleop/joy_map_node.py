@@ -340,8 +340,9 @@ def map_step(stdscr, node, baseline, steps, step_idx):
                         result = None
                     else:
                         desc = format_result(result)
+                        # Padded past the conflict lines, which may be up.
                         stdscr.addnstr(
-                            6, 2, f'Detected: {desc}' + ' ' * 20,
+                            6, 2, f'Detected: {desc}' + ' ' * 40,
                             w - 4, curses.A_BOLD)
                         if hat_suspect(msg, result, step):
                             stdscr.addnstr(
@@ -349,7 +350,8 @@ def map_step(stdscr, node, baseline, steps, step_idx):
                                 ' ENTER to keep, R to redo', w - 4)
                         else:
                             stdscr.addnstr(
-                                7, 2, 'ENTER to confirm, R to redo', w - 4)
+                                7, 2, 'ENTER to confirm, R to redo' + ' ' * 20,
+                                w - 4)
                         stdscr.refresh()
 
         key = stdscr.getch()
