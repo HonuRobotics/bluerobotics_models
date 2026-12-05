@@ -22,7 +22,7 @@ the target file back with a summary comment in the XML prolog. Run at
 build time on the generated URDF itself and on the composed model.sdf,
 so the installed artifacts document the vehicle they describe:
 
-    stamp_model_specs.py --vehicle bluerov2 --urdf gen/bluerov2.urdf \
+    stamp_model_specs.py --urdf gen/bluerov2.urdf \
         --config config/bluerov2.yaml \
         --stamp gen/bluerov2.urdf --out stamped/bluerov2.urdf
 
