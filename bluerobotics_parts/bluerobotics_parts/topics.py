@@ -35,3 +35,25 @@ def overrides_for(cfg, name):
         if entry.get('name', entry.get('slot')) == name:
             return entry
     return {}
+
+
+# The sensors a vehicle carries on board (urdf/gz_onboard_sensors.xacro):
+# sensor -> (topic under the namespace, ROS type, gz type).
+ONBOARD = {
+    'imu': ('imu', 'sensor_msgs/msg/Imu', 'gz.msgs.IMU'),
+    'mag': ('mag', 'sensor_msgs/msg/MagneticField', 'gz.msgs.Magnetometer'),
+    'gps': ('gps/fix', 'sensor_msgs/msg/NavSatFix', 'gz.msgs.NavSat'),
+    'bar30': ('pressure', 'sensor_msgs/msg/FluidPressure', 'gz.msgs.FluidPressure'),
+}
+
+
+def onboard_entries(ns, sensors):
+    """Return the lazy bridge entries of the on board `sensors` of namespace `ns`."""
+    return [{
+        'ros_topic_name': absolute(f'{ns}/{topic}'),
+        'gz_topic_name': absolute(f'{ns}/{topic}'),
+        'ros_type_name': ros_type,
+        'gz_type_name': gz_type,
+        'direction': 'GZ_TO_ROS',
+        'lazy': True,
+    } for topic, ros_type, gz_type in (ONBOARD[s] for s in sensors)]

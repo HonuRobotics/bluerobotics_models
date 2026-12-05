@@ -18,6 +18,7 @@
        links. -->
   <xacro:include filename="$(find bluerobotics_parts)/urdf/assembly.xacro"/>
   <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_sonar.xacro"/>
+  <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_onboard_sensors.xacro"/>
 
   <xacro:arg name="config_file"
              default="$(find blueboat_description)/config/blueboat.yaml"/>
@@ -327,6 +328,10 @@
             name="gz::sim::systems::JointStatePublisher">
       <topic>${topic_ns}/joint_states</topic>
     </plugin>
+
+    <!-- On board, always: the Navigator's IMU and compass, and the GPS. -->
+    <xacro:navigator_sensors ns="${topic_ns}" base="${base_name}"/>
+    <xacro:gps_sensor ns="${topic_ns}" base="${base_name}"/>
 
     <!-- Thrusters and sensors: one per propeller / sensor part the
          assembly resolves to. No manifest: that lives in the merged URDF. -->

@@ -19,6 +19,7 @@
   <!-- The assembly dispatcher, run here with Gazebo side emitters. -->
   <xacro:include filename="$(find bluerobotics_parts)/urdf/assembly.xacro"/>
   <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_sonar.xacro"/>
+  <xacro:include filename="$(find bluerobotics_parts)/urdf/gz_onboard_sensors.xacro"/>
 
   <xacro:arg name="config_file"
              default="$(find bluerov2_description)/config/bluerov2.yaml"/>
@@ -230,10 +231,9 @@
   <!-- Water Linked DVL-A50: native DopplerVelocityLog custom sensor, 4-beam Janus
        (tilt 22.5 deg). Publishes gz.msgs.DVLVelocityTracking, bridged to
        marine_acoustic_msgs/msg/Dvl by ros_gz_bridge. Its backend system
-       (gz-sim-dvl-system) is emitted with the model, ONLY when a DVL is
-       fitted: loaded unconditionally, the idle backend joins every render
-       iteration once any rendering sensor exists and costs half or more of
-       the real time factor. -->
+       (gz-sim-dvl-system) belongs to the world, as the other sensor systems
+       do: the model brings no copy, because one that arrives with a spawned
+       model seldom finds its sensor, and two copies leave the DVL silent. -->
   <xacro:macro name="dvl_sensor" params="name frame topic_base">
     <xacro:sensor_link name="${name}" frame="${frame}">
       <sensor name="${name}" type="custom" gz:type="dvl">
@@ -374,6 +374,7 @@
        on (<enable>bluerov2::buoyancy_displacement</enable>), so the parts'
        own collisions are contact geometry and never displace. Solved here:
          fluid_density * volume = total_mass + net_buoyancy
+       (total_mass with the two on board sensor links counted in)
        with the box centroid on the declared CoB (cob_offset from the CoM
        or from the root link). total_mass / com come from the assembled
        URDF via generate_model.py. Fixed jointed: physics sees one body.
@@ -416,7 +417,10 @@
     </xacro:if>
     <xacro:property name="footprint"
       value="${[float(v) for v in str(buoyancy_cfg.get('footprint', '0.457 0.338')).split()]}"/>
-    <xacro:property name="displaced_volume" value="${(total_mass + net_buoyancy) / water_density}"/>
+    <!-- The Navigator's and the Bar30's links are the model's, not the
+         URDF's, so the assembled mass does not have them. -->
+    <xacro:property name="displaced_volume"
+      value="${(total_mass + 2 * onboard_link_mass + net_buoyancy) / water_density}"/>
     <xacro:property name="box_height" value="${displaced_volume / (footprint[0] * footprint[1])}"/>
     <xacro:property name="cob_target"
       value="${[(com[i] if cob_frame == 'com' else 0.0) + cob_offset[i] for i in [0, 1, 2]]}"/>
@@ -450,12 +454,6 @@
       <topic>${topic_ns}/joint_states</topic>
     </plugin>
 
-    <!-- The DVL backend, ONLY when a DVL is fitted (see the dvl_sensor
-         comment). One instance serves every DVL in the model. -->
-    <xacro:if value="${len([e for e in (cfg.get('parts') or []) if e.get('type') == 'dvl_a50']) > 0}">
-      <plugin filename="gz-sim-dvl-system"
-              name="gz::sim::systems::DopplerVelocityLogSystem"/>
-    </xacro:if>
 
     <!-- Hydrodynamic damping: Fossen quadratic drag only, linear terms zero.
          Surge, sway, heave and yaw are a coarse identification from the
@@ -494,6 +492,10 @@
       <mQabsQ>-3.992</mQabsQ>
       <nRabsR>-2.11</nRabsR>
     </plugin>
+
+    <!-- On board, always: the Navigator's IMU and compass, and the Bar30. -->
+    <xacro:navigator_sensors ns="${topic_ns}" base="${base_name}"/>
+    <xacro:bar30_sensor ns="${topic_ns}" base="${base_name}"/>
 
     <!-- Thrusters, sensors and claw controllers: one per matching part
          the assembly resolves to. No manifest: that lives in the merged

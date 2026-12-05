@@ -40,7 +40,7 @@ import xml.etree.ElementTree as ET
 from bluerobotics_parts import assembly
 from bluerobotics_parts.sonar import sonar_entries as _sonar_entries
 from bluerobotics_parts.sonar import write_bridge_params
-from bluerobotics_parts.topics import absolute, overrides_for, under
+from bluerobotics_parts.topics import absolute, onboard_entries, overrides_for, under
 import yaml
 
 # type -> [(topic suffix, ROS type, gz type, direction)]
@@ -91,6 +91,7 @@ def bridge_entries(cfg, instances):
         'gz_type_name': 'gz.msgs.Model',
         'direction': 'GZ_TO_ROS',
     })
+    entries.extend(onboard_entries(ns, ('imu', 'mag', 'gps')))
     for ptype, name in instances:
         part = overrides_for(cfg, name)
         gz_base = under(ns, part.get('gz_topic', part.get('topic', name)))

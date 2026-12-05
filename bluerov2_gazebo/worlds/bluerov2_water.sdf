@@ -10,6 +10,15 @@
 -->
 <sdf version="1.12" xmlns:gz="http://gazebosim.org/schema">
   <world name="bluerov2_water">
+    <!-- Where the world is, for the compass: Monterey Bay. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>36.693509</latitude_deg>
+      <longitude_deg>-121.936568</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
 
     <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>
@@ -25,13 +34,23 @@
 
     <!-- Renders the vehicle's camera / rgbd / gpu_lidar (Ping360) sensors; needs a
          render path (GPU, or software GL headless). The DVL backend
-         (gz-sim-dvl-system) is NOT loaded here: the composed model brings it
-         along only when a DVL is configured, because once any rendering
-         sensor exists the idle DVL system joins every render iteration and
-         costs half or more of the real time factor. -->
+         (gz-sim-dvl-system) is NOT loaded here: once any rendering sensor
+         exists it joins every render iteration, DVL or no DVL, and costs a
+         good part of the real time factor. A world for a vehicle with a
+         DVL loads it next to this system. -->
     <plugin filename="gz-sim-sensors-system"
             name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- The on board sensors: the Navigator's IMU and its compass, which
+         reads in tesla. -->
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-magnetometer-system"
+            name="gz::sim::systems::Magnetometer">
+      <use_units_gauss>false</use_units_gauss>
+      <use_earth_frame_ned>false</use_earth_frame_ned>
     </plugin>
 
     <!-- Graded buoyancy: seawater (1025) below z=0, air above, so the vehicle

@@ -112,6 +112,7 @@
         center_of_pressure='0.002592 0 0.128319',
         frames=dict(
             imu=dict(xyz='-0.00326 0 0.18785', rpy='0 0 0'),
+            bar30=dict(xyz='-0.21 0.03 0.19', rpy='0 0 0'),
         ))}"/>
   </xacro:macro>
 

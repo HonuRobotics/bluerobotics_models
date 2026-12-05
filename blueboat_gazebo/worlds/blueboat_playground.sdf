@@ -12,6 +12,15 @@
 -->
 <sdf version="1.12" xmlns:gz="http://gazebosim.org/schema">
   <world name="blueboat_playground">
+    <!-- Where the world is, for the GPS: Monterey Bay. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>36.693509</latitude_deg>
+      <longitude_deg>-121.936568</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
 
     <physics name="4ms" type="ignored">
       <max_step_size>0.004</max_step_size>
@@ -197,6 +206,20 @@
             name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
+
+    <!-- The on board sensors: the Navigator's IMU and its compass, which
+         reads in tesla. -->
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-magnetometer-system"
+            name="gz::sim::systems::Magnetometer">
+      <use_units_gauss>false</use_units_gauss>
+      <use_earth_frame_ned>false</use_earth_frame_ned>
+    </plugin>
+
+    <!-- The boat's GPS, which reads the world's coordinates above. -->
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
 
     <!-- Graded buoyancy: seawater (1025) below z=0, air above, acting on the
          boat's dedicated hull_displacement link only (the box pontoons the
