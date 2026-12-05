@@ -19,7 +19,7 @@ flowchart LR
   TTJ -- "/&lt;name&gt;/cmd_vel<br/>geometry_msgs/Twist, normalized" --> MIX["twist_to_thrust"]
   JOY -- "/&lt;name&gt;/joy<br/>deadman, EPA" --> MIX
   CFG["per vehicle mixer.yaml<br/>gain matrix, command envelope"] -.-> MIX
-  MIX -- "one std_msgs/Float64 per thruster<br/>/&lt;name&gt;/motor_*/cmd (boat)<br/>/&lt;name&gt;/thruster_*/cmd (ROV)" --> OUT(["the instance &lt;name&gt;:<br/>simulation or bridged vehicle"])
+  MIX -- "one std_msgs/Float64 per thruster<br/>/&lt;name&gt;/prop_*/cmd (boat)<br/>/&lt;name&gt;/thruster_*/cmd (ROV)" --> OUT(["the instance &lt;name&gt;:<br/>simulation or bridged vehicle"])
 ```
 
 ## Configure the gamepad mapping (optional)
