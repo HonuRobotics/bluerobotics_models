@@ -112,7 +112,7 @@ def command_motors(env, mapping, repeats=6):
     """
     for _ in range(repeats):
         procs = [(side, subprocess.Popen(
-            ['gz', 'topic', '-t', f'/blueboat/motor_{side}/cmd',
+            ['gz', 'topic', '-t', f'/blueboat/prop_{side}/cmd',
              '-m', 'gz.msgs.Double', '-p', f'data: {value}'],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             text=True)) for side, value in mapping.items()]
