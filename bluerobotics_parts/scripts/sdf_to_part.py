@@ -81,7 +81,12 @@ def read_delivery(part_dir):
     sdf_path = part_dir / 'model.sdf'
     if not sdf_path.exists():
         raise ConversionError(f'{sdf_path} missing')
-    model = ET.parse(sdf_path).getroot().find('model')
+    try:
+        model = ET.parse(sdf_path).getroot().find('model')
+    except ET.ParseError as exc:
+        raise ConversionError(f'{sdf_path}: not well formed XML ({exc})') from exc
+    if model is None:
+        raise ConversionError(f'{sdf_path}: no <model> in it')
     links = model.findall('link')
     if len(links) != 1:
         raise ConversionError(f'{sdf_path}: expected one link, found {len(links)}')
@@ -495,6 +500,9 @@ def main(argv=None):
         except ConversionError as exc:
             failures += 1
             print(f'{part_dir.name:34s} FAILED: {exc}', file=sys.stderr)
+        except Exception as exc:  # a delivery broken in a way nobody foresaw
+            failures += 1
+            print(f'{part_dir.name:34s} FAILED: {type(exc).__name__}: {exc}', file=sys.stderr)
     if not failures:
         print('next: add the include line to urdf/parts.xacro and review the file')
     sys.exit(1 if failures else 0)
