@@ -5,7 +5,7 @@
 twist_to_thrust:
   ros__parameters:
     # Relative to the instance: the teleop launch runs the mixer in the
-    # /<name> namespace, so these resolve to /<name>/motor_port/cmd and so on.
+    # /<name> namespace, so these resolve to /<name>/thruster_1/cmd and so on.
     thruster_topics:
       - thruster_1/cmd
       - thruster_2/cmd

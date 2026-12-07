@@ -112,7 +112,7 @@ def command_motors(env, mapping, repeats=6):
     """
     for _ in range(repeats):
         procs = [(side, subprocess.Popen(
-            ['gz', 'topic', '-t', f'/blueboat/motor_{side}/cmd',
+            ['gz', 'topic', '-t', f'/blueboat/prop_{side}/cmd',
              '-m', 'gz.msgs.Double', '-p', f'data: {value}'],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             text=True)) for side, value in mapping.items()]
@@ -198,10 +198,11 @@ def test_forward_thrust_surges(sim):
     """
     teleport(sim, 0, 0, 0.0)
     wait_sim_seconds(sim, 3)
-    # ~5 N per motor, the value this test used before the interface went
-    # normalized, expressed against the limit the model declares. The run has
-    # to fit in the pool (walls at +/-12.55 m).
-    ahead = 5.0 / MAX_THRUST
+    # ~1 N per motor, expressed against the limit the model declares: about
+    # 0.47 m/s in steady state. The run has to fit in the pool (walls at
+    # +/-12.55 m), and at this speed the boat ends within 9 m of where it
+    # started.
+    ahead = 1.0 / MAX_THRUST
     command_motors(sim, {'port': ahead, 'stbd': ahead})
     wait_sim_seconds(sim, 6)          # onset transient: spin damps, speed builds
     t1 = sim_seconds(sim)
@@ -211,7 +212,9 @@ def test_forward_thrust_surges(sim):
     x2, y2, _, _, _, yaw2 = model_pose(sim)
     dx, dy = x2 - x1, y2 - y1
     speed = math.hypot(dx, dy) / (t2 - t1)
-    assert speed > 0.05, (
+    # Well over what the boat drifts with no thrust at all: the submersion
+    # test leaves it moving ahead at about 0.1 m/s.
+    assert speed > 0.3, (
         f'no surge: {speed:.3f} m/s over {t2 - t1:.1f} sim s')
     crab = math.degrees(math.atan2(dy, dx) - yaw2)
     crab = (crab + 180) % 360 - 180

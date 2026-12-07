@@ -72,7 +72,7 @@ Documentation: both vehicles' actuator pages move to the new topic and units, an
 1. `colcon test` on `gz_thruster` — six cases over the scaling: the ends and center, half command on each side of an asymmetric range, out-of-range clamping, NaN, propeller direction, and force mode unchanged.
 2. `colcon test` on `blueboat_gazebo`, `bluerov2_gazebo` and `bluerobotics_teleop` — the generated model names the forked plugin, the bridge and mixers speak `/cmd` with a unity envelope, and the launch tests spawn a vehicle, command it and assert it moves.
 3. The phase 1 walkthrough re-run by hand, reproducing the same `rc` results on the new mode.
-4. `gz topic -e -t /blueboat/motor_port/cmd` while moving the sticks, confirming the `<control>` block emits [-1, 1] and carries no vehicle physics.
+4. `gz topic -e -t /blueboat/prop_port/cmd` while moving the sticks, confirming the `<control>` block emits [-1, 1] and carries no vehicle physics.
 
 ### Phase 2.999 — Patches from PR #58
 

@@ -64,8 +64,8 @@ under the same names), plus a speed feedback per motor:
 
 | gz Topic | Description | Message type |
 |---|---|---|
-| `/<name>/motor_<side>/cmd` | Normalized thrust command in [-1, 1] | `gz.msgs.Double` |
-| `/<name>/motor_<side>/cmd/ang_vel` | Propeller speed feedback (rad/s) | `gz.msgs.Double` |
+| `/<name>/prop_<side>/cmd` | Normalized thrust command in [-1, 1] | `gz.msgs.Double` |
+| `/<name>/prop_<side>/cmd/ang_vel` | Propeller speed feedback (rad/s) | `gz.msgs.Double` |
 
 ```bash
 gz topic -t /blueboat/prop_port/cmd -m gz.msgs.Double -p 'data: 0.2' &
