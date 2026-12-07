@@ -199,7 +199,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../vehicles/blueboat/index.html">BlueBoat</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/running.html">Launch and worlds</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#launch-arguments">Launch arguments</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#choosing-the-world">Choosing the world</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#choosing-the-world">Choosing the world</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/running.html#on-the-waves">On the waves</a></li>
+</ul>
+</li>
 <li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#in-rviz">In RViz</a></li>
 </ul>
 </li>
@@ -581,9 +584,10 @@ topics: the <a class="reference internal" href="teleop.html#a-named-instance-or-
 <code class="docutils literal notranslate"><span class="pre">name:=boat_b</span></code> and runs under <code class="docutils literal notranslate"><span class="pre">/boat_b</span></code>, so a second stack on a second
 gamepad drives <code class="docutils literal notranslate"><span class="pre">boat_a</span></code> alongside it. The boats float there under any name because
 their displacement collisions are marked (<a class="reference internal" href="../developers/design/buoyancy.html"><span class="std std-doc">Buoyancy</span></a>).
-In this repository’s own worlds, buoyancy is enabled by model name
+In this repository’s flat-water worlds, buoyancy is enabled by model name
 (<code class="docutils literal notranslate"><span class="pre">&lt;enable&gt;blueboat::hull_displacement&lt;/enable&gt;</span></code>), so a renamed instance
-needs its own <code class="docutils literal notranslate"><span class="pre">&lt;enable&gt;</span></code> line in a copy of the world.</p>
+needs its own <code class="docutils literal notranslate"><span class="pre">&lt;enable&gt;</span></code> line in a copy of the world. <code class="docutils literal notranslate"><span class="pre">blueboat_waves.sdf</span></code>
+floats the marked collisions of any model, so there any name floats.</p>
 </section>
 <section id="several-simulations">
 <h2>Several simulations<a class="headerlink" href="#several-simulations" title="Link to this heading"></a></h2>

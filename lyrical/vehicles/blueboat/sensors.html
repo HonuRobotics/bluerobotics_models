@@ -199,7 +199,10 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">BlueBoat</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="running.html">Launch and worlds</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="running.html#launch-arguments">Launch arguments</a></li>
-<li class="toctree-l4"><a class="reference internal" href="running.html#choosing-the-world">Choosing the world</a></li>
+<li class="toctree-l4"><a class="reference internal" href="running.html#choosing-the-world">Choosing the world</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="running.html#on-the-waves">On the waves</a></li>
+</ul>
+</li>
 <li class="toctree-l4"><a class="reference internal" href="running.html#in-rviz">In RViz</a></li>
 </ul>
 </li>
@@ -584,8 +587,8 @@ Each has noise.</p>
 </tbody>
 </table>
 <p>The world needs <code class="docutils literal notranslate"><span class="pre">gz-sim-imu-system</span></code>, <code class="docutils literal notranslate"><span class="pre">gz-sim-magnetometer-system</span></code> and
-<code class="docutils literal notranslate"><span class="pre">gz-sim-navsat-system</span></code>, which the water and playground worlds here and
-gz-maritime’s run. The GPS also needs the world’s <code class="docutils literal notranslate"><span class="pre">&lt;spherical_coordinates&gt;</span></code>.
+<code class="docutils literal notranslate"><span class="pre">gz-sim-navsat-system</span></code>, which the water, playground and waves worlds here
+and gz-maritime’s run. The GPS also needs the world’s <code class="docutils literal notranslate"><span class="pre">&lt;spherical_coordinates&gt;</span></code>.
 The SITL world runs the IMU system alone, so the compass and the GPS topics
 are silent there.</p>
 <p>The IMU’s orientation is against the world’s east, north and up: a boat

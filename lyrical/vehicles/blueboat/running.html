@@ -199,7 +199,10 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">BlueBoat</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Launch and worlds</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#launch-arguments">Launch arguments</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#choosing-the-world">Choosing the world</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-world">Choosing the world</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="#on-the-waves">On the waves</a></li>
+</ul>
+</li>
 <li class="toctree-l4"><a class="reference internal" href="#in-rviz">In RViz</a></li>
 </ul>
 </li>
@@ -583,6 +586,38 @@ anything else about the simulation: pass any vehicle free world SDF
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>blueboat_gazebo<span class="w"> </span>sim.launch.xml<span class="w"> </span>world:<span class="o">=</span>/path/my_world.sdf
 </pre></div>
 </div>
+<section id="on-the-waves">
+<h3>On the waves<a class="headerlink" href="#on-the-waves" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">blueboat_waves.sdf</span></code> puts the boat on gz-maritime’s wave field instead of
+flat water:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>blueboat_gazebo<span class="w"> </span>sim.launch.xml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>world:<span class="o">=</span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>blueboat_gazebo<span class="k">)</span>/worlds/blueboat_waves.sdf
+</pre></div>
+</div>
+<ul>
+<li><p><strong>Buoyancy follows the waves.</strong> The world runs gz-maritime’s wave buoyancy
+(<code class="docutils literal notranslate"><span class="pre">gz_waves_buoyancy</span></code>) in place of gz-sim’s graded buoyancy. Each marked
+pontoon segment is floated by the water under the wave surface right above
+it, so the boat heaves, pitches and rolls with the waves.</p></li>
+<li><p><strong>The water moves with the waves.</strong> The boat’s own hydrodynamics damps
+against the waves’ water velocity as well as the current, so the boat is
+carried back and forth by them. Nothing in the vehicle changes.</p></li>
+<li><p><strong>The sea is a WMO sea state.</strong> It starts at 3 (slight) and can be changed
+while running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gz<span class="w"> </span>service<span class="w"> </span>-s<span class="w"> </span>/world/blueboat_waves/wave/set_parameters<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reqtype<span class="w"> </span>gz.msgs.Param<span class="w"> </span>--reptype<span class="w"> </span>gz.msgs.Boolean<span class="w"> </span>--timeout<span class="w"> </span><span class="m">2000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--req<span class="w"> </span><span class="s1">'params { key: "sea_state" value { type: INT32 int_value: 5 } }'</span>
+</pre></div>
+</div>
+<p>At sea state 0 the water is still and the boat rests at its static draft,
+as in <code class="docutils literal notranslate"><span class="pre">blueboat_water.sdf</span></code>. Past sea state 6 the waves come out smaller
+than the state says (the wave field’s default tile is too short for them).</p>
+</li>
+</ul>
+<p>It needs gz-maritime’s <code class="docutils literal notranslate"><span class="pre">gz_waves_provider_fft</span></code>, <code class="docutils literal notranslate"><span class="pre">gz_waves_rendering</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gz_waves_buoyancy</span></code> built and on the plugin path. <code class="docutils literal notranslate"><span class="pre">test_waves</span></code> checks the
+static draft on still water and the ride at sea state 4.</p>
+</section>
 </section>
 <section id="in-rviz">
 <h2>In RViz<a class="headerlink" href="#in-rviz" title="Link to this heading"></a></h2>
