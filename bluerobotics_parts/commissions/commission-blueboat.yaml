@@ -58,7 +58,7 @@ parts:
     materials: "propeller: non-metal, polycarbonate 30% glass-filled"
     openings: "hub bore"
     priorities: "1. blade shape and handedness. 2. hub. 3. color"
-    notes: "clockwise; fills the chassis slot motor_stbd. Same datum and geometry as m200_weedless_prop_ccw, mirrored."
+    notes: "clockwise; fills the chassis slot prop_stbd. Same datum and geometry as m200_weedless_prop_ccw, mirrored."
 
   m200_weedless_prop_ccw:
     partRole: component
@@ -75,4 +75,4 @@ parts:
     materials: "propeller: non-metal, polycarbonate 30% glass-filled"
     openings: "hub bore"
     priorities: "1. blade shape and handedness. 2. hub. 3. color"
-    notes: "counter-clockwise; fills the chassis slot motor_port. Same datum and geometry as m200_weedless_prop_cw, mirrored."
+    notes: "counter-clockwise; fills the chassis slot prop_port. Same datum and geometry as m200_weedless_prop_cw, mirrored."
