@@ -894,7 +894,7 @@ against the simulation or a bridged real vehicle.</p>
   TTJ -- &quot;/&amp;lt;name&amp;gt;/cmd_vel&lt;br/&gt;geometry_msgs/Twist, normalized&quot; --&gt; MIX[&quot;twist_to_thrust&quot;]
   JOY -- &quot;/&amp;lt;name&amp;gt;/joy&lt;br/&gt;deadman, EPA&quot; --&gt; MIX
   CFG[&quot;per vehicle mixer.yaml&lt;br/&gt;gain matrix, command envelope&quot;] -.-&gt; MIX
-  MIX -- &quot;one std_msgs/Float64 per thruster&lt;br/&gt;/&amp;lt;name&amp;gt;/motor_*/cmd (boat)&lt;br/&gt;/&amp;lt;name&amp;gt;/thruster_*/cmd (ROV)&quot; --&gt; OUT([&quot;the instance &amp;lt;name&amp;gt;:&lt;br/&gt;simulation or bridged vehicle&quot;])
+  MIX -- &quot;one std_msgs/Float64 per thruster&lt;br/&gt;/&amp;lt;name&amp;gt;/prop_*/cmd (boat)&lt;br/&gt;/&amp;lt;name&amp;gt;/thruster_*/cmd (ROV)&quot; --&gt; OUT([&quot;the instance &amp;lt;name&amp;gt;:&lt;br/&gt;simulation or bridged vehicle&quot;])
     </pre><section id="configure-the-gamepad-mapping-optional">
 <h2>Configure the gamepad mapping (optional)<a class="headerlink" href="#configure-the-gamepad-mapping-optional" title="Link to this heading"></a></h2>
 <p>A gamepad mapping ties the pad’s controls, stick axes and buttons, to the vessel’s controllable degrees of freedom: surge, sway, heave and yaw, plus the deadman button and the thrust ceiling (EPA).</p>
