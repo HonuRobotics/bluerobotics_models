@@ -61,6 +61,9 @@ def ros_logs_in_a_temporary_directory(tmp_path_factory):
     with pytest.MonkeyPatch.context() as patch:
         if 'ROS_LOG_DIR' not in os.environ:
             patch.setenv('ROS_LOG_DIR', str(tmp_path_factory.mktemp('ros_log')))
+        # A domain of its own: joy_map would find a pad publishing on /joy in
+        # the user's domain, and these tests publish on /joy themselves.
+        patch.setenv('ROS_DOMAIN_ID', str(int(uuid.uuid4().hex[:2], 16) % 33 + 67))
         yield
 
 

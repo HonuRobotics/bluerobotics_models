@@ -94,7 +94,8 @@ def test_a_live_session_is_found_under_its_instance_name(joy_map, peer):
     """/<name>/joy counts once somebody publishes on it; /joy goes first."""
     spin, node = joy_map
     unpublished = f'{peer.namespace}/a_pad_nobody_plugged/joy'
-    session = f'{peer.namespace}/joy'
+    # Sorts ahead of /joy, as /blueboat/joy and /bluerov2/joy do.
+    session = f'/a{peer.namespace}/joy'
     node.listen(unpublished)
     poll_until(lambda: unpublished in dict(node.get_topic_names_and_types()),
                'the subscription never showed in the graph', spin)
