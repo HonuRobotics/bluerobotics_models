@@ -500,6 +500,9 @@ def main(argv=None):
         except ConversionError as exc:
             failures += 1
             print(f'{part_dir.name:34s} FAILED: {exc}', file=sys.stderr)
+        except Exception as exc:  # a delivery broken in a way nobody foresaw
+            failures += 1
+            print(f'{part_dir.name:34s} FAILED: {type(exc).__name__}: {exc}', file=sys.stderr)
     if not failures:
         print('next: add the include line to urdf/parts.xacro and review the file')
     sys.exit(1 if failures else 0)

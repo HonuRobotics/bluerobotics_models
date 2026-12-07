@@ -100,8 +100,16 @@ def test_rotations_follow_the_urdf_convention():
     assert turned(0, 0, quarter, (1, 0, 0)) == pytest.approx((0, 1, 0), abs=1e-12)
     assert turned(0, quarter, 0, (1, 0, 0)) == pytest.approx((0, 0, -1), abs=1e-12)
     assert turned(quarter, 0, 0, (0, 1, 0)) == pytest.approx((0, 0, 1), abs=1e-12)
+    # A turn, not a mirror: each also takes the axis it arrives at on to the
+    # reverse of the one it left (for pitch -z to -x, which is z to x).
+    assert turned(0, 0, quarter, (0, 1, 0)) == pytest.approx((-1, 0, 0), abs=1e-12)
+    assert turned(0, quarter, 0, (0, 0, 1)) == pytest.approx((1, 0, 0), abs=1e-12)
+    assert turned(quarter, 0, 0, (0, 0, 1)) == pytest.approx((0, -1, 0), abs=1e-12)
     # Roll first, yaw last: y goes to z with the roll, and the yaw leaves z alone.
     assert turned(quarter, 0, quarter, (0, 1, 0)) == pytest.approx((0, 0, 1), abs=1e-12)
+    # Roll then pitch: y to z, z to x. Roll then yaw: z to -y, -y to x.
+    assert turned(quarter, quarter, 0, (0, 1, 0)) == pytest.approx((1, 0, 0), abs=1e-12)
+    assert turned(quarter, 0, quarter, (0, 0, 1)) == pytest.approx((1, 0, 0), abs=1e-12)
 
 
 def test_the_second_transform_is_given_in_the_frame_of_the_first():

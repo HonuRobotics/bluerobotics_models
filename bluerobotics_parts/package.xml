@@ -18,6 +18,8 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
   <buildtool_depend>ament_cmake_python</buildtool_depend>
 
+  <!-- scripts/gltf_to_yup.py -->
+  <exec_depend>python3-numpy</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
   <!-- launch/sonar_bridge.launch.py, which both vehicles' sim launches include -->
   <exec_depend>kai_sonar_bridge</exec_depend>

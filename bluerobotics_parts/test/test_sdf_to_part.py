@@ -568,6 +568,38 @@ def test_deliveries_that_cannot_be_converted_are_named(tmp_path):
     assert list((tmp_path / 'urdf').iterdir()) == []
 
 
+def test_a_delivery_broken_in_a_way_nobody_foresaw_does_not_stop_the_folder(tmp_path):
+    """It is named with the error it ran into, and the deliveries after it are still read."""
+    models = tmp_path / 'models'
+    cut_short = binary_stl(box_triangles(0.1, 0.2, 0.3))[:-20]
+    deliver(models, 'box_without_size', collision('body', '<box/>'))
+    # Between two broken ones, as the tool takes them.
+    deliver(models, 'brick', collision('body', BRICK))
+    deliver(models, 'can_without_radius', collision(
+        'body', '<cylinder><length>0.4</length></cylinder>'))
+    deliver(models, 'hull_cut_short', collision('hull', mesh('hull.stl')),
+            files={'hull.stl': cut_short})
+    deliver(models, 'mesh_without_uri', collision('hull', '<mesh/>'))
+    deliver(models, 'words_in_a_pose', collision('body', BRICK, 'a little to the left'))
+
+    # The error is Python's own, so only its kind is held to.
+    errors = {
+        'box_without_size': 'AttributeError',
+        'can_without_radius': 'TypeError',
+        'hull_cut_short': 'error',  # struct.error
+        'mesh_without_uri': 'TypeError',
+        'words_in_a_pose': 'ValueError',
+    }
+    done = run(tmp_path, '--all', 'models')
+    assert done.returncode == 1
+    assert done.stdout == reported('brick', 6, 1, 'urdf/brick.urdf.xacro')
+    said = done.stderr.splitlines()
+    assert len(said) == len(errors), done.stderr
+    for line, (part, error) in zip(said, errors.items()):
+        assert line.startswith(failed(part, f'{error}: ')[:-1]), line
+    assert [path.name for path in (tmp_path / 'urdf').iterdir()] == ['brick.urdf.xacro']
+
+
 def test_a_folder_that_is_not_a_delivery_is_reported(tmp_path):
     """Named on its own, a folder without a model.sdf fails; under --all there is nothing."""
     (tmp_path / 'models' / 'sketches').mkdir(parents=True)
