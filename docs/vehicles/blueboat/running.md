@@ -62,6 +62,10 @@ ros2 launch blueboat_gazebo sim.launch.xml \
 - **The water moves with the waves.** The boat's own hydrodynamics damps
   against the waves' water velocity as well as the current, so the boat is
   carried back and forth by them. Nothing in the vehicle changes.
+- **Boats rock in each other's wakes.** The world runs gz-maritime's wake
+  system (`gz_wake`'s `WakeWaves`), whose wakes the wave buoyancy adds to
+  the waves: with several BlueBoats spawned, each rocks in the others'
+  wakes, never in its own.
 - **The sea is a WMO sea state.** It starts at 3 (slight) and can be changed
   while running:
 
@@ -75,12 +79,23 @@ ros2 launch blueboat_gazebo sim.launch.xml \
   as in `blueboat_water.sdf`. Past sea state 6 the waves come out smaller
   than the state says (the wave field's default tile is too short for them).
 
-It needs gz-maritime's `gz_waves_provider_fft`, `gz_waves_rendering` and
-`gz_waves_buoyancy` built and on the plugin path. `test_waves` checks the
+It needs gz-maritime's `gz_waves_provider_fft`, `gz_waves_rendering`,
+`gz_waves_buoyancy` and `gz_wake` built and on the plugin path. `test_waves` checks the
 static draft on still water and the ride at sea state 4.
 
 
 
+
+## The wake
+
+Under way, the boat leaves a wake: white water behind its pontoons and the V
+of small waves spreading from them, drawn by gz-maritime's water surface in
+every world, for the cameras and the GUI. The model carries gz-maritime's
+wake plugin (`gz_wake`), one hull per pontoon, as long and as wide as the
+`hull_displacement` boxes. It takes no draft: the hulls press the water
+down in hollows that hold the boat's weight, its mass, which sets how high
+the wake is; Gazebo prints what it found when the boat spawns. A config
+without `hull_displacement` has no pontoons and leaves no wake.
 
 ## In RViz
 

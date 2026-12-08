@@ -32,6 +32,8 @@
        run. Same loading as gz_thruster: by name, from
        GZ_SIM_SYSTEM_PLUGIN_PATH. -->
   <exec_depend>gz_hydrodynamics</exec_depend>
+  <!-- The wake the boat leaves (gz-maritime's gz_wake). -->
+  <exec_depend>gz_wake</exec_depend>
   <exec_depend>gz_ocean_current</exec_depend>
   <!-- blueboat_waves.sdf: gz-maritime's wave field (the FFT engine and the
        water surface that draws it) and the buoyancy that floats the boat
