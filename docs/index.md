@@ -13,34 +13,25 @@ reconfigured from one YAML file when you want different parts.
 
 ## Where to start
 
-- Users: the [Quickstarts](quickstarts/index.md) take you from a clean machine to a running simulation, a boat driven by ArduRover and a ROV diving under ArduSub. The [Walkthroughs](walkthroughs/index.md) then take one capability at a time: tuning, a waypoint mission, changing the fitted parts, worlds, several vehicles, teleoperation.
-- Reference: one manual per vehicle ([BlueBoat](vehicles/blueboat/index.md), [BlueROV2](vehicles/bluerov2/index.md)) with launch arguments, topics and configuration, and the [parts catalog](reference/parts-catalog.md).
-- Developers: [design](developers/design/index.md), the SITL spec, vehicle parameter derivations, extending the parts library and [contributing](developers/contributing.md).
+- New here: setup and the tutorials are in the gz-maritime docs. [Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) takes you from a clean machine to a running simulation, and [Add an autopilot](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html) to a boat driven by ArduRover and a ROV diving under ArduSub.
+- [Vehicles](vehicles/index.md): one manual per vehicle ([BlueBoat](vehicles/blueboat/index.md), [BlueROV2](vehicles/bluerov2/index.md)) with launch arguments, topics and configuration.
+- [How-to guides](how-to/index.md): change the fitted parts, tune the vehicles under ArduPilot, teleoperate with a gamepad.
+- [Reference](reference/index.md): the parts catalog and slots.
+- [Design](design/index.md): how the models are built and why, the SITL spec and the vehicle parameter derivations.
+- [Contributing](contributing/index.md): the workflow, and how to add a part.
 
-These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source in the drydock container.
+These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source.
 Use the version flyout (lower left) to switch documentation between ROS
 distributions.
 
 ```{toctree}
 :hidden:
-:caption: Users
+:maxdepth: 3
 
-Quickstarts <quickstarts/index>
-Walkthroughs <walkthroughs/index>
-Troubleshooting <walkthroughs/troubleshooting>
-```
-
-```{toctree}
-:hidden:
-:caption: Reference
-
+Home <self>
 Vehicles <vehicles/index>
-Parts catalog <reference/index>
-```
-
-```{toctree}
-:hidden:
-:caption: Developers
-
-Developers <developers/index>
+How-to guides: goals <how-to/index>
+Reference: information <reference/index>
+Design <design/index>
+Contributing <contributing/index>
 ```

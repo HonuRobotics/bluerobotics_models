@@ -1,6 +1,6 @@
 # Binary install (future)
 
-Parked for later. Binary packages are a work in progress and are not part of the tested workflow while the repositories are changing quickly; the supported path is the source build in [Set up the drydock workspace](../quickstarts/setup.md).
+Parked for later. Binary packages are a work in progress and are not part of the tested workflow while the repositories are changing quickly; the supported path is the source build in [Set up the workspace](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/setup.html).
 
 ## Install from ROS packages (debs)
 
@@ -27,7 +27,7 @@ From a binary (deb) install nothing under `/opt/ros` should be edited, and
 there is no workspace to rebuild. The vehicle is still fully configurable:
 every artifact (URDF, composed Gazebo model, ros_gz bridge config) is
 generated from a config file on demand, by the same tools the build uses
-(writing the config: [Change the fitted parts](../walkthroughs/change-parts.md)).
+(writing the config: [Change the fitted parts](../how-to/change-parts.md)).
 
 ### The launch does it for you
 

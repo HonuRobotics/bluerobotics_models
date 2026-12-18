@@ -6,10 +6,10 @@ This closed-loop mode is Ardu's `ACRO` mode where R/C channel 3 is a speed comma
 
 ## Prerequisites
 
-[Drive the BlueBoat with ArduRover](../quickstarts/sitl-blueboat.md) passes.
+[Drive the BlueBoat with ArduRover](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/blueboat-ardurover.html) passes.
 
 ## Steps
-All commands are issued within the drydock dev container. Two shells, as in the SITL quickstart.
+Run every command in a shell with the workspace sourced. Two shells, as in the SITL quickstart.
 
 First, the simulation:
 
@@ -61,7 +61,7 @@ Scaling from PWM to speed setpoint is set by `SPEED_MAX` in `blueboat_gazebo/par
 
 
 Results in
-![Surge closed loop response, full fwd](./images/surge_acro_tuned_full.png)
+![Surge closed loop response, full fwd](images/surge_acro_tuned_full.png)
 
 
 Sending half speed command 
@@ -71,7 +71,7 @@ rc 3 1700
 
 Results:
 
-![Surge closed-loop response, half fwd](./images/surge_acro_tuned_half.png)
+![Surge closed-loop response, half fwd](images/surge_acro_tuned_half.png)
 
 #### Yaw-rate control
 
@@ -92,7 +92,7 @@ The `ACRO_TURN_RATE` parameter controls the mapping from R/C PWM to yaw-rate set
 
 Results:
 
-![Yaw closed-loop response, full](./images/yaw_acro_tuned.png)
+![Yaw closed-loop response, full](images/yaw_acro_tuned.png)
 
 Note: when first developed (see open-loop tuning in [./parameters.md]) the closed-loop yaw response held a constant bias - the achieved rate was above the setpoint.  This suggests that the FF term was not a match with the open-loop plant DC gain. 
 
@@ -115,4 +115,4 @@ and with linear damping the plant gain is `G = k / nR`. Setting `G = 1/FF` gives
 
 ## Summary
 
-This walkthrough demonstrates and verifies the tuning of the various boat and autopilot parameters to achieve the desired closed-loop performance in `ACRO` mode that mimics the closed-loop behavior of the hardware.   Because there are many more model parameters than test cases, we have many "colinear regressors" and an infinite number of parameter sets equally "correct" in terms of closed-loop behavior.  Our approach, discussed more in [Parameters](../vehicles/blueboat/parameters.md), is to leave fixed what we know (a few physical parameters, thruster characteristics and autopilot settings) to modify the unknowns (hydrodynamic parameters) to design the closed-loop response. 
+This walkthrough demonstrates and verifies the tuning of the various boat and autopilot parameters to achieve the desired closed-loop performance in `ACRO` mode that mimics the closed-loop behavior of the hardware.   Because there are many more model parameters than test cases, we have many "colinear regressors" and an infinite number of parameter sets equally "correct" in terms of closed-loop behavior.  Our approach, discussed more in [Parameters](../design/blueboat-parameters.md), is to leave fixed what we know (a few physical parameters, thruster characteristics and autopilot settings) to modify the unknowns (hydrodynamic parameters) to design the closed-loop response. 

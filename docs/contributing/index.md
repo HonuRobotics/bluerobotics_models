@@ -63,3 +63,16 @@ branch deploy that branch. Locally:
 pip install -r docs/requirements.txt
 sphinx-build -W docs _build/html && python3 -m http.server -d _build/html
 ```
+
+## Extend the library
+
+- [Add a part](add-part.md)
+- [Add a sensor part](add-sensor-part.md)
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+add-part
+add-sensor-part
+```
