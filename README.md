@@ -11,7 +11,7 @@ The site covers quickstarts, walkthroughs, a reference manual for each vehicle a
 
 ## Quick start
 
-Start with the [Quickstarts](https://honurobotics.github.io/bluerobotics_models/lyrical/quickstarts/index.html): they set up the drydock container and a source build, then run the BlueBoat and the BlueROV2, first on their own and then under ArduPilot SITL.
+Start with [Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html), in the gz-maritime docs: the tutorials set up a source build, then run the BlueBoat and the BlueROV2, first on their own and then under ArduPilot SITL.
 
 ## Contributing
 

@@ -1,46 +1,60 @@
 # BlueRobotics Models
 
-Simulation ready models of the [Blue Robotics](https://bluerobotics.com)
-vehicles for **ROS 2** and **Gazebo**. Each vehicle is assembled from a
-shared library of parts (hulls, thrusters, propellers, brackets, sensors),
-ships as a complete default model that needs no configuration, and can be
-reconfigured from one YAML file when you want different parts.
+Simulation models of the [Blue Robotics](https://bluerobotics.com) ROV and USV vehicles for ROS 2 and Gazebo. 
 
-- **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder
-  fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
-- **BlueROV2**: vectored six or eight thruster ROV with camera, sonar, DVL and
-  manipulator parts: [BlueROV2 manual](vehicles/bluerov2/index.md)
+````{list-table}
+:widths: 50 50
+
+* - ```{figure} images/blueboat-studio.jpg
+    :alt: The BlueBoat model
+    :target: vehicles/blueboat/index.html
+
+    BlueBoat (USV)
+    ```
+  - ```{figure} images/bluerov2-studio.jpg
+    :alt: The BlueROV2 model
+    :target: vehicles/bluerov2/index.html
+
+    BlueROV2 (ROV)
+    ```
+````
+
+Each vehicle is assembled from a shared library of parts (hulls, thrusters, propellers, brackets, sensors), ships as a complete default model that needs no configuration, and can be reconfigured from one YAML file when you want different parts.
+
+- **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
+- **BlueROV2**: vectored six or eight thruster ROV with camera, sonar, DVL and manipulator parts: [BlueROV2 manual](vehicles/bluerov2/index.md)
 
 ## Where to start
 
-- Users: the [Quickstarts](quickstarts/index.md) take you from a clean machine to a running simulation, a boat driven by ArduRover and a ROV diving under ArduSub. The [Walkthroughs](walkthroughs/index.md) then take one capability at a time: tuning, a waypoint mission, changing the fitted parts, worlds, several vehicles, teleoperation.
-- Reference: one manual per vehicle ([BlueBoat](vehicles/blueboat/index.md), [BlueROV2](vehicles/bluerov2/index.md)) with launch arguments, topics and configuration, and the [parts catalog](reference/parts-catalog.md).
-- Developers: [design](developers/design/index.md), the SITL spec, vehicle parameter derivations, extending the parts library and [contributing](developers/contributing.md).
+- Setup: 
+    - [gz-maritime, Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) to setup the compantion `gz-martime` environment   
+    - [gz-maritime, Add an autopilot](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html) to a boat driven by ArduRover and a ROV diving under ArduSub.
+- [Vehicles](vehicles/index.md): 
+    - [BlueBoat](vehicles/blueboat/index.md), 
+    - [BlueROV2](vehicles/bluerov2/index.md)
+- [How-to guides](how-to/index.md): change the fitted parts, tune the vehicles under ArduPilot, teleoperate with a gamepad.
+- [Reference](reference/index.md): the parts catalog and slots.
+- [Design](design/index.md): how the models are built and why, the SITL spec and the vehicle parameter derivations.
+- [Contributing](contributing/index.md): the workflow, and how to add a part.
 
-These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source in the drydock container.
-Use the version flyout (lower left) to switch documentation between ROS
-distributions.
-
-```{toctree}
-:hidden:
-:caption: Users
-
-Quickstarts <quickstarts/index>
-Walkthroughs <walkthroughs/index>
-Troubleshooting <walkthroughs/troubleshooting>
-```
+These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source. Use the version flyout (lower left) to switch documentation between ROS distributions.
 
 ```{toctree}
 :hidden:
-:caption: Reference
+:maxdepth: 3
 
+Home <self>
 Vehicles <vehicles/index>
-Parts catalog <reference/index>
+How-to guides: goals <how-to/index>
+Reference: information <reference/index>
+Design <design/index>
+Contributing <contributing/index>
 ```
 
 ```{toctree}
 :hidden:
-:caption: Developers
+:caption: Companion docs
 
-Developers <developers/index>
+gz-maritime <https://honurobotics.github.io/gz-maritime/lyrical/>
+holybro_models <https://honurobotics.github.io/holybro_models/lyrical/>
 ```

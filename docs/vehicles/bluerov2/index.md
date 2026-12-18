@@ -5,7 +5,7 @@ The BlueROV2 is a vectored thruster ROV, assembled from the
 (8 thruster) configurations, with camera, sonar, DVL and manipulator
 parts.
 
-To dive it under ArduSub start from [Dive the BlueROV2 with ArduSub](../../quickstarts/sitl-bluerov2.md); how its parameters were derived is in [BlueROV2 parameters](parameters.md).
+To dive it under ArduSub start from [Dive the BlueROV2 with ArduSub](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/bluerov2-ardusub.html); how its parameters were derived is in [BlueROV2 parameters](../../design/bluerov2-parameters.md).
 
 ```{toctree}
 :maxdepth: 1

@@ -152,7 +152,7 @@ The sway, heave and yaw top speeds are guesses, to be revised as we learn more; 
 
 This differs from the boat. There, because we had estimates on the maximum surge and yaw rate from the Ardu configuration, we could tune with the objective of matching the specified closed-loop response.  Here we do something similar in that we first set open loop from estimated top speeds, and the check is mostly automated: a test commands each axis and reports what the vehicle did, and a person reads the report and spot-checks it in the viewport.
 
-**1. Run the autmated, headless motion tests.** In drydock:
+**1. Run the autmated, headless motion tests.** With the workspace sourced:
 
 This test runs automated open-loop command tests, providing fixed command efforts in each controllable degree of freedom (surge, sway, heave an yaw).  The commands are giving in both +/- directions.  They pass through teleop mixer thrust allocation (not the ArduSub vectored thrust allocaion)
 
