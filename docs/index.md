@@ -1,15 +1,9 @@
 # BlueRobotics Models
 
-Simulation ready models of the [Blue Robotics](https://bluerobotics.com)
-vehicles for **ROS 2** and **Gazebo**. Each vehicle is assembled from a
-shared library of parts (hulls, thrusters, propellers, brackets, sensors),
-ships as a complete default model that needs no configuration, and can be
-reconfigured from one YAML file when you want different parts.
+Simulation ready models of the [Blue Robotics](https://bluerobotics.com) vehicles for ROS 2 and Gazebo. Each vehicle is assembled from a shared library of parts (hulls, thrusters, propellers, brackets, sensors), ships as a complete default model that needs no configuration, and can be reconfigured from one YAML file when you want different parts.
 
-- **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder
-  fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
-- **BlueROV2**: vectored six or eight thruster ROV with camera, sonar, DVL and
-  manipulator parts: [BlueROV2 manual](vehicles/bluerov2/index.md)
+- **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
+- **BlueROV2**: vectored six or eight thruster ROV with camera, sonar, DVL and manipulator parts: [BlueROV2 manual](vehicles/bluerov2/index.md)
 
 ## Where to start
 
@@ -20,9 +14,7 @@ reconfigured from one YAML file when you want different parts.
 - [Design](design/index.md): how the models are built and why, the SITL spec and the vehicle parameter derivations.
 - [Contributing](contributing/index.md): the workflow, and how to add a part.
 
-These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source.
-Use the version flyout (lower left) to switch documentation between ROS
-distributions.
+These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source. Use the version flyout (lower left) to switch documentation between ROS distributions.
 
 ```{toctree}
 :hidden:

@@ -2,9 +2,7 @@
 
 How-to guides for this repository's vehicles, each starting from a running simulation ([Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) in the gz-maritime docs).
 
-The examples use the BlueBoat; the same steps apply to the BlueROV2 with
-the names swapped (`blueboat` to `bluerov2` in packages, configs and
-topics), and the few genuine vehicle differences are called out inline.
+The examples use the BlueBoat; the same steps apply to the BlueROV2 with the names swapped (`blueboat` to `bluerov2` in packages, configs and topics), and the few genuine vehicle differences are called out inline.
 
 - [Change the fitted parts](change-parts.md)
 - [Tuning of closed-loop response for BlueBoat](tune-sitl-boat.md)
