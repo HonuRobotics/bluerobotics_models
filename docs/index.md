@@ -1,14 +1,20 @@
 # BlueRobotics Models
 
-Simulation ready models of the [Blue Robotics](https://bluerobotics.com) vehicles for ROS 2 and Gazebo. Each vehicle is assembled from a shared library of parts (hulls, thrusters, propellers, brackets, sensors), ships as a complete default model that needs no configuration, and can be reconfigured from one YAML file when you want different parts.
+Simulation models of the [Blue Robotics](https://bluerobotics.com) ROV and USV vehicles for ROS 2 and Gazebo. 
+
+Each vehicle is assembled from a shared library of parts (hulls, thrusters, propellers, brackets, sensors), ships as a complete default model that needs no configuration, and can be reconfigured from one YAML file when you want different parts.
 
 - **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
 - **BlueROV2**: vectored six or eight thruster ROV with camera, sonar, DVL and manipulator parts: [BlueROV2 manual](vehicles/bluerov2/index.md)
 
 ## Where to start
 
-- New here: setup and the tutorials are in the gz-maritime docs. [Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) takes you from a clean machine to a running simulation, and [Add an autopilot](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html) to a boat driven by ArduRover and a ROV diving under ArduSub.
-- [Vehicles](vehicles/index.md): one manual per vehicle ([BlueBoat](vehicles/blueboat/index.md), [BlueROV2](vehicles/bluerov2/index.md)) with launch arguments, topics and configuration.
+- Setup: 
+    - [gz-maritime, Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) to setup the compantion `gz-martime` environment   
+    - [gz-maritime, Add an autopilot](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html) to a boat driven by ArduRover and a ROV diving under ArduSub.
+- [Vehicles](vehicles/index.md): 
+    - [BlueBoat](vehicles/blueboat/index.md), 
+    - [BlueROV2](vehicles/bluerov2/index.md)
 - [How-to guides](how-to/index.md): change the fitted parts, tune the vehicles under ArduPilot, teleoperate with a gamepad.
 - [Reference](reference/index.md): the parts catalog and slots.
 - [Design](design/index.md): how the models are built and why, the SITL spec and the vehicle parameter derivations.
@@ -26,4 +32,12 @@ How-to guides: goals <how-to/index>
 Reference: information <reference/index>
 Design <design/index>
 Contributing <contributing/index>
+```
+
+```{toctree}
+:hidden:
+:caption: Companion docs
+
+gz-maritime <https://honurobotics.github.io/gz-maritime/lyrical/>
+holybro_models <https://honurobotics.github.io/holybro_models/lyrical/>
 ```
