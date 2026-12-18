@@ -2,6 +2,23 @@
 
 Simulation models of the [Blue Robotics](https://bluerobotics.com) ROV and USV vehicles for ROS 2 and Gazebo. 
 
+````{list-table}
+:widths: 50 50
+
+* - ```{figure} images/blueboat-studio.jpg
+    :alt: The BlueBoat model
+    :target: vehicles/blueboat/index.html
+
+    BlueBoat (USV)
+    ```
+  - ```{figure} images/bluerov2-studio.jpg
+    :alt: The BlueROV2 model
+    :target: vehicles/bluerov2/index.html
+
+    BlueROV2 (ROV)
+    ```
+````
+
 Each vehicle is assembled from a shared library of parts (hulls, thrusters, propellers, brackets, sensors), ships as a complete default model that needs no configuration, and can be reconfigured from one YAML file when you want different parts.
 
 - **BlueBoat**: twin hull differential drive USV with the Ping2 echosounder fitted by default: [BlueBoat manual](vehicles/blueboat/index.md)
