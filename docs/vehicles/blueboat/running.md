@@ -14,7 +14,7 @@ is expected and harmless.
 This image shows the visualization of the base_link coordinate system to verify that the visual model has the correct placement and orientation, that the base_link coordinate system origin is located at the correct place, as specified by the datum specification in the part model (see commissioning) and that the orientation of the coordinate system relative the semantic front-left-up convention of ISO and ROS-REP.
 ![Blueboat in gz with base frame](images/blueboat_gz_base_cs.png)
 
-This image shows the same scenario with botht the base_link and the base_link_visual coordinate systems.   You can see that the base_link_visual coordinate system complies with the gltf 2.0 convention. 
+This image shows the same scenario with both the base_link and the base_link_visual coordinate systems.   You can see that the base_link_visual coordinate system complies with the gltf 2.0 convention. 
 ![Blueboat in gz with base and visual](images/bleuboat_gz_baseviz_cs.png)
 
 To run a custom vehicle instead, pass its config with `config_file:=`;
@@ -26,7 +26,7 @@ the [configuration page](configuration.md) lists the slots and
 | Argument | Default | Meaning |
 |---|---|---|
 | `config_file` | the shipped config | Vehicle config, expanded at launch. |
-| `name` | `blueboat` | Instance name: the Gazebo model name and the topic namespace (`/<name>/...`); letters, digits and underscores. The worlds here float only the default name; see [Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides). |
+| `name` | `blueboat` | Instance name: the Gazebo model name and the topic namespace (`/<name>/...`); letters, digits and underscores. The worlds here float only the default name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides). |
 | `x`, `y`, `z` | `0`, `0`, the water default | Spawn position (m); the default sits at the waterline. |
 | `roll`, `pitch`, `yaw` | `0` | Spawn orientation (rad). |
 | `world` | the water world | Vehicle free world SDF to spawn into. |
@@ -99,5 +99,5 @@ and joint states arrive as `/blueboat/joint_states`, so RViz next to
 `sim.launch.xml` needs its fixed frame, its RobotModel TF prefix and its
 joint states pointed at the instance.
 
-Image showing expected RVIZ results with TF frames visualied to show that transforms from gltf 2.0 to RVIZ have resulted in geometry consistent with ISO/ROS-REP coordinate convention.
+Image showing expected RVIZ results with TF frames visualized to show that transforms from gltf 2.0 to RVIZ have resulted in geometry consistent with ISO/ROS-REP coordinate convention.
 ![BB in rviz](images/blueboat_rviz_cs.png)

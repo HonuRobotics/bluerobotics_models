@@ -21,7 +21,7 @@ Each thruster plugin subscribes to a gz transport topic. Each of those gz
 topics is bridged to ROS and named after its motor, under the instance
 name, `<name>`: `blueboat` for the default instance, which the commands
 below use, or whatever the boat was spawned as
-([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
+([Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
 
 | ROS Topic | Description | Message type |
 |---|---|---|
