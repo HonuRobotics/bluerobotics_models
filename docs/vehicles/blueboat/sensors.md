@@ -11,7 +11,7 @@ sensors can be added following the
 | Sensor | Part | Slot | Fitted in the shipped config |
 |---|---|---|---|
 | IMU, compass, GPS | the boat itself | | always |
-| Ping2 echosounder | `ping_singlebeam` | `ping` (on the integration kit bracket, itself in the chassis `ping_mount` slot) | no |
+| Ping2 echosounder | `ping_singlebeam` | free placed; or `ping` (on the integration kit bracket, itself in the chassis `ping_mount` slot) | yes, free placed |
 | Omniscan 450 SS sidescan | `omniscan_450_sidescan` | free placed | no (`blueboat_sonar.yaml`) |
 | Surveyor 240-16 profiler | `surveyor_multibeam` | free placed | no (`blueboat_sonar.yaml`) |
 

@@ -1,6 +1,6 @@
 # Configuration
 
-The vehicle config (`blueboat_description/config/blueboat.yaml`, or any file passed as `config_file:=`) lists the fitted parts. The shipped config sets `slot_defaults: false` and fits the chassis and its two propellers only. With `slot_defaults: true`, or the key left out, every slot fills itself with the default in the table below, and the config states differences only.
+The vehicle config (`blueboat_description/config/blueboat.yaml`, or any file passed as `config_file:=`) lists the fitted parts. The shipped config sets `slot_defaults: false` and fits the chassis, its two propellers and the Ping2 echosounder, free placed where the Ping2 kit puts it, without the bracket. With `slot_defaults: true`, or the key left out, every slot fills itself with the default in the table below, and the config states differences only.
 
 ## Hull displacement
 

@@ -16,6 +16,8 @@ The shipped config sets `slot_defaults: false`, so the vehicle is exactly its `p
 
 ## Fit the Ping2 kit
 
+The shipped config places the Ping without its bracket. Remove that entry first.
+
 ```yaml
 parts:
   - {slot: ping_mount, type: blueboat_ping_singlebeam_mount}
