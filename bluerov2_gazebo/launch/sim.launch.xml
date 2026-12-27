@@ -33,7 +33,7 @@
        default="$(find-pkg-share bluerov2_description)/config/bluerov2.yaml"
        description="Vehicle vehicle config, expanded at launch."/>
   <arg name="name" default="bluerov2"
-       description="Instance name: the Gazebo model name and the topic namespace (/&lt;name&gt;/...); letters, digits and underscores. The worlds here float only bluerov2::buoyancy_displacement by name, so another name floats only in a world that lists it or reads the displacement marks (see gz-maritime docs, tutorials/worlds/several-vehicles)."/>
+       description="Instance name: the Gazebo model name and the topic namespace (/&lt;name&gt;/...); letters, digits and underscores. The worlds here float only bluerov2::buoyancy_displacement by name, so another name floats only in a world that lists it or reads the displacement marks (see gz-maritime docs, how-to/several-vehicles)."/>
   <arg name="x" default="0" description="Spawn position x (m)."/>
   <arg name="y" default="0" description="Spawn position y (m)."/>
   <arg name="z" default="-2.5" description="Spawn z (m); the default is mid water in the 5 m pool, where the neutral shipped trim holds depth."/>

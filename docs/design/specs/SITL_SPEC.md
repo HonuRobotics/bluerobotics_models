@@ -50,7 +50,7 @@ Both vehicles are in scope up to and including phase 5. Phases 0 to 2 were BlueB
 
 **Objective:** have `ardupilot_gazebo` and the ArduPilot firmware building and running inside drydock, and a setup document written alongside the work rather than after it. Nothing of ours is involved — this establishes the toolchain and proves the loop closes on a vehicle somebody else wrote.
 
-*Verified by* the procedure in [Set up ArduPilot SITL](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/ardupilot-setup.html)
+*Verified by* the procedure in [Set up ArduPilot SITL](https://honurobotics.github.io/gz-maritime/lyrical/how-to/autopilot/ardupilot-setup.html)
 
 
 ### Phase 1 — BlueBoat under ArduRover, newtons interface

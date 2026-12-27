@@ -94,7 +94,7 @@ Results:
 
 ![Yaw closed-loop response, full](images/yaw_acro_tuned.png)
 
-Note: when first developed (see open-loop tuning in [./parameters.md]) the closed-loop yaw response held a constant bias - the achieved rate was above the setpoint.  This suggests that the FF term was not a match with the open-loop plant DC gain. 
+Note: when first developed (see open-loop tuning in [BlueBoat parameters](../design/blueboat-parameters.md)) the closed-loop yaw response held a constant bias - the achieved rate was above the setpoint.  This suggests that the FF term was not a match with the open-loop plant DC gain. 
 
 With `ATC_STR_RAT_I` at 0 there is no integrator to adapt to the mismatch between FF and DC Gain. Writing `G` for the plant's DC gain in rad/s per unit steering output:
 

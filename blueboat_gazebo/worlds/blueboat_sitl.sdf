@@ -10,7 +10,7 @@
       source ~/maritime_ws/thirdparty/setup-ardupilot.sh
       gz sim -v4 -r blueboat_sitl.sdf
 
-  then, in a second shell, sim_vehicle.py; see gz-maritime docs, tutorials/autopilot/ardupilot-setup.
+  then, in a second shell, sim_vehicle.py; see gz-maritime docs, how-to/autopilot/ardupilot-setup.
 -->
 <sdf version="1.12" xmlns:gz="http://gazebosim.org/schema">
   <world name="blueboat_sitl">

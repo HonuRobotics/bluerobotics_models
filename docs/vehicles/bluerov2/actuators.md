@@ -30,7 +30,7 @@ Each thruster plugin subscribes to a gz transport topic. Each of those gz
 topics is bridged to ROS and indexed by number, starting at 1, under the
 instance name, `<name>`: `bluerov2` for the default instance, which the
 commands below use, or whatever the vehicle was spawned as
-([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html)).
+([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
 
 | ROS Topic | Description | Message type |
 |---|---|---|
