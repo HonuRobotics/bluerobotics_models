@@ -27,10 +27,11 @@ Each vehicle is assembled from a shared library of parts (hulls, thrusters, prop
 ## Where to start
 
 - Setup: 
-    - [gz-maritime, Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) to setup the compantion `gz-martime` environment   
-    - [gz-maritime, Add an autopilot](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html) to a boat driven by ArduRover and a ROV diving under ArduSub.
-- [Vehicles](vehicles/index.md): 
-    - [BlueBoat](vehicles/blueboat/index.md), 
+    - [gz-maritime, Tutorials](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/index.html) to set up the companion `gz-maritime` environment.
+    - [gz-maritime, Autopilots](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html): a boat driven by ArduRover and a ROV diving under ArduSub.
+- Run a vehicle: "Launch and worlds" for the [BlueBoat](vehicles/blueboat/running.md) and the [BlueROV2](vehicles/bluerov2/running.md).
+- [Vehicles](vehicles/index.md):
+    - [BlueBoat](vehicles/blueboat/index.md)
     - [BlueROV2](vehicles/bluerov2/index.md)
 - [How-to guides](how-to/index.md): change the fitted parts, tune the vehicles under ArduPilot, teleoperate with a gamepad.
 - [Reference](reference/index.md): the parts catalog and slots.
