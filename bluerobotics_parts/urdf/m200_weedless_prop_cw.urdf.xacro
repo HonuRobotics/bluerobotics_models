@@ -3,7 +3,7 @@
   m200_weedless_prop_cw part macro for blueboat
   Identical to m200_weedless_prop_ccw.urdf.xacro
 
-  Values derived according to src/bluerobotics_models/docs/vehicles/blueboat/parameters.md
+  Values derived according to src/bluerobotics_models/docs/design/blueboat-parameters.md
 
   For the `drive` dictionary, `max_thrust` and `min_thrust` are in Newtons, and `rotation` indicates the propeller rotation direction.  `diameter`, is a bit confusing because it controls both the visual representation (how fast the prop spins for a given command) and, in certain modes, how the command is interpreted.   Not really ideal, but it works for now.  We declare a physical diameter value here, but it does not dictate the size of the visual or how it affects physics, just with how fast the propeller rotation is animated.  
 -->

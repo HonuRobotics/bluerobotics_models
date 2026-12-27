@@ -10,7 +10,7 @@
   Drive: T200 bench thrust at the vehicle's pack voltage, from Blue Robotics'
   published performance data, and the ESC's zero-thrust band as a deadband.
   A vehicle that loses thrust to its installation scales them. Derivation
-  and sources: docs/vehicles/bluerov2/parameters.md.
+  and sources: docs/design/bluerov2-parameters.md.
 
   Contract (see parts.xacro): <part>_info exports the metadata (attach,
   slots, frames, drive); <part> instantiates the link, its mounting joint

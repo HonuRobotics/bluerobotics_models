@@ -136,7 +136,7 @@
              weight, so the choice is plausible. -->
         <origin xyz="0.00035 0 0.123784" rpy="0 0 0"/>
         <!-- Chosen so the assembled vehicle matches Blue Robotics' published
-             weight in air: docs/vehicles/bluerov2/parameters.md, Mass. -->
+             weight in air: docs/design/bluerov2-parameters.md, Mass. -->
         <mass value="9.36"/>
         <!-- Bare hull: the T200 bodies and props are parts on the
              thruster_body / thruster slots. Tensor scaled to this mass. -->

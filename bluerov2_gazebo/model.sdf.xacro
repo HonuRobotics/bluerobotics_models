@@ -40,7 +40,7 @@
        generated; true adds an IMU and the ArduPilotPlugin, so ArduSub can
        drive the ROV instead of ROS 2 topics. Two models come out of this one
        source: model://bluerov2 and model://bluerov2_with_ardupilot. See
-       docs quickstarts/sitl-bluerov2. -->
+       gz-maritime docs, tutorials/autopilot/bluerov2-ardusub. -->
   <xacro:arg name="ardupilot" default="false"/>
   <xacro:property name="ardupilot" value="${'$(arg ardupilot)'.lower() == 'true'}"/>
 
@@ -76,7 +76,7 @@
        So we introduce a derived factor to correct for this as a 
        multiplier on the bench thrust. The Heavy
        has no published bollard figures and takes the same factor as an
-       assumption. Derivation: docs/vehicles/bluerov2/parameters.md. -->
+       assumption. Derivation: docs/design/bluerov2-parameters.md. -->
   <xacro:property name="thrust_install_factor" value="0.74"/>
   <xacro:macro name="prop_thruster" params="name drive topic_base">
     <plugin filename="gz-maritime-thruster-system"
@@ -459,7 +459,7 @@
          Surge, sway, heave and yaw are a coarse identification from the
          published bollard thrust and top speeds; roll and pitch are not
          closed on this vehicle and keep their earlier reference value.
-         Derivation: docs/vehicles/bluerov2/parameters.md.
+         Derivation: docs/design/bluerov2-parameters.md.
          gz-maritime's Hydrodynamics (gz_hydrodynamics): the same
          coefficients as gz-sim's, damped against the water rather than the
          ground, so the ROV drifts with the world's ocean current.

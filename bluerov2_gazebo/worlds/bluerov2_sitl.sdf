@@ -5,7 +5,7 @@
   that vehicle's sensor needs.
 
   Running it takes two shells and the workspace sourced before the ArduPilot
-  environment; the whole procedure is in docs/quickstarts/sitl-bluerov2.
+  environment; the whole procedure is in gz-maritime docs, tutorials/autopilot/bluerov2-ardusub.
 -->
 <sdf version="1.12" xmlns:gz="http://gazebosim.org/schema">
   <world name="bluerov2_sitl">
