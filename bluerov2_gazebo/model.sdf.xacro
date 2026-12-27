@@ -538,7 +538,7 @@
         <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
         <lock_step>1</lock_step>
 
-        <!-- base_link is x forward, y left, z up (docs reference/frames), and
+        <!-- base_link is x forward, y left, z up (docs reference/parts-catalog, Frames), and
              ArduPilot wants x forward, y right, z down: roll 180. The world
              transform is the usual Gazebo-ENU to NED. Both are the standard
              values because this model follows the ordinary convention - the
