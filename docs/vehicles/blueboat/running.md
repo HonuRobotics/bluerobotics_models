@@ -39,7 +39,7 @@ By default the boat is spawned into the open water world
 (`blueboat_water.sdf`: graded buoyancy, a seabed at 3 m and a visual
 surface). The `world:=` argument swaps the environment without changing
 anything else about the simulation: pass any vehicle free world SDF
-([Run in your own world](https://honurobotics.github.io/gz-maritime/lyrical/how-to/own-world.html)):
+([Use your own world](https://honurobotics.github.io/gz-maritime/lyrical/how-to/own-world.html)):
 
 ```bash
 ros2 launch blueboat_gazebo sim.launch.xml world:=/path/my_world.sdf

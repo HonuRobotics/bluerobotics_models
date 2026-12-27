@@ -209,7 +209,7 @@ It prints the per-thruster commands and holds them until Ctrl+C (`--timeout -1`;
 
 (In the future, this utility script may be replace by a future keyboard teleop configuration - see issue #77)
 
-This manual validation is less algorithmic and engineering judgement.  It helps to have piloted one of these ROV's in the past.  They are snappy and responsive, so the user should verify it "feels" similar.  Also, because we will be mainly using this under the control of ArduSub, we can afford to have the open-loop ROV tuned to be more controllable and then regulate the max rates using ArduSub settings.
+This manual validation is less algorithmic and engineering judgment.  It helps to have piloted one of these ROV's in the past.  They are snappy and responsive, so the user should verify it "feels" similar.  Also, because we will be mainly using this under the control of ArduSub, we can afford to have the open-loop ROV tuned to be more controllable and then regulate the max rates using ArduSub settings.
 
 ## Modes
 

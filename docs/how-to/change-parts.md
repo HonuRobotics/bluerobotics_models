@@ -1,7 +1,7 @@
 # Change the fitted parts
 
 Change which parts a vehicle carries by editing its config. The concepts (slots, defaults, free
-placement) are explained in [Configuring the BlueBoat](../vehicles/blueboat/configuration.md);
+placement) are explained in [BlueBoat configuration](../vehicles/blueboat/configuration.md);
 the full key list is in [Configuration keys](../reference/parts-catalog.md#configuration-keys).
 
 Start from a copy of the shipped config:
@@ -55,6 +55,8 @@ parts:
 ```
 
 ## Rename the Ping topics
+
+In the shipped config, add `topic: sonar` to the existing Ping entry. With the Ping2 kit fitted:
 
 ```yaml
 parts:
