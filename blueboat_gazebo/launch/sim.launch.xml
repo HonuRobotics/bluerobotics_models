@@ -26,7 +26,7 @@
   <arg name="gui" default="true" description="Launch the Gazebo GUI."/>
   <arg name="config_file"
        default="$(find-pkg-share blueboat_description)/config/blueboat.yaml"
-       description="Vehicle vehicle config, expanded at launch."/>
+       description="Vehicle config, expanded at launch."/>
   <arg name="name" default="blueboat"
        description="Instance name: the Gazebo model name and the topic namespace (/&lt;name&gt;/...); letters, digits and underscores. The flat-water worlds here float only blueboat::hull_displacement, by name, so in them another name floats only in a world that lists it; blueboat_waves.sdf floats the marked collisions of any name (see gz-maritime docs, how-to/several-vehicles)."/>
   <arg name="x" default="0" description="Spawn position x (m)."/>

@@ -23,12 +23,16 @@
       3 RR cw, 4 RL cw); default the matching t200 prop
     thruster_5 .. thruster_8: corner verticals (5 FR ccw, 6 FL cw,
       7 RR cw, 8 RL ccw)
+    thruster_body_1 .. thruster_body_8: t200_thruster (default), the T200's
+      body, at the pose of its propeller
     camera: explorehd_camera (default) or marinesitu_c3
     sonar: ping360; default none
     dvl: dvl_a50; default none
     gripper: newton_gripper or sediment_sampler; default none
     payload: payload_skid; default none
     rack: roof_rack; default none
+  The propellers turn on continuous joints; every other slot is fixed.
+  This comment is the reference for the slots: the docs link here.
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 

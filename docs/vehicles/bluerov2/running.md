@@ -18,21 +18,23 @@ ros2 launch bluerov2_gazebo sim.launch.xml \
 ```
 
 To run a custom vehicle instead, pass its config with `config_file:=`;
-the [configuration page](configuration.md) lists the slots and
+the [configuration page](configuration.md) describes the slots and
 [Change the fitted parts](../../how-to/change-parts.md) walks through writing one.
 
 ## Launch arguments
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `config_file` | the shipped config | Vehicle config, expanded at launch. |
-| `name` | `bluerov2` | Instance name: the Gazebo model name and the topic namespace (`/<name>/...`); letters, digits and underscores. The worlds here float only the default name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides). |
-| `x`, `y`, `z` | `0`, `0`, the pool default | Spawn position (m); the default is mid water in the pool. |
-| `roll`, `pitch`, `yaw` | `0` | Spawn orientation (rad). |
-| `world` | the pool world | Vehicle free world SDF to spawn into. |
-| `gui` | `true` | Launch the Gazebo GUI. |
-| `rviz` | `false` | Start RViz on the instance's frames. |
-| `use_composition` | `true` | Run the server, the bridge and `robot_state_publisher` in one process. |
+```bash
+ros2 launch bluerov2_gazebo sim.launch.xml --show-args
+```
+
+prints every argument with its default and what it does. They are declared in [`sim.launch.xml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerov2_gazebo/launch/sim.launch.xml). The most used:
+
+- `config_file`: the vehicle config, expanded at launch.
+- `name`: the instance name, which is the Gazebo model name and the topic namespace (`/<name>/...`). The worlds here float only the default name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides).
+- `x`, `y`, `z`, `roll`, `pitch`, `yaw`: where the vehicle is spawned.
+- `world`: the world it is spawned into.
+- `gui`: `gui:=false` runs without the Gazebo window.
+- `rviz`: `rviz:=true` starts RViz on the instance's frames.
 
 ## Choosing the world
 

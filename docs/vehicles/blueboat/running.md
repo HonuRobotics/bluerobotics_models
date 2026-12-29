@@ -18,20 +18,22 @@ This image shows the same scenario with both the base_link and the base_link_vis
 ![Blueboat in gz with base and visual](images/bleuboat_gz_baseviz_cs.png)
 
 To run a custom vehicle instead, pass its config with `config_file:=`;
-the [configuration page](configuration.md) lists the slots and
+the [configuration page](configuration.md) describes the slots and
 [Change the fitted parts](../../how-to/change-parts.md) walks through writing one.
 
 ## Launch arguments
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `config_file` | the shipped config | Vehicle config, expanded at launch. |
-| `name` | `blueboat` | Instance name: the Gazebo model name and the topic namespace (`/<name>/...`); letters, digits and underscores. Of the worlds here, only `blueboat_waves.sdf` floats another name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides). |
-| `x`, `y`, `z` | `0`, `0`, the water default | Spawn position (m); the default sits at the waterline. |
-| `roll`, `pitch`, `yaw` | `0` | Spawn orientation (rad). |
-| `world` | the water world | Vehicle free world SDF to spawn into. |
-| `gui` | `true` | Launch the Gazebo GUI. |
-| `use_composition` | `true` | Run the server, the bridge and `robot_state_publisher` in one process. |
+```bash
+ros2 launch blueboat_gazebo sim.launch.xml --show-args
+```
+
+prints every argument with its default and what it does. They are declared in [`sim.launch.xml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/blueboat_gazebo/launch/sim.launch.xml). The most used:
+
+- `config_file`: the vehicle config, expanded at launch.
+- `name`: the instance name, which is the Gazebo model name and the topic namespace (`/<name>/...`). Of the worlds here, only `blueboat_waves.sdf` floats another name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides).
+- `x`, `y`, `z`, `roll`, `pitch`, `yaw`: where the vehicle is spawned.
+- `world`: the world it is spawned into.
+- `gui`: `gui:=false` runs without the Gazebo window.
 
 ## Choosing the world
 

@@ -98,8 +98,9 @@ def generate_launch_description():
             description='Which vehicle mixer to load.'),
         DeclareLaunchArgument(
             'name', default_value='',
-            description='Instance to drive: the name it was spawned under. '
-                        'Empty picks the vehicle default (blueboat, bluerov2).'),
+            description='Instance to drive: the name it was spawned under; the '
+                        'stack runs under /<name>. Empty picks the vehicle '
+                        'default: blueboat, or bluerov2 for both ROV loadouts.'),
         DeclareLaunchArgument(
             'device_id', default_value='0',
             description='Gamepad index for joy_node; a second stack takes '

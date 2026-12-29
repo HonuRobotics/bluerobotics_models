@@ -14,8 +14,9 @@
 # slot with no entry stays empty. With slot_defaults true, or left out, every
 # unlisted slot fills with its default instead (the chassis fits its six
 # propellers, their T200 bodies and the exploreHD camera). See
-# bluerobotics_parts/urdf/assembly.xacro for the full rules and the site
-# (vehicles/bluerov2/configuration) for the slots and the catalog.
+# bluerobotics_parts/urdf/assembly.xacro for the full rules and every key,
+# bluerobotics_parts/urdf/bluerov2_chassis.urdf.xacro for the slots, and the
+# site (reference/parts-catalog) for the catalog.
 #
 # Topic namespace: part topics default to /<topic_namespace>/<name>/...
 topic_namespace: bluerov2
@@ -86,6 +87,8 @@ parts:
 #                  The shipped 0.0 holds depth; a real vehicle is trimmed a
 #                  little positive (0.002 or so) so a dead one surfaces.
 #   cob_offset     "x y z" (m): center of buoyancy, relative to cob_frame.
+#                  Above the center of mass it keeps the vehicle passively
+#                  stable in roll and pitch.
 #   cob_frame      com (default; the CoB follows the CoM, consistent with the
 #                  volume being solved from the mass) or base_link (pins the
 #                  CoB to the hull, relative to the datum).
@@ -94,6 +97,9 @@ parts:
 #   footprint      "x y" (m): the box footprint; height is solved. The
 #                  default matches the standard hull; use "0.457 0.575"
 #                  for the heavy chassis.
+# A key left out takes the default in bluerov2_gazebo/model.sdf.xacro:
+# net_buoyancy 0.002, cob_offset "0 0 0.046", cob_frame com, fluid_density
+# 1025.0, footprint "0.457 0.338".
 buoyancy: {net_buoyancy: 0.0, cob_offset: "0 0 0.046", cob_frame: com, fluid_density: 1025.0, footprint: "0.457 0.338"}
 
 # extra_bridge_topics: optional top level list, appended VERBATIM to the

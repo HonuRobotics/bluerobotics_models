@@ -2,7 +2,7 @@
 
 Change which parts a vehicle carries by editing its config. The concepts (slots, defaults, free
 placement) are explained in [BlueBoat configuration](../vehicles/blueboat/configuration.md);
-the full key list is in [Configuration keys](../reference/parts-catalog.md#configuration-keys).
+the main keys, and a link to the full list, are in [Configuration keys](../reference/parts-catalog.md#configuration-keys).
 
 Start from a copy of the shipped config:
 

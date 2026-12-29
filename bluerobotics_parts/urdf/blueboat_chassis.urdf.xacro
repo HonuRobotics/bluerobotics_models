@@ -17,6 +17,9 @@
     flag: blueboat_flag; default blueboat_flag
     payload: blueboat_payload_bracket; default none
     ping_mount: blueboat_ping_singlebeam_mount; default blueboat_ping_singlebeam_mount
+      (the bracket has a slot of its own, ping: ping_singlebeam, its default)
+  The propellers turn on continuous joints; every other slot is fixed.
+  This comment is the reference for the slots: the docs link here.
 -->
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 

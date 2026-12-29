@@ -2,7 +2,7 @@
 
 URDF description of the Blue Robotics BlueBoat, assembled from
 `bluerobotics_parts`: the vehicle config (`config/blueboat.yaml`, which
-configures nothing for the default boat), the vehicle xacro and an RViz
+lists the fitted parts), the vehicle xacro and an RViz
 launch. Pure description, no simulator code.
 
 ```bash

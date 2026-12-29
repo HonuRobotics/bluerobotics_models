@@ -106,7 +106,8 @@ A sonar part's entry in the vehicle config takes a `sonar:` dict that sets the s
    sonar: {rate: 5, range_max: 15, samples: 768, labels: true}}
 ```
 
-- `rate` is the pings per second (10 if unset); lowering it is the first thing to try when the simulation runs slower than real time.
-- Every other key is one of gz_sonar's `<gz:sonar>` parameters, such as `range_min`, `range_max`, `samples`, `beams`, `gain`, `noise_floor`, `speckle` and `labels`; the [sonar reference](https://honurobotics.github.io/gz-maritime/lyrical/reference/plugins/sonar.html#parameters) lists them all with their defaults. On the sidescan the dict applies to both sides.
+- `rate` is the pings per second; lowering it is the first thing to try when the simulation runs slower than real time.
+- `range_min` and `range_max` set the range window.
+- Every other key is one of gz_sonar's `<gz:sonar>` parameters, described in the [sonar reference](https://honurobotics.github.io/gz-maritime/lyrical/reference/plugins/sonar.html#parameters). [`sonar.py`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/bluerobotics_parts/sonar.py) lists the keys accepted here. On the sidescan the dict applies to both sides.
 - A key that is not a sonar parameter is refused when the model is generated, at build or launch, with the nearest known key as a hint (`range_mx`: "did you mean 'range_max'?").
 - Values are checked when the world loads: a value the sonar cannot use (`samples: 76.5`, `labels: maybe`) refuses that one sensor, with an error in the Gazebo server's log, and the sonar's topics never appear.
