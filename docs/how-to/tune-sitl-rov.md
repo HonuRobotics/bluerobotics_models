@@ -65,7 +65,7 @@ Set one bit at a time: every enabled loop sends the same message, so with two bi
 
 Send `rc all 1500` before each part. In both modes the sticks that are not under test pass straight through, so any channel left off neutral moves the vehicle.
 
-### Part 1: heading hold (`STABILIZE`)
+### Heading hold (`STABILIZE`)
 
 1. Graph the yaw rate loop and the heading:
 
@@ -118,7 +118,7 @@ rc 6 1550
 
 Now, with heading regulated, the ROV should translate in the y direction without changing heading.
 
-### Part 2: depth hold (`ALT_HOLD`)
+### Depth hold (`ALT_HOLD`)
 
 The vehicle starts at 2 m depth, with the seabed at 5 m and the surface above, so keep the steps short.
 
