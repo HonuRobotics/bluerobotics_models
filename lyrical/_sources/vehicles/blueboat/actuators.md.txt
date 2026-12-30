@@ -2,7 +2,7 @@
 
 Actuators are parts fitted into slots, exactly like the sensors. The
 concepts live in [Slots and assembly](../../design/slots.md), the
-vehicle's slots and their accepted types in the
+vehicle's slots, and where the types each accepts are documented, are on the
 [configuration page](configuration.md), and new parts can be added
 following the [Add a part](../../contributing/add-part.md) walkthrough.
 
@@ -21,16 +21,14 @@ Each thruster plugin subscribes to a gz transport topic. Each of those gz
 topics is bridged to ROS and named after its motor, under the instance
 name, `<name>`: `blueboat` for the default instance, which the commands
 below use, or whatever the boat was spawned as
-([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html)).
+([Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
 
 | ROS Topic | Description | Message type |
 |---|---|---|
 | `/<name>/prop_port/cmd` | Normalized thrust command in [-1, 1]: +1 full ahead, -1 full astern, 0 stop | [std_msgs/msg/Float64](https://docs.ros.org/en/rolling/p/std_msgs/interfaces/msg/Float64.html) |
 | `/<name>/prop_stbd/cmd` | Normalized thrust command in [-1, 1]: +1 full ahead, -1 full astern, 0 stop | [std_msgs/msg/Float64](https://docs.ros.org/en/rolling/p/std_msgs/interfaces/msg/Float64.html) |
 
-The command is a fraction of the propeller's own limits, which the model
-takes from the part's drive table - 51.5 N ahead and -40.2 N astern for a
-T200 at 16 V. The two directions scale independently, so +0.5 and -0.5 are
+The command is a fraction of the propeller's own limits, which come from the `drive` table in the part's source, such as [`m200_weedless_prop_cw.urdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/m200_weedless_prop_cw.urdf.xacro). The two directions scale independently, so +0.5 and -0.5 are
 equal command and unequal force. Values outside [-1, 1] are clamped.
 
 Equal command drives ahead; differential command yaws (more starboard

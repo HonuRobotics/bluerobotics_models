@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture &mdash; BlueRobotics Models lyrical documentation</title>
+  <title>Vehicle model architecture &mdash; BlueRobotics Models lyrical documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/honu.css?v=44af46ee" />
@@ -502,7 +502,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#see-what-you-got">See what you got</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-boat.html">Tuning of closed-loop response for BlueBoat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-boat.html">BlueBoat: Tune ArduRover control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-boat.html#test-closed-loop-response">Test closed-loop response</a><ul>
@@ -515,16 +515,16 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#summary">Summary</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-rov.html">Tuning of closed-loop response for BlueROV2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-rov.html">BlueROV2: Tune ArduSub control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#mode-descriptions">Mode descriptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#before-either-part">Before either part</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#part-1-heading-hold-stabilize">Part 1: heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#part-2-depth-hold-alt-hold">Part 2: depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#heading-hold-stabilize">Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#depth-hold-alt-hold">Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#if-a-row-is-wrong">If a row is wrong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../how-to/teleop.html">Teleoperate with a gamepad</a><ul>
@@ -556,7 +556,7 @@ window.runMermaid = runMermaid;</script>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Design</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Architecture</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Vehicle model architecture</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#the-pieces">The pieces</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#why-it-works-this-way">Why it works this way</a></li>
 </ul>
@@ -589,83 +589,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#what-is-in-the-composed-model">What is in the composed model</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="specs/SITL_SPEC.html">SITL spec</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#how-this-spec-is-used">How this spec is used</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#prerequisites-assumptions-and-contraints">Prerequisites, assumptions and contraints</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-0-toolchain-and-a-setup-document">Phase 0 — Toolchain and a setup document</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-1-blueboat-under-ardurover-newtons-interface">Phase 1 — BlueBoat under ArduRover, newtons interface</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-2-normalized-command-mode-on-the-thruster">Phase 2 — Normalized command mode on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-2-999-patches-from-pr-58">Phase 2.999 — Patches from PR #58</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-3-bluerov2-under-ardusub">Phase 3 — BlueROV2 under ArduSub</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-4-stabilization-layer-boat">Phase 4 — Stabilization layer, boat</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#automated-verification">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#human-verification">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-5-stabilization-layer-rov">Phase 5 — Stabilization layer, ROV</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id1">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id2">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-6-waypoint-mission-boat-only">Phase 6 — Waypoint mission, boat only</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id3">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id4">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-7-removed">Phase 7 — Removed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-8-documentation">Phase 8 — Documentation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id5">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id6">Human verification</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#what-the-phases-are-protecting">What the phases are protecting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#out-of-scope">Out of scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#open-questions">Open questions</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html">SITL integration for the BlueBoat: a roadmap</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-we-are-trying-to-do">What we are trying to do</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#background-what-sitl-actually-is">Background: what SITL actually is</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#the-interface-question">The interface question</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#where-we-are">Where we are</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#where-we-want-to-be">Where we want to be</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#the-change-to-the-thruster-plugin">The change to the thruster plugin</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-the-firmware-side-commits-us-to">What the firmware side commits us to</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#px4-community-supported-and-not-designed-out">PX4: community supported, and not designed out</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#why-the-architecture-already-accommodates-it">Why the architecture already accommodates it</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-px4-actually-expects-and-why-our-interface-fits">What PX4 actually expects, and why our interface fits</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-this-commits-us-to">What this commits us to</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#a-note-on-ardupilot-sitl-models">A note on ArduPilot/SITL_Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#three-parameter-sets-and-reconciling-them-later">Three parameter sets, and reconciling them later</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-0-toolchain">Phase 0 — Toolchain</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-1-first-flotation-and-manual">Phase 1 — First flotation and MANUAL</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-2-a-normalized-command-interface-on-the-thruster">Phase 2 — A normalized command interface on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-3-actuator-fidelity">Phase 3 — Actuator fidelity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-4-waves">Phase 4 — Waves</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-5-missions">Phase 5 — Missions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-6-packaging-documentation-upstreaming">Phase 6 — Packaging, documentation, upstreaming</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#deferred">Deferred</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#fitting-this-to-the-urdf-first-assembly">Fitting this to the URDF-first assembly</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#layout">Layout</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#amended-during-phase-1-the-wrapper-does-not-work">Amended during phase 1: the wrapper does not work</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#decisions-already-taken">Decisions already taken</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-this-pr-is-asking-for">What this PR is asking for</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#risks">Risks</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="blueboat-parameters.html">BlueBoat Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="blueboat-parameters.html">BlueBoat: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#approach">Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#set-via-reference">Set via reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="blueboat-parameters.html#drag-estimates-open-loop">Drag estimates - open loop</a><ul>
@@ -691,7 +615,7 @@ window.runMermaid = runMermaid;</script>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="bluerov2-parameters.html">BlueROV2 Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="bluerov2-parameters.html">BlueROV2: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#what-is-fixed-and-what-is-free">What is fixed and what is free</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#blue-robotics-publish-very-little-and-that-changes-the-claim">Blue Robotics publish very little, and that changes the claim</a></li>
@@ -706,11 +630,22 @@ window.runMermaid = runMermaid;</script>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#hydrodynamics">Hydrodynamics</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#coarse-identification">Coarse identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#center-of-pressure">Center of pressure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#verifying-the-coarse-identification">Verifying the coarse identification</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#modes">Modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="autopilot-integration.html">Autopilot integration and control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#design-goal">Design goal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#connecting-the-autopilot">Connecting the autopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#control-layers">Control layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#estimating-the-hydrodynamic-parameters">Estimating the hydrodynamic parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#how-it-is-checked">How it is checked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#out-of-scope">Out of scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#open-questions">Open questions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="blueboat-visual-asset-commission.html">Commissioning materials for visual assets</a><ul>
@@ -769,7 +704,7 @@ window.runMermaid = runMermaid;</script>
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Design</a></li>
-      <li class="breadcrumb-item active">Architecture</li>
+      <li class="breadcrumb-item active">Vehicle model architecture</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/docs/design/architecture.md" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -779,8 +714,8 @@ window.runMermaid = runMermaid;</script>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="architecture">
-<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+  <section id="vehicle-model-architecture">
+<h1>Vehicle model architecture<a class="headerlink" href="#vehicle-model-architecture" title="Link to this heading"></a></h1>
 <p>URDF is the source of truth. A <strong>part</strong> is a URDF xacro macro; a <strong>vehicle</strong>
 is an assembly of parts resolved from a config and the parts’ own slot
 tables; everything Gazebo needs is generated from that assembly. Nothing

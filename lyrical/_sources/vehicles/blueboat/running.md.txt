@@ -14,24 +14,26 @@ is expected and harmless.
 This image shows the visualization of the base_link coordinate system to verify that the visual model has the correct placement and orientation, that the base_link coordinate system origin is located at the correct place, as specified by the datum specification in the part model (see commissioning) and that the orientation of the coordinate system relative the semantic front-left-up convention of ISO and ROS-REP.
 ![Blueboat in gz with base frame](images/blueboat_gz_base_cs.png)
 
-This image shows the same scenario with botht the base_link and the base_link_visual coordinate systems.   You can see that the base_link_visual coordinate system complies with the gltf 2.0 convention. 
+This image shows the same scenario with both the base_link and the base_link_visual coordinate systems.   You can see that the base_link_visual coordinate system complies with the gltf 2.0 convention. 
 ![Blueboat in gz with base and visual](images/bleuboat_gz_baseviz_cs.png)
 
 To run a custom vehicle instead, pass its config with `config_file:=`;
-the [configuration page](configuration.md) lists the slots and
+the [configuration page](configuration.md) describes the slots and
 [Change the fitted parts](../../how-to/change-parts.md) walks through writing one.
 
 ## Launch arguments
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `config_file` | the shipped config | Vehicle config, expanded at launch. |
-| `name` | `blueboat` | Instance name: the Gazebo model name and the topic namespace (`/<name>/...`); letters, digits and underscores. The worlds here float only the default name; see [Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html). |
-| `x`, `y`, `z` | `0`, `0`, the water default | Spawn position (m); the default sits at the waterline. |
-| `roll`, `pitch`, `yaw` | `0` | Spawn orientation (rad). |
-| `world` | the water world | Vehicle free world SDF to spawn into. |
-| `gui` | `true` | Launch the Gazebo GUI. |
-| `use_composition` | `true` | Run the server, the bridge and `robot_state_publisher` in one process. |
+```bash
+ros2 launch blueboat_gazebo sim.launch.xml --show-args
+```
+
+prints every argument with its default and what it does. They are declared in [`sim.launch.xml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/blueboat_gazebo/launch/sim.launch.xml). The most used:
+
+- `config_file`: the vehicle config, expanded at launch.
+- `name`: the instance name, which is the Gazebo model name and the topic namespace (`/<name>/...`). Of the worlds here, only `blueboat_waves.sdf` floats another name; see [Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides).
+- `x`, `y`, `z`, `roll`, `pitch`, `yaw`: where the vehicle is spawned.
+- `world`: the world it is spawned into.
+- `gui`: `gui:=false` runs without the Gazebo window.
 
 ## Choosing the world
 
@@ -39,7 +41,7 @@ By default the boat is spawned into the open water world
 (`blueboat_water.sdf`: graded buoyancy, a seabed at 3 m and a visual
 surface). The `world:=` argument swaps the environment without changing
 anything else about the simulation: pass any vehicle free world SDF
-([Run in your own world](https://honurobotics.github.io/gz-maritime/lyrical/how-to/own-world.html)):
+([Bring your own world](https://honurobotics.github.io/gz-maritime/lyrical/how-to/own-world.html)):
 
 ```bash
 ros2 launch blueboat_gazebo sim.launch.xml world:=/path/my_world.sdf
@@ -99,5 +101,5 @@ and joint states arrive as `/blueboat/joint_states`, so RViz next to
 `sim.launch.xml` needs its fixed frame, its RobotModel TF prefix and its
 joint states pointed at the instance.
 
-Image showing expected RVIZ results with TF frames visualied to show that transforms from gltf 2.0 to RVIZ have resulted in geometry consistent with ISO/ROS-REP coordinate convention.
+Image showing expected RVIZ results with TF frames visualized to show that transforms from gltf 2.0 to RVIZ have resulted in geometry consistent with ISO/ROS-REP coordinate convention.
 ![BB in rviz](images/blueboat_rviz_cs.png)

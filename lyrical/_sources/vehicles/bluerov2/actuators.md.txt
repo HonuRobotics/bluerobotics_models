@@ -2,7 +2,7 @@
 
 Actuators are parts fitted into slots, exactly like the sensors. The
 concepts live in [Slots and assembly](../../design/slots.md), the
-vehicle's slots and their accepted types in the
+vehicle's slots, and where the types each accepts are documented, are on the
 [configuration page](configuration.md), and new parts can be added
 following the [Add a part](../../contributing/add-part.md) walkthrough.
 
@@ -30,15 +30,13 @@ Each thruster plugin subscribes to a gz transport topic. Each of those gz
 topics is bridged to ROS and indexed by number, starting at 1, under the
 instance name, `<name>`: `bluerov2` for the default instance, which the
 commands below use, or whatever the vehicle was spawned as
-([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html)).
+([Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
 
 | ROS Topic | Description | Message type |
 |---|---|---|
 | `/<name>/thruster_<n>/cmd` | Normalized thrust command in [-1, 1]: +1 full ahead, -1 full astern, 0 stop | [std_msgs/msg/Float64](https://docs.ros.org/en/rolling/p/std_msgs/interfaces/msg/Float64.html) |
 
-The command is a fraction of the propeller's own limits, which the model
-takes from the part's drive table - 51.5 N ahead and -40.2 N astern for a
-T200 at 16 V. The two directions scale independently, so +0.5 and -0.5 are
+The command is a fraction of the propeller's own limits, which come from the `drive` table in the part's source, such as [`t200_prop_ccw.urdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/t200_prop_ccw.urdf.xacro), scaled for the thrust lost to the installation in [`model.sdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerov2_gazebo/model.sdf.xacro). The two directions scale independently, so +0.5 and -0.5 are
 equal command and unequal force. Values outside [-1, 1] are clamped.
 
 To manually send a thruster command via ROS:

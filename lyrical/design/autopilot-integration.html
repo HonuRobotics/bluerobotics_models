@@ -1,0 +1,912 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autopilot integration and control &mdash; BlueRobotics Models lyrical documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/honu.css?v=44af46ee" />
+
+  
+    <link rel="shortcut icon" href="../_static/honu-robotics-favicon.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=46f74c5b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Commissioning materials for visual assets" href="blueboat-visual-asset-commission.html" />
+    <link rel="prev" title="BlueROV2: System identification" href="bluerov2-parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            BlueRobotics Models
+              <img src="../_static/honu-robotics-white-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Home</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../vehicles/index.html">Vehicles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vehicles/blueboat/index.html">BlueBoat</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/running.html">Launch and worlds</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#launch-arguments">Launch arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#choosing-the-world">Choosing the world</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/running.html#on-the-waves">On the waves</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/running.html#in-rviz">In RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/actuators.html">Actuators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/actuators.html#available-actuators">Available actuators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/actuators.html#actuators-ros-api">Actuators ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/actuators.html#thrusters">Thrusters</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/actuators.html#gazebo-transport-api">Gazebo transport API</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/sensors.html">Sensors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/sensors.html#available-sensors">Available sensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/sensors.html#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/sensors.html#on-board">On board</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/sensors.html#echosounder">Echosounder</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/blueboat/sensors.html#sonars">Sonars</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="../vehicles/blueboat/sensors.html#sonar-settings">Sonar settings</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/configuration.html#hull-displacement">Hull displacement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/blueboat/configuration.html#payload">Payload</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/blueboat/index.html#the-default-vehicle">The default vehicle</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vehicles/bluerov2/index.html">BlueROV2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/bluerov2/running.html">Launch and worlds</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/running.html#launch-arguments">Launch arguments</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/running.html#choosing-the-world">Choosing the world</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/running.html#in-rviz">In RViz</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/bluerov2/actuators.html">Actuators</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/actuators.html#available-actuators">Available actuators</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/actuators.html#actuators-ros-api">Actuators ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/actuators.html#thrusters">Thrusters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/actuators.html#grippers">Grippers</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/actuators.html#gazebo-transport-api">Gazebo transport API</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/bluerov2/sensors.html">Sensors</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#available-sensors">Available sensors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#sensors-ros-api">Sensors ROS API</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#on-board">On board</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#camera">Camera</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#stereo-camera">Stereo camera</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#scanning-sonar">Scanning sonar</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#dvl">DVL</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#sonars">Sonars</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="../vehicles/bluerov2/sensors.html#sonar-settings">Sonar settings</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/bluerov2/configuration.html">Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/configuration.html#variants">Variants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/configuration.html#buoyancy">Buoyancy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../vehicles/bluerov2/configuration.html#payload">Payload</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../vehicles/bluerov2/index.html#the-default-vehicle">The default vehicle</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/index.html">How-to guides: goals</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/change-parts.html">Change the fitted parts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#fit-the-ping2-kit">Fit the Ping2 kit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#fit-the-other-propellers">Fit the other propellers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#leave-the-ping2-kit-off">Leave the Ping2 kit off</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#add-the-antenna-mast-or-the-payload-bracket">Add the antenna mast or the payload bracket</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#rename-the-ping-topics">Rename the Ping topics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#add-a-part-somewhere-specific">Add a part somewhere specific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#declare-your-own-mount-point">Declare your own mount point</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#see-what-you-got">See what you got</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-boat.html">BlueBoat: Tune ArduRover control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#steps">Steps</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-boat.html#test-closed-loop-response">Test closed-loop response</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="../how-to/tune-sitl-boat.html#surge-control">Surge control</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../how-to/tune-sitl-boat.html#yaw-rate-control">Yaw-rate control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#summary">Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-rov.html">BlueROV2: Tune ArduSub control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#mode-descriptions">Mode descriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#steps">Steps</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#before-either-part">Before either part</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#heading-hold-stabilize">Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#depth-hold-alt-hold">Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/teleop.html">Teleoperate with a gamepad</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/teleop.html#configure-the-gamepad-mapping-optional">Configure the gamepad mapping (optional)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/teleop.html#run">Run</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/teleop.html#blueboat">BlueBoat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/teleop.html#bluerov2">BlueROV2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/teleop.html#a-named-instance-or-two">A named instance, or two</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/teleop.html#safety-behavior">Safety behavior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/teleop.html#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference: information</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/parts-catalog.html">Parts catalog and slots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/parts-catalog.html#catalog">Catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/parts-catalog.html#slots">Slots</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../reference/parts-catalog.html#blueboat-chassis">BlueBoat chassis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../reference/parts-catalog.html#bluerov2-chassis">BlueROV2 chassis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/parts-catalog.html#configuration-keys">Configuration keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../reference/parts-catalog.html#frames">Frames</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Design</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Vehicle model architecture</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#the-pieces">The pieces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#why-it-works-this-way">Why it works this way</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="parts.html">Parts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="parts.html#the-part-contract">The part contract</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parts.html#meshes">Meshes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parts.html#reviewing-parts">Reviewing parts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="slots.html">Slots and assembly</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="slots.html#resolution">Resolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="slots.html#what-a-slot-is-in-the-urdf">What a slot is in the URDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="slots.html#why-defaults-live-in-the-parts">Why defaults live in the parts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="slots.html#where-to-add-a-slot">Where to add a slot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="buoyancy.html">Buoyancy: all up round mass and displacement</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="buoyancy.html#usv-hull-displacement">USV: hull displacement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="buoyancy.html#uuv-declared-trim-bluerov2">UUV: declared trim (BlueROV2)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="buoyancy.html#marked-for-any-world">Marked for any world</a></li>
+<li class="toctree-l3"><a class="reference internal" href="buoyancy.html#constraints">Constraints</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gazebo-composition.html">Gazebo composition</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#merge-include-and-lumping">Merge include and lumping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#sensors-and-thrusters-follow-their-part">Sensors and thrusters follow their part</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#the-bridge-agrees-by-construction">The bridge agrees by construction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#build-time-and-launch-time">Build time and launch time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#what-is-in-the-composed-model">What is in the composed model</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blueboat-parameters.html">BlueBoat: System identification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#approach">Approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#set-via-reference">Set via reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="blueboat-parameters.html#drag-estimates-open-loop">Drag estimates - open loop</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="blueboat-parameters.html#surge">Surge</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#estimate">Estimate</a></li>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#test-open-loop-surge-response">Test - Open-loop surge response</a></li>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#select-in-test">Select in test</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="blueboat-parameters.html#yaw">Yaw</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#id1">Estimate</a></li>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#test-open-loop-yaw-response">Test - open-loop yaw response</a></li>
+<li class="toctree-l6"><a class="reference internal" href="blueboat-parameters.html#id2">Select in test</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="blueboat-parameters.html#provenance-three-descriptions-and-they-disagree">Provenance: three descriptions, and they disagree</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="bluerov2-parameters.html">BlueROV2: System identification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#what-is-fixed-and-what-is-free">What is fixed and what is free</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#blue-robotics-publish-very-little-and-that-changes-the-claim">Blue Robotics publish very little, and that changes the claim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#line-by-line">Line by line</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#mass">Mass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#thrust">Thrust</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#the-installation-factor">The installation factor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#deadband">Deadband</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#hydrodynamics">Hydrodynamics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#coarse-identification">Coarse identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#center-of-pressure">Center of pressure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bluerov2-parameters.html#verifying-the-coarse-identification">Verifying the coarse identification</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#modes">Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bluerov2-parameters.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Autopilot integration and control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#design-goal">Design goal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#connecting-the-autopilot">Connecting the autopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#control-layers">Control layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#estimating-the-hydrodynamic-parameters">Estimating the hydrodynamic parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-it-is-checked">How it is checked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#out-of-scope">Out of scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="blueboat-visual-asset-commission.html">Commissioning materials for visual assets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="blueboat-visual-asset-commission.html#blueboat-chassis">blueboat_chassis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="blueboat-visual-asset-commission.html#datum-location">datum location</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="binary-install.html">Binary install (future)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="binary-install.html#install-from-ros-packages-debs">Install from ROS packages (debs)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="binary-install.html#configure-an-installed-vehicle">Configure an installed vehicle</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="binary-install.html#the-launch-does-it-for-you">The launch does it for you</a></li>
+<li class="toctree-l4"><a class="reference internal" href="binary-install.html#generate-the-artifacts-yourself">Generate the artifacts yourself</a></li>
+<li class="toctree-l4"><a class="reference internal" href="binary-install.html#overlay-workspace">Overlay workspace</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../contributing/index.html#build-and-test">Build and test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing/index.html#pre-commit-hooks">Pre-commit hooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing/index.html#conventions">Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing/index.html#documentation">Documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../contributing/index.html#extend-the-library">Extend the library</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../contributing/add-part.html">Add a part</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../contributing/add-part.html#where-a-part-goes">Where a part goes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../contributing/add-sensor-part.html">Add a sensor part</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Companion docs</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/">gz-maritime</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://honurobotics.github.io/holybro_models/lyrical/">holybro_models</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">BlueRobotics Models</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Design</a></li>
+      <li class="breadcrumb-item active">Autopilot integration and control</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/docs/design/autopilot-integration.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="autopilot-integration-and-control">
+<h1>Autopilot integration and control<a class="headerlink" href="#autopilot-integration-and-control" title="Link to this heading"></a></h1>
+<p>This is a design reference: it records the choices behind running the simulated BlueBoat under ArduRover and the BlueROV2 under ArduSub, and why each was made, so that they can be followed or revisited. It is meant to evolve with the code. A pull request that changes one of these choices changes this page too.</p>
+<p>Status: implemented for the BlueBoat and the standard BlueROV2. The closed-loop response has not been compared with logs from a real vehicle.</p>
+<section id="design-goal">
+<h2>Design goal<a class="headerlink" href="#design-goal" title="Link to this heading"></a></h2>
+<p>The objective of the integration is to provide a closed-loop response of the simulated vessel that is matched to the expected hardware, according to the manufacturer’s specifications for a nominal vessel, while using the same SITL parameters deployed on nominal hardware. Therefore, we use a mix of methods to estimate the hydrodynamic parameters that are not easily measured directly: published specifications, open-loop tests and the closed-loop behavior.</p>
+<p>The autopilot runs as software in the loop (SITL): the flight code of the real vehicle, built for the PC, with Gazebo in place of the water, the hull and the thrusters. <a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/explanation/autopilots.html">Autopilots in the loop</a> introduces it.</p>
+<p>The autopilot is one way to drive the vehicle. A ROS 2 controller or the gamepad teleop commands the same thrusters in the same way, and the default model needs no autopilot installed.</p>
+<pre  class="mermaid">
+        flowchart LR
+  FW[&quot;ArduRover or ArduSub&lt;br/&gt;+ parameter file&quot;] -- &quot;servo outputs, PWM&quot; --&gt; AP[&quot;ArduPilotPlugin&lt;br/&gt;PWM to [-1, 1]&quot;]
+  AP -- &quot;IMU, pose, velocity&quot; --&gt; FW
+  CC[&quot;Custom controller&lt;br/&gt;or teleop&quot;] -- &quot;ROS 2&quot; --&gt; BR[&quot;ros_gz_bridge&quot;]
+  AP -- &quot;/&amp;lt;name&amp;gt;/&amp;lt;thruster&amp;gt;/cmd&quot; --&gt; TH[&quot;Thruster plugin&lt;br/&gt;limits, deadband&quot;]
+  BR -- &quot;same topic&quot; --&gt; TH
+  TH --&gt; F[&quot;Force on the propeller&quot;]
+    </pre></section>
+<section id="connecting-the-autopilot">
+<h2>Connecting the autopilot<a class="headerlink" href="#connecting-the-autopilot" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Thrusters take a normalized command in [-1, 1].</strong> Every controller can produce it, and the thrust limits stay in the model. With newtons, which the first version used, each controller needed its own copy of the limits. PWM belongs to the link between an autopilot and an ESC, not to a thruster. ±1 is full command and not equal force, since a propeller makes less thrust astern.</p></li>
+<li><p><strong>The mapping is in the thruster plugin</strong>, <a class="reference external" href="https://github.com/HonuRobotics/gz-maritime/tree/lyrical/gz_thruster"><code class="docutils literal notranslate"><span class="pre">gz_thruster</span></code></a>, a fork of gz-sim’s <code class="docutils literal notranslate"><span class="pre">Thruster</span></code> with one more input mode. A ROS 2 node in front of the stock plugin was turned down (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/pull/41">pull request 41</a>): <code class="docutils literal notranslate"><span class="pre">ArduPilotPlugin</span></code> publishes inside Gazebo and would bypass it, and a round trip through ROS 2 would break the lockstep with the autopilot. The fork is meant to go upstream once the mode stops changing (<a class="reference external" href="https://github.com/HonuRobotics/gz-maritime/issues/19">gz-maritime issue 19</a>).</p></li>
+<li><p><strong>What is on the vehicle is a part, what is simulator behavior is composition, and what configures the autopilot is a parameter file.</strong> So the IMU’s location is a frame on the chassis, <code class="docutils literal notranslate"><span class="pre">ArduPilotPlugin</span></code> and its channel mapping are in <code class="docutils literal notranslate"><span class="pre">model.sdf.xacro</span></code>, and the gains are in <code class="docutils literal notranslate"><span class="pre">params/</span></code>.</p></li>
+<li><p><strong>The channel mapping is derived for the BlueROV2 and written out for the BlueBoat.</strong> ArduSub assigns its outputs from the frame type. ArduRover takes them from its parameters, so the model and the parameter file have to agree, and no test compares them. The original intent was a key for each propeller in the vehicle config, which has not been done.</p></li>
+<li><p><strong>The autopilot variant is a second generated model</strong>, such as <code class="docutils literal notranslate"><span class="pre">blueboat_with_ardupilot</span></code>, from the same source with a flag. A wrapper that includes the default model fails, because <code class="docutils literal notranslate"><span class="pre">&lt;include</span> <span class="pre">merge=&quot;true&quot;&gt;</span></code> does not nest. A key in the vehicle config would give one model per config, and both variants are wanted. The cost is that the variant exists only for each vehicle’s default config.</p></li>
+<li><p><strong>The firmware is stock and pinned.</strong> There is no fork, so the flight code in simulation is the flight code on the vehicle, and a change in behavior comes from a change here. The pins are in <a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/how-to/autopilot/ardupilot-setup.html">Set up ArduPilot SITL</a>.</p></li>
+<li><p><strong>ArduPilot is the supported autopilot, and PX4 is not designed out.</strong> Both vehicles ship with ArduPilot, and Blue Robotics publishes parameters for both. A PX4 configuration would have to be invented, with no hardware to check it against. Nothing in the URDF belongs to an autopilot, so a contributed PX4 variant is possible.</p></li>
+<li><p><strong>The models in <a class="reference external" href="https://github.com/ArduPilot/SITL_Models">SITL_Models</a> are a worked example, not the base.</strong> Their meshes are heavy, and each is a single SDF model, where these vehicles are assembled from parts in a URDF that ROS and Gazebo share.</p></li>
+</ul>
+</section>
+<section id="control-layers">
+<h2>Control layers<a class="headerlink" href="#control-layers" title="Link to this heading"></a></h2>
+<table class="docutils align-default" style="width: 100%">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>BlueBoat, ArduRover</p></th>
+<th class="head"><p>BlueROV2, ArduSub</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Manual</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MANUAL</span></code>: sticks to thrusters</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MANUAL</span></code>: sticks to thrusters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stabilization</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ACRO</span></code>: surge speed and yaw rate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>: heading<br />
+<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>: heading and depth</p></td>
+</tr>
+<tr class="row-even"><td><p>Waypoint guidance</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Layers are verified from the bottom up</strong>, so that a poor mission points at the navigation settings only once the loops beneath it have passed.</p></li>
+<li><p><strong>The BlueROV2 has no waypoint missions.</strong> They need a horizontal position, which underwater comes from a DVL or acoustic positioning, and the vehicle as configured has neither.</p></li>
+<li><p><strong>There is one mission</strong>, a fixed lawnmower pattern from a fixed home, so that every run can be compared with the last.</p></li>
+</ul>
+</section>
+<section id="estimating-the-hydrodynamic-parameters">
+<h2>Estimating the hydrodynamic parameters<a class="headerlink" href="#estimating-the-hydrodynamic-parameters" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>The autopilot’s parameters are fixed.</strong> They are Blue Robotics’ published values, or ArduSub’s defaults where none are published. One changed for simulation has a <code class="docutils literal notranslate"><span class="pre">DELTA</span></code> comment with its reason.</p></li>
+<li><p><strong>Mass and thrust are fixed.</strong> They come from published data, and are not moved to improve a response.</p></li>
+<li><p><strong>Hydrodynamic drag is estimated by a mix of methods</strong>, since it is not easily measured: published specifications, open-loop tests and the closed-loop response.</p></li>
+</ul>
+<p>The mix depends on what is published for each vehicle:</p>
+<ul class="simple">
+<li><p><strong>BlueBoat.</strong> Surge drag starts from the published top speed, and is reduced until the speed loop can hold that speed with thrust in reserve. No turn rate is published, so yaw drag starts from the autopilot’s feedforward gain, and is adjusted until the boat holds the commanded turn rate.</p></li>
+<li><p><strong>BlueROV2.</strong> Drag comes from published thrust and from top speeds, of which only surge is published. Open-loop tests on each axis and the closed-loop response in heading and depth then check it.</p></li>
+</ul>
+<p>A response used to estimate a parameter cannot also confirm it. For the BlueBoat, that takes a measurement from a real vehicle.</p>
+<p>The estimates and trials are in <a class="reference internal" href="blueboat-parameters.html"><span class="std std-doc">BlueBoat: System identification</span></a> and <a class="reference internal" href="bluerov2-parameters.html"><span class="std std-doc">BlueROV2: System identification</span></a>.</p>
+</section>
+<section id="how-it-is-checked">
+<h2>How it is checked<a class="headerlink" href="#how-it-is-checked" title="Link to this heading"></a></h2>
+<p><strong>The closed-loop response is checked by hand</strong>, by following a page and comparing the response with its graphs or its table:</p>
+<ul class="simple">
+<li><p>Manual: <a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/blueboat-ardurover.html">Drive the BlueBoat with ArduRover</a> and <a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/bluerov2-ardusub.html">Dive the BlueROV2 with ArduSub</a></p></li>
+<li><p>Stabilization: <a class="reference internal" href="../how-to/tune-sitl-boat.html"><span class="std std-doc">BlueBoat: Tune ArduRover control</span></a> and <a class="reference internal" href="../how-to/tune-sitl-rov.html"><span class="std std-doc">BlueROV2: Tune ArduSub control</span></a></p></li>
+<li><p>Waypoint guidance: <a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/mission-blueboat.html">Waypoint mission for BlueBoat</a></p></li>
+</ul>
+<p><strong>Automated tests cover what lies beneath it</strong>: the generated models, the mission file, and the open-loop motion of each vehicle. The open-loop motion tests run locally and not in CI, because their results move with every change of drag. No automated test runs an autopilot. That was deferred until the behavior has been verified by hand and there is a tolerance to defend (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/issues/81">issue 81</a>).</p>
+</section>
+<section id="out-of-scope">
+<h2>Out of scope<a class="headerlink" href="#out-of-scope" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Waves, wind and current</strong> in the autopilot worlds, which are flat water so that an odd response cannot be blamed on the sea.</p></li>
+<li><p><strong>Other autopilot modes</strong>, such as <code class="docutils literal notranslate"><span class="pre">GUIDED</span></code> and <code class="docutils literal notranslate"><span class="pre">LOITER</span></code>, which use the same loops, and failsafes.</p></li>
+<li><p><strong>The BlueROV2 Heavy under ArduSub</strong>, which needs its own parameters and checks (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/issues/61">issue 61</a>).</p></li>
+<li><p><strong>Thruster dynamics and thrust curves.</strong> Thrust is linear in the command on each side of zero.</p></li>
+<li><p><strong>Arbitration between two controllers.</strong> A thruster holds the last command it received.</p></li>
+<li><p><strong>ArduPilot’s own ROS 2 interface</strong> (AP_DDS), and hardware in the loop.</p></li>
+</ul>
+</section>
+<section id="open-questions">
+<h2>Open questions<a class="headerlink" href="#open-questions" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>How closely should the response match, and in what? The manufacturer’s specifications give top speeds and thrust, but no rise time, overshoot or tolerance. Logs from a real vehicle would.</p></li>
+<li><p>What is the BlueBoat’s turn rate at full differential thrust? A measurement would confirm the yaw drag independently of the autopilot’s gain.</p></li>
+<li><p>Which is right for the BlueBoat, the forward to reverse thrust ratio of 2.0 from the thruster data, or the 1.6 in <code class="docutils literal notranslate"><span class="pre">MOT_THST_ASYM</span></code>? The difference makes the boat creep ahead as it pivots.</p></li>
+<li><p>Should the launch files and <code class="docutils literal notranslate"><span class="pre">configure_vehicle.py</span></code> offer the autopilot variant for any config?</p></li>
+<li><p>Should a test compare the BlueBoat’s channel mapping with its parameter file?</p></li>
+<li><p>A topic override on a BlueROV2 thruster resolves differently for the autopilot and for the thruster, so ArduSub would command a topic nothing listens on. Should the two share one rule? The default config has no override.</p></li>
+<li><p>When do Blue Robotics’ sensor offsets for the BlueBoat go into the chassis (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/issues/86">issue 86</a>)?</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bluerov2-parameters.html" class="btn btn-neutral float-left" title="BlueROV2: System identification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="blueboat-visual-asset-commission.html" class="btn btn-neutral float-right" title="Commissioning materials for visual assets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Honu Robotics.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+<div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    <span class="fa fa-book"> Other Versions</span>
+    v: lyrical
+    <span class="fa fa-caret-down"></span>
+  </span>
+  <div class="rst-other-versions">
+    <dl id="honu-version-list">
+      <dt>Distributions</dt>
+      <dd><a href="/bluerobotics_models/lyrical/" data-version="lyrical">Lyrical</a></dd>
+    </dl>
+  </div>
+</div>
+<script>
+  (function () {
+    var current = "lyrical";
+    var base = "/bluerobotics_models/";
+
+    /* Keep the reader on the same page when switching versions; the
+       version root href stays as the fallback for pages a version lacks. */
+    function wire() {
+      document.querySelectorAll('.rst-other-versions a[data-version]').forEach(function (a) {
+        var target = a.getAttribute('data-version');
+        var path = window.location.pathname;
+        if (target !== current && path.indexOf('/' + current + '/') !== -1) {
+          a.href = path.replace('/' + current + '/', '/' + target + '/');
+        }
+      });
+    }
+
+    if (!window.fetch) { wire(); return; }
+
+    /* The deploy tool maintains versions.json at the site root; reading it
+       at runtime lets builds published before a new distribution existed
+       still offer it in the flyout. Offline or local preview builds fall
+       back to the build time list rendered above. */
+    fetch(base + 'versions.json', {cache: 'no-cache'}).then(function (response) {
+      if (!response.ok) { throw new Error(response.status); }
+      return response.json();
+    }).then(function (entries) {
+      var list = document.getElementById('honu-version-list');
+      if (!list || !entries.length) { return; }
+      list.querySelectorAll('dd').forEach(function (dd) { dd.remove(); });
+      entries.forEach(function (entry) {
+        var a = document.createElement('a');
+        a.href = entry.url;
+        a.setAttribute('data-version', entry.name);
+        a.textContent = entry.name.charAt(0).toUpperCase() + entry.name.slice(1);
+        var dd = document.createElement('dd');
+        dd.appendChild(a);
+        list.appendChild(dd);
+      });
+    }).catch(function () {}).finally(wire);
+  })();
+</script><script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

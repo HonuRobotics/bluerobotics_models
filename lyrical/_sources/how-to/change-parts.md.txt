@@ -1,8 +1,8 @@
 # Change the fitted parts
 
-Recipes for the vehicle config. The concepts (slots, defaults, free
-placement) are explained in [Configuring the BlueBoat](../vehicles/blueboat/configuration.md);
-the full key list is in [Configuration keys](../reference/parts-catalog.md#configuration-keys).
+Change which parts a vehicle carries by editing its config. The concepts (slots, defaults, free
+placement) are explained in [BlueBoat configuration](../vehicles/blueboat/configuration.md);
+the main keys, and a link to the full list, are in [Configuration keys](../reference/parts-catalog.md#configuration-keys).
 
 Start from a copy of the shipped config:
 
@@ -16,6 +16,8 @@ The shipped config sets `slot_defaults: false`, so the vehicle is exactly its `p
 
 ## Fit the Ping2 kit
 
+The shipped config places the Ping without its bracket. Remove that entry first.
+
 ```yaml
 parts:
   - {slot: ping_mount, type: blueboat_ping_singlebeam_mount}
@@ -26,6 +28,8 @@ The Ping fills a slot of the bracket, so with `slot_defaults: false` it needs it
 
 ## Fit the other propellers
 
+These replace the two propeller entries of the shipped config; a slot can be listed only once.
+
 ```yaml
 parts:
   - {slot: prop_port, type: t200_prop_ccw}
@@ -34,7 +38,9 @@ parts:
 
 ## Leave the Ping2 kit off
 
-With `slot_defaults: true`:
+The shipped config has no bracket, only the Ping, placed on its own. Remove that entry to leave the Ping off.
+
+With `slot_defaults: true`, remove it too, and leave the bracket's slot empty:
 
 ```yaml
 parts:
@@ -53,6 +59,8 @@ parts:
 ```
 
 ## Rename the Ping topics
+
+In the shipped config, add `topic: sonar` to the existing Ping entry. With the Ping2 kit fitted:
 
 ```yaml
 parts:

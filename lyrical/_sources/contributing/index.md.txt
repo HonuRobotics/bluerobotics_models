@@ -4,7 +4,7 @@ Thanks for improving the Blue Robotics vehicle models.
 
 ## Build and test
 
-The project standard is the merged install layout, the same command CI runs:
+CI runs the same build, with the merged install layout:
 
 ```bash
 cd ~/maritime_ws

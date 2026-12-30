@@ -21,7 +21,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Tuning of closed-loop response for BlueBoat" href="tune-sitl-boat.html" />
+    <link rel="next" title="BlueBoat: Tune ArduRover control" href="tune-sitl-boat.html" />
     <link rel="prev" title="How-to guides" href="index.html" /> 
 </head>
 
@@ -144,7 +144,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#see-what-you-got">See what you got</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="tune-sitl-boat.html">Tuning of closed-loop response for BlueBoat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tune-sitl-boat.html">BlueBoat: Tune ArduRover control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tune-sitl-boat.html#test-closed-loop-response">Test closed-loop response</a><ul>
@@ -157,16 +157,16 @@
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#summary">Summary</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="tune-sitl-rov.html">Tuning of closed-loop response for BlueROV2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tune-sitl-rov.html">BlueROV2: Tune ArduSub control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-rov.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-rov.html#mode-descriptions">Mode descriptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-rov.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tune-sitl-rov.html#before-either-part">Before either part</a></li>
-<li class="toctree-l4"><a class="reference internal" href="tune-sitl-rov.html#part-1-heading-hold-stabilize">Part 1: heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="tune-sitl-rov.html#part-2-depth-hold-alt-hold">Part 2: depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tune-sitl-rov.html#heading-hold-stabilize">Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tune-sitl-rov.html#depth-hold-alt-hold">Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="tune-sitl-rov.html#if-a-row-is-wrong">If a row is wrong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tune-sitl-rov.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="teleop.html">Teleoperate with a gamepad</a><ul>
@@ -198,7 +198,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../design/index.html">Design</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../design/architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/architecture.html">Vehicle model architecture</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/architecture.html#the-pieces">The pieces</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/architecture.html#why-it-works-this-way">Why it works this way</a></li>
 </ul>
@@ -231,83 +231,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../design/gazebo-composition.html#what-is-in-the-composed-model">What is in the composed model</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../design/specs/SITL_SPEC.html">SITL spec</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#how-this-spec-is-used">How this spec is used</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#prerequisites-assumptions-and-contraints">Prerequisites, assumptions and contraints</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-0-toolchain-and-a-setup-document">Phase 0 — Toolchain and a setup document</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-1-blueboat-under-ardurover-newtons-interface">Phase 1 — BlueBoat under ArduRover, newtons interface</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-2-normalized-command-mode-on-the-thruster">Phase 2 — Normalized command mode on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-2-999-patches-from-pr-58">Phase 2.999 — Patches from PR #58</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-3-bluerov2-under-ardusub">Phase 3 — BlueROV2 under ArduSub</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-4-stabilization-layer-boat">Phase 4 — Stabilization layer, boat</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#automated-verification">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#human-verification">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-5-stabilization-layer-rov">Phase 5 — Stabilization layer, ROV</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id1">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id2">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-6-waypoint-mission-boat-only">Phase 6 — Waypoint mission, boat only</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id3">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id4">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-7-removed">Phase 7 — Removed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-8-documentation">Phase 8 — Documentation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id5">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id6">Human verification</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#what-the-phases-are-protecting">What the phases are protecting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#out-of-scope">Out of scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#open-questions">Open questions</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html">SITL integration for the BlueBoat: a roadmap</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-we-are-trying-to-do">What we are trying to do</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#background-what-sitl-actually-is">Background: what SITL actually is</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#the-interface-question">The interface question</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#where-we-are">Where we are</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#where-we-want-to-be">Where we want to be</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#the-change-to-the-thruster-plugin">The change to the thruster plugin</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-the-firmware-side-commits-us-to">What the firmware side commits us to</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#px4-community-supported-and-not-designed-out">PX4: community supported, and not designed out</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#why-the-architecture-already-accommodates-it">Why the architecture already accommodates it</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-px4-actually-expects-and-why-our-interface-fits">What PX4 actually expects, and why our interface fits</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-this-commits-us-to">What this commits us to</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#a-note-on-ardupilot-sitl-models">A note on ArduPilot/SITL_Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#three-parameter-sets-and-reconciling-them-later">Three parameter sets, and reconciling them later</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-0-toolchain">Phase 0 — Toolchain</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-1-first-flotation-and-manual">Phase 1 — First flotation and MANUAL</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-2-a-normalized-command-interface-on-the-thruster">Phase 2 — A normalized command interface on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-3-actuator-fidelity">Phase 3 — Actuator fidelity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-4-waves">Phase 4 — Waves</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-5-missions">Phase 5 — Missions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-6-packaging-documentation-upstreaming">Phase 6 — Packaging, documentation, upstreaming</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#deferred">Deferred</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#fitting-this-to-the-urdf-first-assembly">Fitting this to the URDF-first assembly</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#layout">Layout</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#amended-during-phase-1-the-wrapper-does-not-work">Amended during phase 1: the wrapper does not work</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#decisions-already-taken">Decisions already taken</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-this-pr-is-asking-for">What this PR is asking for</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#risks">Risks</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../design/blueboat-parameters.html">BlueBoat Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/blueboat-parameters.html">BlueBoat: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/blueboat-parameters.html#approach">Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/blueboat-parameters.html#set-via-reference">Set via reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/blueboat-parameters.html#drag-estimates-open-loop">Drag estimates - open loop</a><ul>
@@ -333,7 +257,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../design/bluerov2-parameters.html">BlueROV2 Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/bluerov2-parameters.html">BlueROV2: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#what-is-fixed-and-what-is-free">What is fixed and what is free</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#blue-robotics-publish-very-little-and-that-changes-the-claim">Blue Robotics publish very little, and that changes the claim</a></li>
@@ -348,11 +272,22 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#hydrodynamics">Hydrodynamics</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#coarse-identification">Coarse identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#center-of-pressure">Center of pressure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#verifying-the-coarse-identification">Verifying the coarse identification</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#modes">Modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../design/autopilot-integration.html">Autopilot integration and control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#design-goal">Design goal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#connecting-the-autopilot">Connecting the autopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#control-layers">Control layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#estimating-the-hydrodynamic-parameters">Estimating the hydrodynamic parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#how-it-is-checked">How it is checked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#out-of-scope">Out of scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#open-questions">Open questions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../design/blueboat-visual-asset-commission.html">Commissioning materials for visual assets</a><ul>
@@ -423,9 +358,9 @@
              
   <section id="change-the-fitted-parts">
 <h1>Change the fitted parts<a class="headerlink" href="#change-the-fitted-parts" title="Link to this heading"></a></h1>
-<p>Recipes for the vehicle config. The concepts (slots, defaults, free
-placement) are explained in <a class="reference internal" href="../vehicles/blueboat/configuration.html"><span class="std std-doc">Configuring the BlueBoat</span></a>;
-the full key list is in <a class="reference internal" href="../reference/parts-catalog.html#configuration-keys"><span class="std std-ref">Configuration keys</span></a>.</p>
+<p>Change which parts a vehicle carries by editing its config. The concepts (slots, defaults, free
+placement) are explained in <a class="reference internal" href="../vehicles/blueboat/configuration.html"><span class="std std-doc">BlueBoat configuration</span></a>;
+the main keys, and a link to the full list, are in <a class="reference internal" href="../reference/parts-catalog.html#configuration-keys"><span class="std std-ref">Configuration keys</span></a>.</p>
 <p>Start from a copy of the shipped config:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span><span class="k">$(</span>ros2<span class="w"> </span>pkg<span class="w"> </span>prefix<span class="w"> </span>--share<span class="w"> </span>blueboat_description<span class="k">)</span>/config/blueboat.yaml<span class="w"> </span>my_vehicle.yaml
 </pre></div>
@@ -434,6 +369,7 @@ the full key list is in <a class="reference internal" href="../reference/parts-c
 <p>The shipped config sets <code class="docutils literal notranslate"><span class="pre">slot_defaults:</span> <span class="pre">false</span></code>, so the vehicle is exactly its <code class="docutils literal notranslate"><span class="pre">parts:</span></code> list and each recipe below adds entries to it. With <code class="docutils literal notranslate"><span class="pre">slot_defaults:</span> <span class="pre">true</span></code> every unlisted slot fills with its default instead, and <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">none</span></code> is how a part is left off.</p>
 <section id="fit-the-ping2-kit">
 <h2>Fit the Ping2 kit<a class="headerlink" href="#fit-the-ping2-kit" title="Link to this heading"></a></h2>
+<p>The shipped config places the Ping without its bracket. Remove that entry first.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">parts</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_mount</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">blueboat_ping_singlebeam_mount</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">ping</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_mount</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_singlebeam</span><span class="p p-Indicator">}</span>
@@ -443,6 +379,7 @@ the full key list is in <a class="reference internal" href="../reference/parts-c
 </section>
 <section id="fit-the-other-propellers">
 <h2>Fit the other propellers<a class="headerlink" href="#fit-the-other-propellers" title="Link to this heading"></a></h2>
+<p>These replace the two propeller entries of the shipped config; a slot can be listed only once.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">parts</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">prop_port</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">t200_prop_ccw</span><span class="p p-Indicator">}</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">prop_stbd</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">t200_prop_cw</span><span class="p p-Indicator">}</span>
@@ -451,7 +388,8 @@ the full key list is in <a class="reference internal" href="../reference/parts-c
 </section>
 <section id="leave-the-ping2-kit-off">
 <h2>Leave the Ping2 kit off<a class="headerlink" href="#leave-the-ping2-kit-off" title="Link to this heading"></a></h2>
-<p>With <code class="docutils literal notranslate"><span class="pre">slot_defaults:</span> <span class="pre">true</span></code>:</p>
+<p>The shipped config has no bracket, only the Ping, placed on its own. Remove that entry to leave the Ping off.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">slot_defaults:</span> <span class="pre">true</span></code>, remove it too, and leave the bracket’s slot empty:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">parts</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_mount</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">none</span><span class="p p-Indicator">}</span>
 </pre></div>
@@ -469,6 +407,7 @@ entry, no frame.</p>
 </section>
 <section id="rename-the-ping-topics">
 <h2>Rename the Ping topics<a class="headerlink" href="#rename-the-ping-topics" title="Link to this heading"></a></h2>
+<p>In the shipped config, add <code class="docutils literal notranslate"><span class="pre">topic:</span> <span class="pre">sonar</span></code> to the existing Ping entry. With the Ping2 kit fitted:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">parts</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">slot</span><span class="p">:</span><span class="w"> </span><span class="nv">ping</span><span class="p p-Indicator">,</span><span class="nt"> of</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_mount</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">ping_singlebeam</span><span class="p p-Indicator">,</span><span class="nt"> topic</span><span class="p">:</span><span class="w"> </span><span class="nv">sonar</span><span class="p p-Indicator">}</span>
 </pre></div>
@@ -515,7 +454,7 @@ grep<span class="w"> </span>assembly_part<span class="w"> </span>/tmp/boat/blueb
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="How-to guides" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="tune-sitl-boat.html" class="btn btn-neutral float-right" title="Tuning of closed-loop response for BlueBoat" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tune-sitl-boat.html" class="btn btn-neutral float-right" title="BlueBoat: Tune ArduRover control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

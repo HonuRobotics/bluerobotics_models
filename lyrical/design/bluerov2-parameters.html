@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BlueROV2 Parameters &mdash; BlueRobotics Models lyrical documentation</title>
+  <title>BlueROV2: System identification &mdash; BlueRobotics Models lyrical documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/honu.css?v=44af46ee" />
@@ -21,8 +21,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Commissioning materials for visual assets" href="blueboat-visual-asset-commission.html" />
-    <link rel="prev" title="BlueBoat Parameters" href="blueboat-parameters.html" /> 
+    <link rel="next" title="Autopilot integration and control" href="autopilot-integration.html" />
+    <link rel="prev" title="BlueBoat: System identification" href="blueboat-parameters.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -144,7 +144,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../how-to/change-parts.html#see-what-you-got">See what you got</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-boat.html">Tuning of closed-loop response for BlueBoat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-boat.html">BlueBoat: Tune ArduRover control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-boat.html#test-closed-loop-response">Test closed-loop response</a><ul>
@@ -157,16 +157,16 @@
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-boat.html#summary">Summary</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-rov.html">Tuning of closed-loop response for BlueROV2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how-to/tune-sitl-rov.html">BlueROV2: Tune ArduSub control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#mode-descriptions">Mode descriptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#before-either-part">Before either part</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#part-1-heading-hold-stabilize">Part 1: heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#part-2-depth-hold-alt-hold">Part 2: depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#heading-hold-stabilize">Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../how-to/tune-sitl-rov.html#depth-hold-alt-hold">Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#if-a-row-is-wrong">If a row is wrong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../how-to/tune-sitl-rov.html#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../how-to/teleop.html">Teleoperate with a gamepad</a><ul>
@@ -198,7 +198,7 @@
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Design</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">Vehicle model architecture</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="architecture.html#the-pieces">The pieces</a></li>
 <li class="toctree-l3"><a class="reference internal" href="architecture.html#why-it-works-this-way">Why it works this way</a></li>
 </ul>
@@ -231,83 +231,7 @@
 <li class="toctree-l3"><a class="reference internal" href="gazebo-composition.html#what-is-in-the-composed-model">What is in the composed model</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="specs/SITL_SPEC.html">SITL spec</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#how-this-spec-is-used">How this spec is used</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#prerequisites-assumptions-and-contraints">Prerequisites, assumptions and contraints</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-0-toolchain-and-a-setup-document">Phase 0 — Toolchain and a setup document</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-1-blueboat-under-ardurover-newtons-interface">Phase 1 — BlueBoat under ArduRover, newtons interface</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-2-normalized-command-mode-on-the-thruster">Phase 2 — Normalized command mode on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-2-999-patches-from-pr-58">Phase 2.999 — Patches from PR #58</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-3-bluerov2-under-ardusub">Phase 3 — BlueROV2 under ArduSub</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-4-stabilization-layer-boat">Phase 4 — Stabilization layer, boat</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#automated-verification">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#human-verification">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-5-stabilization-layer-rov">Phase 5 — Stabilization layer, ROV</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id1">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id2">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-6-waypoint-mission-boat-only">Phase 6 — Waypoint mission, boat only</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id3">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id4">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-7-removed">Phase 7 — Removed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC.html#phase-8-documentation">Phase 8 — Documentation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id5">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="specs/SITL_SPEC.html#id6">Human verification</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#what-the-phases-are-protecting">What the phases are protecting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#out-of-scope">Out of scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC.html#open-questions">Open questions</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html">SITL integration for the BlueBoat: a roadmap</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-we-are-trying-to-do">What we are trying to do</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#background-what-sitl-actually-is">Background: what SITL actually is</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#the-interface-question">The interface question</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#where-we-are">Where we are</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#where-we-want-to-be">Where we want to be</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#the-change-to-the-thruster-plugin">The change to the thruster plugin</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-the-firmware-side-commits-us-to">What the firmware side commits us to</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#px4-community-supported-and-not-designed-out">PX4: community supported, and not designed out</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#why-the-architecture-already-accommodates-it">Why the architecture already accommodates it</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-px4-actually-expects-and-why-our-interface-fits">What PX4 actually expects, and why our interface fits</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-this-commits-us-to">What this commits us to</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#a-note-on-ardupilot-sitl-models">A note on ArduPilot/SITL_Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#three-parameter-sets-and-reconciling-them-later">Three parameter sets, and reconciling them later</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-0-toolchain">Phase 0 — Toolchain</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-1-first-flotation-and-manual">Phase 1 — First flotation and MANUAL</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-2-a-normalized-command-interface-on-the-thruster">Phase 2 — A normalized command interface on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-3-actuator-fidelity">Phase 3 — Actuator fidelity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-4-waves">Phase 4 — Waves</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-5-missions">Phase 5 — Missions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#phase-6-packaging-documentation-upstreaming">Phase 6 — Packaging, documentation, upstreaming</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#deferred">Deferred</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#fitting-this-to-the-urdf-first-assembly">Fitting this to the URDF-first assembly</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#layout">Layout</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#amended-during-phase-1-the-wrapper-does-not-work">Amended during phase 1: the wrapper does not work</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#decisions-already-taken">Decisions already taken</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#what-this-pr-is-asking-for">What this PR is asking for</a></li>
-<li class="toctree-l3"><a class="reference internal" href="specs/SITL_SPEC_CONTEXT.html#risks">Risks</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="blueboat-parameters.html">BlueBoat Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="blueboat-parameters.html">BlueBoat: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#approach">Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="blueboat-parameters.html#set-via-reference">Set via reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="blueboat-parameters.html#drag-estimates-open-loop">Drag estimates - open loop</a><ul>
@@ -333,7 +257,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">BlueROV2 Parameters</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">BlueROV2: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#what-is-fixed-and-what-is-free">What is fixed and what is free</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#blue-robotics-publish-very-little-and-that-changes-the-claim">Blue Robotics publish very little, and that changes the claim</a></li>
@@ -348,11 +272,22 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#hydrodynamics">Hydrodynamics</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#coarse-identification">Coarse identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#center-of-pressure">Center of pressure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#verifying-the-coarse-identification">Verifying the coarse identification</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#modes">Modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="autopilot-integration.html">Autopilot integration and control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#design-goal">Design goal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#connecting-the-autopilot">Connecting the autopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#control-layers">Control layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#estimating-the-hydrodynamic-parameters">Estimating the hydrodynamic parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#how-it-is-checked">How it is checked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#out-of-scope">Out of scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="autopilot-integration.html#open-questions">Open questions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="blueboat-visual-asset-commission.html">Commissioning materials for visual assets</a><ul>
@@ -411,7 +346,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Design</a></li>
-      <li class="breadcrumb-item active">BlueROV2 Parameters</li>
+      <li class="breadcrumb-item active">BlueROV2: System identification</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/docs/design/bluerov2-parameters.md" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -421,8 +356,8 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="bluerov2-parameters">
-<h1>BlueROV2 Parameters<a class="headerlink" href="#bluerov2-parameters" title="Link to this heading"></a></h1>
+  <section id="bluerov2-system-identification">
+<h1>BlueROV2: System identification<a class="headerlink" href="#bluerov2-system-identification" title="Link to this heading"></a></h1>
 <p>Where the BlueROV2’s autopilot parameters and vehicle dynamics come from, so a reviewer can confirm we run the manufacturer’s configuration where one exists and ArduSub’s own where it does not.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -490,10 +425,10 @@
 </tr>
 </tbody>
 </table>
-<p>Our file already carries all of it. <strong>There are no shipped gains for the loops this phase tests</strong> — no yaw rate or angle gains, no depth gains. So “do the shipped gains work unmodified”, the question phase 4 asked of the boat, cannot be asked the same way here.</p>
+<p>Our file already carries all of it. <strong>There are no shipped gains for the loops tested here</strong> — no yaw rate or angle gains, no depth gains. So “do the shipped gains work unmodified”, the question asked of the BlueBoat, cannot be asked the same way here.</p>
 <p>What we do instead: treat ArduSub’s compiled firmware defaults as the reference and write them into our file explicitly, so they are visible and cannot be changed by something we did not audit. Each value and the firmware constant it comes from is in the line-by-line table below, and the file repeats the constant in a comment beside every line.</p>
 <p>The one that makes this necessary: ArduPilot’s own SITL test file, <code class="docutils literal notranslate"><span class="pre">sub.parm</span></code>, is loaded by the <code class="docutils literal notranslate"><span class="pre">gazebo-bluerov2</span></code> frame and retunes the depth loop. It sets <code class="docutils literal notranslate"><span class="pre">PSC_D_ACC_P</span> <span class="pre">0.2</span></code>, <code class="docutils literal notranslate"><span class="pre">PSC_D_ACC_I</span> <span class="pre">0.4</span></code> and <code class="docutils literal notranslate"><span class="pre">PSC_D_ACC_FF</span> <span class="pre">0.075</span></code> where the ArduSub defaults are 0.05, 0.01 and no feedforward, and <code class="docutils literal notranslate"><span class="pre">PSC_D_JERK</span> <span class="pre">8</span></code> where the default is 5. Without writing the defaults out, depth behavior in simulation is set by an ArduPilot autotest value rather than by anything anyone chose for this vehicle.</p>
-<p>The audit found the split is clean. <code class="docutils literal notranslate"><span class="pre">sub.parm</span></code> sets no <code class="docutils literal notranslate"><span class="pre">ATC_</span></code> parameter at all, so the yaw loops this phase tests were already running ArduSub’s own gains; it is only the depth chain that was being retuned underneath us. It also sets the horizontal position gains <code class="docutils literal notranslate"><span class="pre">PSC_NE_*</span></code>, which do not apply here — with <code class="docutils literal notranslate"><span class="pre">EK3_SRC1_POSXY</span> <span class="pre">0</span></code> there is no horizontal position estimate for them to act on, so our file leaves them alone rather than writing out a loop that cannot run.</p>
+<p>The audit found the split is clean. <code class="docutils literal notranslate"><span class="pre">sub.parm</span></code> sets no <code class="docutils literal notranslate"><span class="pre">ATC_</span></code> parameter at all, so the yaw loops tested here were already running ArduSub’s own gains; it is only the depth chain that was being retuned underneath us. It also sets the horizontal position gains <code class="docutils literal notranslate"><span class="pre">PSC_NE_*</span></code>, which do not apply here — with <code class="docutils literal notranslate"><span class="pre">EK3_SRC1_POSXY</span> <span class="pre">0</span></code> there is no horizontal position estimate for them to act on, so our file leaves them alone rather than writing out a loop that cannot run.</p>
 </section>
 <section id="line-by-line">
 <h3>Line by line<a class="headerlink" href="#line-by-line" title="Link to this heading"></a></h3>
@@ -554,7 +489,7 @@
 <td><p>0.180 / 0.018 / 0.0</p></td>
 <td><p>—</p></td>
 <td><p>same</p></td>
-<td><p>Default written out. The loop this phase puts under test</p></td>
+<td><p>Default written out. The loop under test here</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ATC_RAT_YAW_FF</span></code></p></td>
 <td><p>0.0</p></td>
@@ -762,6 +697,10 @@
 <p>Blue Robotics publish no yaw figure, so the yaw torque comes from the thrusters and the frame. A full yaw command drives all four horizontals at full, two ahead and two astern, so the torque is (34.9 + 27.2) N × (0.164 + 0.171) m = 20.8 N·m. The thrust figures are the installed endpoints from <a class="reference internal" href="#thrust">Thrust</a>; the moment arms are each thruster’s perpendicular distance from the center, from the slot positions and 45° mounting in <code class="docutils literal notranslate"><span class="pre">bluerov2_chassis.urdf.xacro</span></code>. Nothing in it depends on the damping being identified.</p>
 <p>The sway, heave and yaw top speeds are guesses, to be revised as we learn more; the coefficients follow from them directly, so revising a speed means recomputing its row.</p>
 </section>
+<section id="center-of-pressure">
+<h3>Center of pressure<a class="headerlink" href="#center-of-pressure" title="Link to this heading"></a></h3>
+<p>The drag acts at a point each chassis declares, on the lines of the horizontal thrust. When it acted 2.6 mm off the line of the sway thrust, a sway command turned the vehicle, and nothing rights a turn in yaw. The location and its derivation are in <code class="docutils literal notranslate"><span class="pre">bluerov2_chassis.urdf.xacro</span></code>.</p>
+</section>
 <section id="verifying-the-coarse-identification">
 <h3>Verifying the coarse identification<a class="headerlink" href="#verifying-the-coarse-identification" title="Link to this heading"></a></h3>
 <p>This differs from the boat. There, because we had estimates on the maximum surge and yaw rate from the Ardu configuration, we could tune with the objective of matching the specified closed-loop response.  Here we do something similar in that we first set open loop from estimated top speeds, and the check is mostly automated: a test commands each axis and reports what the vehicle did, and a person reads the report and spot-checks it in the viewport.</p>
@@ -775,27 +714,27 @@ python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> 
 </div>
 <p>(BTW, the same test can be run with
 <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span> <span class="pre">--packages-select</span> <span class="pre">bluerov2_gazebo</span></code> which the same output to <code class="docutils literal notranslate"><span class="pre">log/latest_test/bluerov2_gazebo/stdout.log</span></code>.</p>
-<p>The test commands (currently 0.5, or 50% effort) on each of surge, sway, heave and yaw, in both directions, through the teleop mixer’s allocation (not through ArduSub’s vectored thrust).  The test  passes a case when the motion lies within a fized angle (currently 25 degrees) of the commanded axis and its speed is within a factor of ten of an expected figure. The acceptance criteria are set in [src/bluerobotics_models/bluerov2_gazebo/test/test_gz_launch.py] as parameters of the test. The acceptable values and acceptance ranges come from the vehicle’s published performance and engineering judgment.</p>
-<p>The test ends with one row per case: the expected speed, the limits, the measured speed, their ratio, the angle off the commanded axis, and the velocity in the body frame. Read it for more than pass or fail:</p>
+<p>The test commands (currently 0.5, or 50% effort) on each of surge, sway, heave and yaw, in both directions, through the teleop mixer’s allocation (not through ArduSub’s vectored thrust).  The test passes a case when the motion lies within a fixed angle (currently 10 degrees) of the commanded axis and its speed is within a factor of ten of an expected figure. The vehicle must also stay close to level (10 degrees in roll and pitch), hold its heading in surge, sway and heave (5 degrees), and turn about the spot in yaw (0.3 m). The acceptance criteria are set in [src/bluerobotics_models/bluerov2_gazebo/test/test_gz_launch.py] as parameters of the test. The acceptable values and acceptance ranges come from the vehicle’s published performance and engineering judgment.</p>
+<p>The test ends with one row per case: the expected speed, the limits, the measured speed, their ratio, the angle off the commanded axis, the largest roll and pitch, the change in heading, the drift in yaw, and the velocity in the body frame. Read it for more than pass or fail:</p>
 <ul class="simple">
 <li><p><strong>Measured speed.</strong> Under quadratic drag, a 0.5 command should give about 0.71 (√0.5) of the axis’s top speed in the coarse identification table above. A measured speed far from that points at the coefficient for that axis, or at the thrust.</p></li>
 <li><p><strong>Ratio.</strong> Measured over expected, the figure the factor-of-ten limit is applied to.</p></li>
 <li><p><strong>Off axis.</strong> A few degrees is coupling. An angle near 180° is a reversed thruster or a wrong mixer sign.</p></li>
+<li><p><strong>Roll, pitch and turn.</strong> Tilt or a change in heading means that thrust and drag act on different lines, or that the thrust misses the center of mass.</p></li>
 <li><p><strong>Body rate.</strong> The off-axis components say which way the vehicle drifts. A drift with the same sign in both directions of an axis is coupling, not polarity.</p></li>
 </ul>
-<p>Expect to see output similar to this (the numbers will likely be different)</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">==================================</span> <span class="n">Axis</span> <span class="n">command</span> <span class="n">results</span> <span class="o">===================================</span>
-<span class="k">case</span>     <span class="n">expected</span>     <span class="n">speed</span> <span class="n">limits</span>  <span class="n">measured</span>     <span class="n">ratio</span>  <span class="n">off</span> <span class="n">axis</span> <span class="p">(</span><span class="o">&lt;=</span> <span class="mi">25</span><span class="p">)</span>  <span class="n">body</span> <span class="n">rate</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>       <span class="n">result</span>
-<span class="o">-------</span>  <span class="o">-----------</span>  <span class="o">------------</span>  <span class="o">-----------</span>  <span class="o">-----</span>  <span class="o">----------------</span>  <span class="o">----------------------</span>  <span class="o">------</span>
-<span class="n">surge</span> <span class="o">+</span>  <span class="mf">0.750</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.075</span> <span class="o">-</span> <span class="mf">7.5</span>   <span class="mf">1.059</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.41</span>   <span class="mf">1.2</span> <span class="n">deg</span>           <span class="o">+</span><span class="mf">1.058</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.010</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.020</span>  <span class="k">pass</span>
-<span class="n">surge</span> <span class="o">-</span>  <span class="mf">0.750</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.075</span> <span class="o">-</span> <span class="mf">7.5</span>   <span class="mf">1.058</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.41</span>   <span class="mf">1.3</span> <span class="n">deg</span>           <span class="o">-</span><span class="mf">1.058</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.015</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.018</span>  <span class="k">pass</span>
-<span class="n">sway</span> <span class="o">+</span>   <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.568</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.14</span>   <span class="mf">22.5</span> <span class="n">deg</span>          <span class="o">-</span><span class="mf">0.217</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.524</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.013</span>  <span class="k">pass</span>
-<span class="n">sway</span> <span class="o">-</span>   <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.558</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.12</span>   <span class="mf">19.7</span> <span class="n">deg</span>          <span class="o">-</span><span class="mf">0.188</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.525</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.010</span>  <span class="k">pass</span>
-<span class="n">heave</span> <span class="o">+</span>  <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.472</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.94</span>   <span class="mf">1.4</span> <span class="n">deg</span>           <span class="o">+</span><span class="mf">0.002</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.012</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.472</span>  <span class="k">pass</span>
-<span class="n">heave</span> <span class="o">-</span>  <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.536</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.07</span>   <span class="mf">3.2</span> <span class="n">deg</span>           <span class="o">+</span><span class="mf">0.030</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.002</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.535</span>  <span class="k">pass</span>
-<span class="n">yaw</span> <span class="o">+</span>    <span class="mf">3.142</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.314</span> <span class="o">-</span> <span class="mf">31.4</span>  <span class="mf">2.221</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.71</span>   <span class="mf">0.1</span> <span class="n">deg</span>           <span class="o">-</span><span class="mf">0.002</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.004</span><span class="p">,</span> <span class="o">+</span><span class="mf">2.221</span>  <span class="k">pass</span>
-<span class="n">yaw</span> <span class="o">-</span>    <span class="mf">3.142</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.314</span> <span class="o">-</span> <span class="mf">31.4</span>  <span class="mf">2.221</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.71</span>   <span class="mf">0.2</span> <span class="n">deg</span>           <span class="o">+</span><span class="mf">0.004</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.005</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.221</span>  <span class="k">pass</span>
-<span class="o">=======================</span> <span class="mi">8</span> <span class="n">passed</span><span class="p">,</span> <span class="mi">5</span> <span class="n">deselected</span> <span class="ow">in</span> <span class="mf">103.66</span><span class="n">s</span> <span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="mi">01</span><span class="p">:</span><span class="mi">43</span><span class="p">)</span> <span class="o">=======================</span>
+<p>Expect to see output similar to this for the standard vehicle, followed by a second table for the Heavy (the numbers will likely be different)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">=============================</span> <span class="n">Axis</span> <span class="n">command</span> <span class="n">results</span> <span class="o">=============================</span>
+<span class="k">case</span>     <span class="n">expected</span>     <span class="n">speed</span> <span class="n">limits</span>  <span class="n">measured</span>     <span class="n">ratio</span>  <span class="n">off</span> <span class="n">axis</span> <span class="p">(</span><span class="o">&lt;=</span> <span class="mi">10</span><span class="p">)</span>  <span class="n">roll</span><span class="p">,</span> <span class="n">pitch</span> <span class="p">(</span><span class="o">&lt;=</span> <span class="mi">10</span><span class="p">)</span>  <span class="n">turn</span> <span class="p">(</span><span class="o">&lt;=</span> <span class="mi">5</span><span class="p">)</span>  <span class="n">yaw</span> <span class="n">drift</span> <span class="p">(</span><span class="o">&lt;=</span> <span class="mf">0.3</span><span class="p">)</span>  <span class="n">body</span> <span class="n">rate</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span>       <span class="n">result</span>
+<span class="o">-------</span>  <span class="o">-----------</span>  <span class="o">------------</span>  <span class="o">-----------</span>  <span class="o">-----</span>  <span class="o">----------------</span>  <span class="o">-------------------</span>  <span class="o">-----------</span>  <span class="o">------------------</span>  <span class="o">----------------------</span>  <span class="o">------</span>
+<span class="n">surge</span> <span class="o">+</span>  <span class="mf">0.750</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.075</span> <span class="o">-</span> <span class="mf">7.5</span>   <span class="mf">1.058</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.41</span>   <span class="mf">0.0</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">+</span><span class="mf">1.058</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span>  <span class="k">pass</span>
+<span class="n">surge</span> <span class="o">-</span>  <span class="mf">0.750</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.075</span> <span class="o">-</span> <span class="mf">7.5</span>   <span class="mf">1.058</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.41</span>   <span class="mf">0.0</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">-</span><span class="mf">1.058</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span>  <span class="k">pass</span>
+<span class="n">sway</span> <span class="o">+</span>   <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.530</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.06</span>   <span class="mf">4.5</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">-</span><span class="mf">0.042</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.529</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span>  <span class="k">pass</span>
+<span class="n">sway</span> <span class="o">-</span>   <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.529</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.06</span>   <span class="mf">2.1</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">-</span><span class="mf">0.019</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.529</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000</span>  <span class="k">pass</span>
+<span class="n">heave</span> <span class="o">+</span>  <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.472</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.94</span>   <span class="mf">1.3</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.2</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">-</span><span class="mf">0.002</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.011</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.472</span>  <span class="k">pass</span>
+<span class="n">heave</span> <span class="o">-</span>  <span class="mf">0.500</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">0.05</span> <span class="o">-</span> <span class="mi">5</span>      <span class="mf">0.535</span> <span class="n">m</span><span class="o">/</span><span class="n">s</span>    <span class="mf">1.07</span>   <span class="mf">1.6</span> <span class="n">deg</span>           <span class="mf">0.0</span><span class="p">,</span> <span class="mf">4.0</span> <span class="n">deg</span>         <span class="mf">0.0</span> <span class="n">deg</span>      <span class="o">-</span>                   <span class="o">+</span><span class="mf">0.015</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.005</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.535</span>  <span class="k">pass</span>
+<span class="n">yaw</span> <span class="o">+</span>    <span class="mf">3.142</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.314</span> <span class="o">-</span> <span class="mf">31.4</span>  <span class="mf">2.238</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.71</span>   <span class="mf">0.2</span> <span class="n">deg</span>           <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span> <span class="n">deg</span>         <span class="o">-</span>            <span class="mf">0.07</span> <span class="n">m</span>              <span class="o">-</span><span class="mf">0.006</span><span class="p">,</span> <span class="o">+</span><span class="mf">0.002</span><span class="p">,</span> <span class="o">+</span><span class="mf">2.238</span>  <span class="k">pass</span>
+<span class="n">yaw</span> <span class="o">-</span>    <span class="mf">3.142</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.314</span> <span class="o">-</span> <span class="mf">31.4</span>  <span class="mf">2.238</span> <span class="n">rad</span><span class="o">/</span><span class="n">s</span>  <span class="mf">0.71</span>   <span class="mf">0.1</span> <span class="n">deg</span>           <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span> <span class="n">deg</span>         <span class="o">-</span>            <span class="mf">0.04</span> <span class="n">m</span>              <span class="o">+</span><span class="mf">0.003</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.003</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.238</span>  <span class="k">pass</span>
 </pre></div>
 </div>
 <p><strong>2. Spot-check in the viewport (manual and with GUI).</strong> The table can be right about numbers and still miss something a person sees at once, such as the vehicle tumbling or rolling. Start the playground with the GUI:</p>
@@ -810,7 +749,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>bluerobotics_teleop<span 
 </div>
 <p>It prints the per-thruster commands and holds them until Ctrl+C (<code class="docutils literal notranslate"><span class="pre">--timeout</span> <span class="pre">-1</span></code>; the default is one second), then stops every thruster. Repeat for <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code> and <code class="docutils literal notranslate"><span class="pre">yaw</span></code>, and with <code class="docutils literal notranslate"><span class="pre">-0.5</span></code> for the reverse direction.</p>
 <p>(In the future, this utility script may be replace by a future keyboard teleop configuration - see issue #77)</p>
-<p>This manual validation is less algorithmic and engineering judgement.  It helps to have piloted one of these ROV’s in the past.  They are snappy and responsive, so the user should verify it “feels” similar.  Also, because we will be mainly using this under the control of ArduSub, we can afford to have the open-loop ROV tuned to be more controllable and then regulate the max rates using ArduSub settings.</p>
+<p>This manual validation is less algorithmic and engineering judgment.  It helps to have piloted one of these ROV’s in the past.  They are snappy and responsive, so the user should verify it “feels” similar.  Also, because we will be mainly using this under the control of ArduSub, we can afford to have the open-loop ROV tuned to be more controllable and then regulate the max rates using ArduSub settings.</p>
 </section>
 </section>
 <section id="modes">
@@ -848,7 +787,7 @@ ros2<span class="w"> </span>run<span class="w"> </span>bluerobotics_teleop<span 
 <h2>Open questions<a class="headerlink" href="#open-questions" title="Link to this heading"></a></h2>
 <p>TBD — anything that could not be resolved from published data: the question, why it matters, and what was assumed in the meantime.</p>
 <ul class="simple">
-<li><p><strong>Sway drifts off axis in the axis test.</strong> With the coarse coefficients, a sway command drifts backward as well as sideways, about 22–24° off axis, sometimes in only one direction. That rules out polarity; the suspected cause, not yet confirmed, is a small yaw torque from the thruster layout turning the vehicle while it slides, which the open-loop teleop mix does nothing to hold. The direction bound was widened from 20° to 25° to accept it, and the behavior is assessed by hand in the spot check.</p></li>
+<li><p><strong>What are the top speeds in sway, heave and yaw?</strong> Blue Robotics publishes only the surge speed. The others are estimates, and the damping follows from them directly.</p></li>
 </ul>
 </section>
 </section>
@@ -857,8 +796,8 @@ ros2<span class="w"> </span>run<span class="w"> </span>bluerobotics_teleop<span 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="blueboat-parameters.html" class="btn btn-neutral float-left" title="BlueBoat Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="blueboat-visual-asset-commission.html" class="btn btn-neutral float-right" title="Commissioning materials for visual assets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="blueboat-parameters.html" class="btn btn-neutral float-left" title="BlueBoat: System identification" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autopilot-integration.html" class="btn btn-neutral float-right" title="Autopilot integration and control" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

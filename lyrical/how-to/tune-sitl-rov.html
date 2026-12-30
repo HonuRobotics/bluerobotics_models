@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tuning of closed-loop response for BlueROV2 &mdash; BlueRobotics Models lyrical documentation</title>
+  <title>BlueROV2: Tune ArduSub control &mdash; BlueRobotics Models lyrical documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/honu.css?v=44af46ee" />
@@ -22,7 +22,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Teleoperate with a gamepad" href="teleop.html" />
-    <link rel="prev" title="Tuning of closed-loop response for BlueBoat" href="tune-sitl-boat.html" /> 
+    <link rel="prev" title="BlueBoat: Tune ArduRover control" href="tune-sitl-boat.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -144,7 +144,7 @@
 <li class="toctree-l3"><a class="reference internal" href="change-parts.html#see-what-you-got">See what you got</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="tune-sitl-boat.html">Tuning of closed-loop response for BlueBoat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tune-sitl-boat.html">BlueBoat: Tune ArduRover control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="tune-sitl-boat.html#test-closed-loop-response">Test closed-loop response</a><ul>
@@ -157,16 +157,16 @@
 <li class="toctree-l3"><a class="reference internal" href="tune-sitl-boat.html#summary">Summary</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Tuning of closed-loop response for BlueROV2</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">BlueROV2: Tune ArduSub control</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#mode-descriptions">Mode descriptions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#steps">Steps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#before-either-part">Before either part</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#part-1-heading-hold-stabilize">Part 1: heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#part-2-depth-hold-alt-hold">Part 2: depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#heading-hold-stabilize">Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#depth-hold-alt-hold">Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#if-a-row-is-wrong">If a row is wrong</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="teleop.html">Teleoperate with a gamepad</a><ul>
@@ -198,7 +198,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../design/index.html">Design</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../design/architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/architecture.html">Vehicle model architecture</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/architecture.html#the-pieces">The pieces</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/architecture.html#why-it-works-this-way">Why it works this way</a></li>
 </ul>
@@ -231,83 +231,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../design/gazebo-composition.html#what-is-in-the-composed-model">What is in the composed model</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../design/specs/SITL_SPEC.html">SITL spec</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#how-this-spec-is-used">How this spec is used</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#prerequisites-assumptions-and-contraints">Prerequisites, assumptions and contraints</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-0-toolchain-and-a-setup-document">Phase 0 — Toolchain and a setup document</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-1-blueboat-under-ardurover-newtons-interface">Phase 1 — BlueBoat under ArduRover, newtons interface</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-2-normalized-command-mode-on-the-thruster">Phase 2 — Normalized command mode on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-2-999-patches-from-pr-58">Phase 2.999 — Patches from PR #58</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-3-bluerov2-under-ardusub">Phase 3 — BlueROV2 under ArduSub</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-4-stabilization-layer-boat">Phase 4 — Stabilization layer, boat</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#automated-verification">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#human-verification">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-5-stabilization-layer-rov">Phase 5 — Stabilization layer, ROV</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id1">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id2">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-6-waypoint-mission-boat-only">Phase 6 — Waypoint mission, boat only</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id3">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id4">Human verification</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-7-removed">Phase 7 — Removed</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC.html#phase-8-documentation">Phase 8 — Documentation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id5">Automated verification</a></li>
-<li class="toctree-l5"><a class="reference internal" href="../design/specs/SITL_SPEC.html#id6">Human verification</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#what-the-phases-are-protecting">What the phases are protecting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#out-of-scope">Out of scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC.html#open-questions">Open questions</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html">SITL integration for the BlueBoat: a roadmap</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-we-are-trying-to-do">What we are trying to do</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#background-what-sitl-actually-is">Background: what SITL actually is</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#the-interface-question">The interface question</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#where-we-are">Where we are</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#where-we-want-to-be">Where we want to be</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#the-change-to-the-thruster-plugin">The change to the thruster plugin</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-the-firmware-side-commits-us-to">What the firmware side commits us to</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#px4-community-supported-and-not-designed-out">PX4: community supported, and not designed out</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#why-the-architecture-already-accommodates-it">Why the architecture already accommodates it</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-px4-actually-expects-and-why-our-interface-fits">What PX4 actually expects, and why our interface fits</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-this-commits-us-to">What this commits us to</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#a-note-on-ardupilot-sitl-models">A note on ArduPilot/SITL_Models</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#three-parameter-sets-and-reconciling-them-later">Three parameter sets, and reconciling them later</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phases">Phases</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-0-toolchain">Phase 0 — Toolchain</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-1-first-flotation-and-manual">Phase 1 — First flotation and MANUAL</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-2-a-normalized-command-interface-on-the-thruster">Phase 2 — A normalized command interface on the thruster</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-3-actuator-fidelity">Phase 3 — Actuator fidelity</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-4-waves">Phase 4 — Waves</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-5-missions">Phase 5 — Missions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#phase-6-packaging-documentation-upstreaming">Phase 6 — Packaging, documentation, upstreaming</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#deferred">Deferred</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#fitting-this-to-the-urdf-first-assembly">Fitting this to the URDF-first assembly</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#layout">Layout</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#amended-during-phase-1-the-wrapper-does-not-work">Amended during phase 1: the wrapper does not work</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#decisions-already-taken">Decisions already taken</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#what-this-pr-is-asking-for">What this PR is asking for</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../design/specs/SITL_SPEC_CONTEXT.html#risks">Risks</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../design/blueboat-parameters.html">BlueBoat Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/blueboat-parameters.html">BlueBoat: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/blueboat-parameters.html#approach">Approach</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/blueboat-parameters.html#set-via-reference">Set via reference</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/blueboat-parameters.html#drag-estimates-open-loop">Drag estimates - open loop</a><ul>
@@ -333,7 +257,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../design/bluerov2-parameters.html">BlueROV2 Parameters</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../design/bluerov2-parameters.html">BlueROV2: System identification</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#what-is-fixed-and-what-is-free">What is fixed and what is free</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#the-autopilot-parameter-file">The autopilot parameter file</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#blue-robotics-publish-very-little-and-that-changes-the-claim">Blue Robotics publish very little, and that changes the claim</a></li>
@@ -348,11 +272,22 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#hydrodynamics">Hydrodynamics</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#coarse-identification">Coarse identification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#center-of-pressure">Center of pressure</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../design/bluerov2-parameters.html#verifying-the-coarse-identification">Verifying the coarse identification</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#modes">Modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../design/bluerov2-parameters.html#open-questions">Open questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../design/autopilot-integration.html">Autopilot integration and control</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#design-goal">Design goal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#connecting-the-autopilot">Connecting the autopilot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#control-layers">Control layers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#estimating-the-hydrodynamic-parameters">Estimating the hydrodynamic parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#how-it-is-checked">How it is checked</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#out-of-scope">Out of scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../design/autopilot-integration.html#open-questions">Open questions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../design/blueboat-visual-asset-commission.html">Commissioning materials for visual assets</a><ul>
@@ -411,7 +346,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">How-to guides</a></li>
-      <li class="breadcrumb-item active">Tuning of closed-loop response for BlueROV2</li>
+      <li class="breadcrumb-item active">BlueROV2: Tune ArduSub control</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/docs/how-to/tune-sitl-rov.md" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -421,9 +356,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="tuning-of-closed-loop-response-for-bluerov2">
-<h1>Tuning of closed-loop response for BlueROV2<a class="headerlink" href="#tuning-of-closed-loop-response-for-bluerov2" title="Link to this heading"></a></h1>
-<p>This walkthrough is to confirm that ArduSub’s inner control loops (stabilization layer) drive the simulated BlueROV2 the way the hardware behaves. <code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code> holds heading, <code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code> adds depth.</p>
+  <section id="bluerov2-tune-ardusub-control">
+<h1>BlueROV2: Tune ArduSub control<a class="headerlink" href="#bluerov2-tune-ardusub-control" title="Link to this heading"></a></h1>
+<p>Test the closed-loop response of the simulated BlueROV2, to confirm that ArduSub’s inner control loops (stabilization layer) drive it the way the hardware behaves. <code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code> holds heading, <code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code> adds depth.</p>
 <p><a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/bluerov2-ardusub.html">Dive the BlueROV2 with ArduSub</a> checks the ArduSub connections in MANUAL (open-loop) mode.  This should be done prior to this step to verify that the thruster allocation, channels, arming, etc. are working.</p>
 <section id="prerequisites">
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
@@ -438,7 +373,7 @@
 </ul>
 <p>The yaw stabilize is implemented in ArduSub (<code class="docutils literal notranslate"><span class="pre">ArduSub/mode_stabilize.cpp</span></code>; <code class="docutils literal notranslate"><span class="pre">mode_althold.cpp</span></code> repeats it) as follows:</p>
 <ul class="simple">
-<li><p><strong>Stick deflected: a rate.</strong> Outside the yaw channel’s dead zone, the stick sets a yaw-rate target (stick angle × <code class="docutils literal notranslate"><span class="pre">ACRO_YAW_P</span></code>).  This setupoint is the input to the yaw-rate <code class="docutils literal notranslate"><span class="pre">ATC_RAT_YAW_*</span></code></p></li>
+<li><p><strong>Stick deflected: a rate.</strong> Outside the yaw channel’s dead zone, the stick sets a yaw-rate target (stick angle × <code class="docutils literal notranslate"><span class="pre">ACRO_YAW_P</span></code>).  This setpoint is the input to the yaw-rate <code class="docutils literal notranslate"><span class="pre">ATC_RAT_YAW_*</span></code></p></li>
 <li><p><strong>Stick released: a bearing.</strong> When the rc command returns to 1500 ± the dead zone (<code class="docutils literal notranslate"><span class="pre">RC4_DZ</span></code>, scaled by the pilot gain), ArduSub commands zero yaw rate for 250 ms to brake the turn, re-reading the heading every cycle. The heading at the end of that window is latched and held. The delay stops the vehicle bouncing back after a fast turn.</p></li>
 <li><p><strong>Holding the bearing: a cascade.</strong> The heading error goes through <code class="docutils literal notranslate"><span class="pre">ATC_ANG_YAW_P</span></code> alone, a proportional-only outer loop (a square-root controller limited by <code class="docutils literal notranslate"><span class="pre">ATC_ACC_Y_MAX</span></code>), which produces a yaw-rate target for the same <code class="docutils literal notranslate"><span class="pre">ATC_RAT_YAW_*</span></code> PID. Any integral action comes from the inner loop’s <code class="docutils literal notranslate"><span class="pre">ATC_RAT_YAW_I</span></code>.</p></li>
 </ul>
@@ -452,7 +387,7 @@
 </section>
 <section id="steps">
 <h2>Steps<a class="headerlink" href="#steps" title="Link to this heading"></a></h2>
-<p>Run every command in a shell with the workspace sourced. Two shells, as in the SITL quickstart.</p>
+<p>Run every command in a shell with the workspace sourced. Two shells, as in the first dive.</p>
 <p>First, the simulation:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/maritime_ws/install/setup.bash
 <span class="nb">source</span><span class="w"> </span>~/maritime_ws/thirdparty/setup-ardupilot.sh
@@ -493,8 +428,8 @@ sim_vehicle.py<span class="w"> </span>-v<span class="w"> </span>ArduSub<span cla
 <p>Set one bit at a time: every enabled loop sends the same message, so with two bits set the graph interleaves two loops and neither reads cleanly. (Bit 3 is read by <code class="docutils literal notranslate"><span class="pre">send_pid_tuning</span></code> in <code class="docutils literal notranslate"><span class="pre">ArduSub/GCS_MAVLink_Sub.cpp</span></code>, but the parameter’s <code class="docutils literal notranslate"><span class="pre">&#64;Bitmask</span></code> metadata in <code class="docutils literal notranslate"><span class="pre">ArduSub/Parameters.cpp</span></code> does not list it, so it cannot be found from ArduPilot’s published parameter reference.)</p>
 <p>Send <code class="docutils literal notranslate"><span class="pre">rc</span> <span class="pre">all</span> <span class="pre">1500</span></code> before each part. In both modes the sticks that are not under test pass straight through, so any channel left off neutral moves the vehicle.</p>
 </section>
-<section id="part-1-heading-hold-stabilize">
-<h3>Part 1: heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)<a class="headerlink" href="#part-1-heading-hold-stabilize" title="Link to this heading"></a></h3>
+<section id="heading-hold-stabilize">
+<h3>Heading hold (<code class="docutils literal notranslate"><span class="pre">STABILIZE</span></code>)<a class="headerlink" href="#heading-hold-stabilize" title="Link to this heading"></a></h3>
 <ol class="arabic">
 <li><p>Graph the yaw rate loop and the heading:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">param</span> <span class="nb">set</span> <span class="n">GCS_PID_MASK</span> <span class="mi">4</span>
@@ -533,10 +468,10 @@ sim_vehicle.py<span class="w"> </span>-v<span class="w"> </span>ArduSub<span cla
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rc</span> <span class="mi">6</span> <span class="mi">1550</span>
 </pre></div>
 </div>
-<p>Now, with heading regulated, the ROV should translate in the y direction withtout changing heading.</p>
+<p>Now, with heading regulated, the ROV should translate in the y direction without changing heading.</p>
 </section>
-<section id="part-2-depth-hold-alt-hold">
-<span id="part-2-depth-hold-alt_hold"></span><h3>Part 2: depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)<a class="headerlink" href="#part-2-depth-hold-alt-hold" title="Link to this heading"></a></h3>
+<section id="depth-hold-alt-hold">
+<span id="depth-hold-alt_hold"></span><h3>Depth hold (<code class="docutils literal notranslate"><span class="pre">ALT_HOLD</span></code>)<a class="headerlink" href="#depth-hold-alt-hold" title="Link to this heading"></a></h3>
 <p>The vehicle starts at 2 m depth, with the seabed at 5 m and the surface above, so keep the steps short.</p>
 <ol class="arabic">
 <li><p>Graph the vertical acceleration loop and the depth:</p>
@@ -569,7 +504,7 @@ sim_vehicle.py<span class="w"> </span>-v<span class="w"> </span>ArduSub<span cla
 <p>The depth target stops where the vehicle is, and the depth-hold loop brings it to rest there.</p>
 </li>
 </ol>
-<p>The two images below show the resulting graphs for both the transient and steady state reponse.  These graphs illustrate that the Ardu SITL is function, that the hydrodynamics are tuned to roughly match what is known about the closed-loop response for yaw and depth.   There are a couple of issues that this raises for future consideration, each has an issue.</p>
+<p>The two images below show the resulting graphs for both the transient and steady state response.  These graphs illustrate that the Ardu SITL is functional, that the hydrodynamics are tuned to roughly match what is known about the closed-loop response for yaw and depth.   There are a couple of issues that this raises for future consideration, each has an issue.</p>
 <ol class="arabic simple">
 <li><p>The units on the ALT graph are obviously not depth below the water surface in meters.   For the ROV, drive-by-wire, situation, the absolute value of depth is not important, it is how the system allows the operator to make relative changes to the setpoint. (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/issues/78">#78</a>)</p></li>
 <li><p>The graph of depth-rate desired and actual is not scaled correctly. (<a class="reference external" href="https://github.com/HonuRobotics/bluerobotics_models/issues/79">#79</a>)</p></li>
@@ -579,11 +514,11 @@ sim_vehicle.py<span class="w"> </span>-v<span class="w"> </span>ArduSub<span cla
 <p>The approach here is worth considering.   Typically we tune controllers to compensate for the dynamics of a robot.  Here, because we know the controller (from Blue Robotics defaults) we tune the simulated dynamics to match the controller.   So for estimating the parameters, the ArduSub controller gains are considered fixed. Blue Robotics publish none for these loops,
 so the reference is ArduSub’s own firmware defaults, written out explicitly
 in the parameter file — see
-<a class="reference internal" href="../design/bluerov2-parameters.html"><span class="std std-doc">Parameters</span></a>.  The reason we can use ArduSub’s defaults, is because those are also Blue Robotics defaults.</p>
+<a class="reference internal" href="../design/bluerov2-parameters.html"><span class="std std-doc">BlueROV2: System identification</span></a>.  The reason we can use ArduSub’s defaults, is because those are also Blue Robotics defaults.</p>
 </section>
 </section>
-<section id="if-a-row-is-wrong">
-<h2>If a row is wrong<a class="headerlink" href="#if-a-row-is-wrong" title="Link to this heading"></a></h2>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <p>Each symptom belongs to a layer, and the point of the table is to send you to the right one rather than to the gains.</p>
 <table class="docutils align-default">
 <thead>
@@ -595,7 +530,7 @@ in the parameter file — see
 <tbody>
 <tr class="row-even"><td><p>No motion at all on an axis</p></td>
 <td><p>the frame, not a fault</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Vectored</span></code> mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see <a class="reference internal" href="../design/bluerov2-parameters.html"><span class="std std-doc">Parameters</span></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vectored</span></code> mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see <a class="reference internal" href="../design/bluerov2-parameters.html"><span class="std std-doc">BlueROV2: System identification</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Response settles, but too slowly</p></td>
 <td><p>damping too high</p></td>
@@ -631,7 +566,7 @@ in the parameter file — see
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="tune-sitl-boat.html" class="btn btn-neutral float-left" title="Tuning of closed-loop response for BlueBoat" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tune-sitl-boat.html" class="btn btn-neutral float-left" title="BlueBoat: Tune ArduRover control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="teleop.html" class="btn btn-neutral float-right" title="Teleoperate with a gamepad" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
