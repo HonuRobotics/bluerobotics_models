@@ -148,6 +148,10 @@ Blue Robotics publish no yaw figure, so the yaw torque comes from the thrusters 
 
 The sway, heave and yaw top speeds are guesses, to be revised as we learn more; the coefficients follow from them directly, so revising a speed means recomputing its row.
 
+### Center of pressure
+
+The drag acts at a point each chassis declares, on the lines of the horizontal thrust. When it acted 2.6 mm off the line of the sway thrust, a sway command turned the vehicle, and nothing rights a turn in yaw. The location and its derivation are in `bluerov2_chassis.urdf.xacro`.
+
 ### Verifying the coarse identification
 
 This differs from the boat. There, because we had estimates on the maximum surge and yaw rate from the Ardu configuration, we could tune with the objective of matching the specified closed-loop response.  Here we do something similar in that we first set open loop from estimated top speeds, and the check is mostly automated: a test commands each axis and reports what the vehicle did, and a person reads the report and spot-checks it in the viewport.
@@ -167,29 +171,29 @@ python3 -m pytest -s test/test_gz_launch.py -k axis
 `colcon test --packages-select bluerov2_gazebo` which the same output to `log/latest_test/bluerov2_gazebo/stdout.log`.
 
 
-The test commands (currently 0.5, or 50% effort) on each of surge, sway, heave and yaw, in both directions, through the teleop mixer's allocation (not through ArduSub's vectored thrust).  The test  passes a case when the motion lies within a fized angle (currently 25 degrees) of the commanded axis and its speed is within a factor of ten of an expected figure. The acceptance criteria are set in [src/bluerobotics_models/bluerov2_gazebo/test/test_gz_launch.py] as parameters of the test. The acceptable values and acceptance ranges come from the vehicle's published performance and engineering judgment.
+The test commands (currently 0.5, or 50% effort) on each of surge, sway, heave and yaw, in both directions, through the teleop mixer's allocation (not through ArduSub's vectored thrust).  The test passes a case when the motion lies within a fixed angle (currently 10 degrees) of the commanded axis and its speed is within a factor of ten of an expected figure. The vehicle must also stay close to level (10 degrees in roll and pitch), hold its heading in surge, sway and heave (5 degrees), and turn about the spot in yaw (0.3 m). The acceptance criteria are set in [src/bluerobotics_models/bluerov2_gazebo/test/test_gz_launch.py] as parameters of the test. The acceptable values and acceptance ranges come from the vehicle's published performance and engineering judgment.
 
-The test ends with one row per case: the expected speed, the limits, the measured speed, their ratio, the angle off the commanded axis, and the velocity in the body frame. Read it for more than pass or fail:
+The test ends with one row per case: the expected speed, the limits, the measured speed, their ratio, the angle off the commanded axis, the largest roll and pitch, the change in heading, the drift in yaw, and the velocity in the body frame. Read it for more than pass or fail:
 
 - **Measured speed.** Under quadratic drag, a 0.5 command should give about 0.71 (√0.5) of the axis's top speed in the coarse identification table above. A measured speed far from that points at the coefficient for that axis, or at the thrust.
 - **Ratio.** Measured over expected, the figure the factor-of-ten limit is applied to.
 - **Off axis.** A few degrees is coupling. An angle near 180° is a reversed thruster or a wrong mixer sign.
+- **Roll, pitch and turn.** Tilt or a change in heading means that thrust and drag act on different lines, or that the thrust misses the center of mass.
 - **Body rate.** The off-axis components say which way the vehicle drifts. A drift with the same sign in both directions of an axis is coupling, not polarity.
 
-Expect to see output similar to this (the numbers will likely be different)
+Expect to see output similar to this for the standard vehicle, followed by a second table for the Heavy (the numbers will likely be different)
 ```
-================================== Axis command results ===================================
-case     expected     speed limits  measured     ratio  off axis (<= 25)  body rate x, y, z       result
--------  -----------  ------------  -----------  -----  ----------------  ----------------------  ------
-surge +  0.750 m/s    0.075 - 7.5   1.059 m/s    1.41   1.2 deg           +1.058, -0.010, +0.020  pass
-surge -  0.750 m/s    0.075 - 7.5   1.058 m/s    1.41   1.3 deg           -1.058, -0.015, +0.018  pass
-sway +   0.500 m/s    0.05 - 5      0.568 m/s    1.14   22.5 deg          -0.217, +0.524, +0.013  pass
-sway -   0.500 m/s    0.05 - 5      0.558 m/s    1.12   19.7 deg          -0.188, -0.525, +0.010  pass
-heave +  0.500 m/s    0.05 - 5      0.472 m/s    0.94   1.4 deg           +0.002, -0.012, +0.472  pass
-heave -  0.500 m/s    0.05 - 5      0.536 m/s    1.07   3.2 deg           +0.030, -0.002, -0.535  pass
-yaw +    3.142 rad/s  0.314 - 31.4  2.221 rad/s  0.71   0.1 deg           -0.002, +0.004, +2.221  pass
-yaw -    3.142 rad/s  0.314 - 31.4  2.221 rad/s  0.71   0.2 deg           +0.004, -0.005, -2.221  pass
-======================= 8 passed, 5 deselected in 103.66s (0:01:43) =======================
+============================= Axis command results =============================
+case     expected     speed limits  measured     ratio  off axis (<= 10)  roll, pitch (<= 10)  turn (<= 5)  yaw drift (<= 0.3)  body rate x, y, z       result
+-------  -----------  ------------  -----------  -----  ----------------  -------------------  -----------  ------------------  ----------------------  ------
+surge +  0.750 m/s    0.075 - 7.5   1.058 m/s    1.41   0.0 deg           0.0, 0.0 deg         0.0 deg      -                   +1.058, -0.000, -0.000  pass
+surge -  0.750 m/s    0.075 - 7.5   1.058 m/s    1.41   0.0 deg           0.0, 0.0 deg         0.0 deg      -                   -1.058, -0.000, -0.000  pass
+sway +   0.500 m/s    0.05 - 5      0.530 m/s    1.06   4.5 deg           0.0, 0.0 deg         0.0 deg      -                   -0.042, +0.529, -0.000  pass
+sway -   0.500 m/s    0.05 - 5      0.529 m/s    1.06   2.1 deg           0.0, 0.0 deg         0.0 deg      -                   -0.019, -0.529, -0.000  pass
+heave +  0.500 m/s    0.05 - 5      0.472 m/s    0.94   1.3 deg           0.0, 3.2 deg         0.0 deg      -                   -0.002, -0.011, +0.472  pass
+heave -  0.500 m/s    0.05 - 5      0.535 m/s    1.07   1.6 deg           0.0, 4.0 deg         0.0 deg      -                   +0.015, -0.005, -0.535  pass
+yaw +    3.142 rad/s  0.314 - 31.4  2.238 rad/s  0.71   0.2 deg           0.5, 0.4 deg         -            0.07 m              -0.006, +0.002, +2.238  pass
+yaw -    3.142 rad/s  0.314 - 31.4  2.238 rad/s  0.71   0.1 deg           0.4, 0.4 deg         -            0.04 m              +0.003, -0.003, -2.238  pass
 ```
 **2. Spot-check in the viewport (manual and with GUI).** The table can be right about numbers and still miss something a person sees at once, such as the vehicle tumbling or rolling. Start the playground with the GUI:
 
@@ -227,4 +231,4 @@ What the modes do *not* close is worth stating in the same table: roll, because 
 
 TBD — anything that could not be resolved from published data: the question, why it matters, and what was assumed in the meantime.
 
-- **Sway drifts off axis in the axis test.** With the coarse coefficients, a sway command drifts backward as well as sideways, about 22–24° off axis, sometimes in only one direction. That rules out polarity; the suspected cause, not yet confirmed, is a small yaw torque from the thruster layout turning the vehicle while it slides, which the open-loop teleop mix does nothing to hold. The direction bound was widened from 20° to 25° to accept it, and the behavior is assessed by hand in the spot check.
+- **What are the top speeds in sway, heave and yaw?** Blue Robotics publishes only the surge speed. The others are estimates, and the damping follows from them directly.
