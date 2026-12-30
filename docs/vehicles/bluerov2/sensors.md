@@ -89,7 +89,7 @@ The sonar parts (`sonoptix_echo_multibeam`, `omniscan_450_sidescan`, `surveyor_m
 Images are stamped in a part's `_acoustic` frame, whose Z axis is the beam's look direction, as `ProjectedSonarImage` expects; the conventions are in the [sonar reference](https://honurobotics.github.io/gz-maritime/lyrical/reference/plugins/sonar.html#frames), and a part's `sonar:` entry sets its parameters ([Add a sonar](https://honurobotics.github.io/gz-maritime/lyrical/how-to/sensors/sonar-add.html)).
 
 `<name>` is the instance name, `bluerov2` for the default instance, or
-whatever the vehicle was spawned as ([Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
+whatever the vehicle was spawned as ([Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides)).
 A part topic follows the part's own name (`camera` above), so a part
 renamed or removed in the config moves or drops its topics
 ([Configuration](configuration.md)). Sensor messages other than the sonars' carry the part's own

@@ -30,7 +30,7 @@ ros2 launch bluerov2_gazebo sim.launch.xml --show-args
 prints every argument with its default and what it does. They are declared in [`sim.launch.xml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerov2_gazebo/launch/sim.launch.xml). The most used:
 
 - `config_file`: the vehicle config, expanded at launch.
-- `name`: the instance name, which is the Gazebo model name and the topic namespace (`/<name>/...`). The worlds here float only the default name; see [Run several instances](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides).
+- `name`: the instance name, which is the Gazebo model name and the topic namespace (`/<name>/...`). The worlds here float only the default name; see [Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#names-and-overrides).
 - `x`, `y`, `z`, `roll`, `pitch`, `yaw`: where the vehicle is spawned.
 - `world`: the world it is spawned into.
 - `gui`: `gui:=false` runs without the Gazebo window.
