@@ -18,7 +18,7 @@
 #     --add-param-file=$AP/default_params/rover.parm \
 #     --add-param-file=<this file>
 #
-# The explicit rover.parm repeats what `-f` already loaded. It is harmless and is kept so the command reads the same on newer ArduPilot, which stops loading frame defaults when `--model` is given.
+# The explicit rover.parm repeats what `-f` already loaded. It is harmless, and is kept because some ArduPilot versions after the pinned one (development versions from 2026-04 to 2026-11) do not load frame defaults when `--model` is given.
 
 # ---- Frame ----------------------------------------------------------------
 FRAME_CLASS      2          # Boat

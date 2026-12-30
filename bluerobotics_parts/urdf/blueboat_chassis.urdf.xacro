@@ -26,9 +26,10 @@
   <!-- The imu frame is where the Navigator flight controller senses attitude.
        Declared as a frame rather than a part because nothing about its mass or
        appearance matters, but simulation and TF have to agree on where it is.
-       The position is a placeholder at the chassis origin: the real offset
-       inside the enclosure has not been measured, and the lever arm only starts
-       to matter once accelerations are compared against the real boat. -->
+       The position is a placeholder at the chassis origin: the offset Blue
+       Robotics configures on the real boat is recorded in issue 86 and not
+       applied yet, and the lever arm only starts to matter once accelerations
+       are compared against the real boat. -->
   <!-- The prop_port / prop_stbd slot poses are taken from the glTF export of the Blender assembly, source_files/blueboat_assembly/blueboat_chassis__ASSEMBLED_NODES.glb (PR #83): the translation and rotation of nodes m200_weedless_prop_ccw.visual and m200_weedless_prop_cw.visual relative to the untransformed chassis node, mapped from glTF axes to these (x = glTF z, y = glTF x, z = glTF y). The 180 degree yaw is the node rotation [0, -1, 0, 0]. Earlier hand set values were -0.52 +-0.301 -0.117, rpy 0 0 0. The yaw points the propeller's own +x aft, so these slots spin the occupant about -1 0 0, keeping the joint axis, and so positive thrust, along +x of base_link (ahead). Whether the M200 export should face aft at all is open with the modeler (PR #83). -->
   <xacro:macro name="blueboat_chassis_info">
     <xacro:property name="part_info" scope="parent" value="${dict(
