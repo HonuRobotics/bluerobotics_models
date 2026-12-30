@@ -19,13 +19,13 @@ Our approach in defining the BlueBoat parameters is as follows:
 
 ## Set via reference 
 
-See {download}`parameter_refs.ods <../../developers/parameter_refs.ods>` for the raw calculations.  This spreadsheet is the raw calculations, provided here as a reference and to transparently show how we derived the first estimates of physical paramters.   Many of those parameters then had to be tuned via testing, i.e., selected in test, so the spreadsheet shows the background, this document describes the process and the final values are in the URDF values.  
+See {download}`parameter_refs.ods <parameter_refs.ods>` for the raw calculations.  This spreadsheet is the raw calculations, provided here as a reference and to transparently show how we derived the first estimates of physical paramters.   Many of those parameters then had to be tuned via testing, i.e., selected in test, so the spreadsheet shows the background, this document describes the process and the final values are in the URDF values.  
 
 | | Source | Value | Destination|
 |---|---|---|---|
-| Mass | [BlueBoat spec sheets](https://bluerobotics.com/store/boat/blueboat/blueboat/) Boat chassis + 2 batteries | see {download}`parameter_refs.ods <../../developers/parameter_refs.ods>`  | blueboat_chassis.urdf.xacro |
-| Inertia tensor | Estimated based on uniform box and L, W, H dimensions BR specs. Consistent with original values. | see {download}`parameter_refs.ods <../../developers/parameter_refs.ods>` |  blueboat_chassis.urdf.xacro |
-| Thrust limits | Deduced from [thruster performance](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/m200-motor/?attribute_cable-variant=BlueBoat+-+0.71+meter+cable+length+%2B+M14+WLP) at 16 V and max forward total thrust value from [blueboat specs](https://bluerobotics.com/store/boat/blueboat/blueboat/) | see {download}`parameter_refs.ods <../../developers/parameter_refs.ods>` | bluerobotics_parts/urdf/m200_weedless_prop_ccw.urdf.xacro and bluerobotics_parts/urdf/m200_weedless_prop_cw.urdf.xacro (known issue that they are repeated)
+| Mass | [BlueBoat spec sheets](https://bluerobotics.com/store/boat/blueboat/blueboat/) Boat chassis + 2 batteries | see {download}`parameter_refs.ods <parameter_refs.ods>`  | blueboat_chassis.urdf.xacro |
+| Inertia tensor | Estimated based on uniform box and L, W, H dimensions BR specs. Consistent with original values. | see {download}`parameter_refs.ods <parameter_refs.ods>` |  blueboat_chassis.urdf.xacro |
+| Thrust limits | Deduced from [thruster performance](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/m200-motor/?attribute_cable-variant=BlueBoat+-+0.71+meter+cable+length+%2B+M14+WLP) at 16 V and max forward total thrust value from [blueboat specs](https://bluerobotics.com/store/boat/blueboat/blueboat/) | see {download}`parameter_refs.ods <parameter_refs.ods>` | bluerobotics_parts/urdf/m200_weedless_prop_ccw.urdf.xacro and bluerobotics_parts/urdf/m200_weedless_prop_cw.urdf.xacro (known issue that they are repeated)
 | Deadband | Approximated from the graph for the [m200](https://bluerobotics.com/store/thrusters/t100-t200-thrusters/m200-motor/?attribute_cable-variant=BlueBoat+-+0.71+meter+cable+length+%2B+M14+WLP) and engineering judgement. Small deadband.  Can be tuned out with PWM settings per vessel. | | bluerobotics_parts/urdf/m200_weedless_prop_ccw.urdf.xacro
 
 
@@ -36,13 +36,13 @@ Derive estimates of the linear and quadratic drag based on published maximum vel
 #### Surge
 
 ##### Estimate
-From blueboat specs, max speed is 3 m/s and the max static thrust is 8.2 kgf.   The Fossen drag implementation has both a linear and quadratic terms.  We neglect the linear term and estimate the quadratic coefficient - see {download}`parameter_refs.ods <../../developers/parameter_refs.ods>` 
+From blueboat specs, max speed is 3 m/s and the max static thrust is 8.2 kgf.   The Fossen drag implementation has both a linear and quadratic terms.  We neglect the linear term and estimate the quadratic coefficient - see {download}`parameter_refs.ods <parameter_refs.ods>` 
 
 ##### Test - Open-loop surge response
 
 Run a test to command full forward thrust and measure the steady state speed.  Compare the the 3 m/s target.
 
-Run the scenario for the open-loop (`MANUAL`) test - [Drive the BlueBoat with ArduRover](../../quickstarts/sitl-blueboat.md)
+Run the scenario for the open-loop (`MANUAL`) test - [Drive the BlueBoat with ArduRover](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/blueboat-ardurover.html)
 
 Verify the speed of the USV two ways (do both, to make sure the simulated model state agrees with the state the autopilot senses):
 
@@ -61,15 +61,15 @@ rc 3 1900
 ```
 
 The results do not meet expectations, we expected 3.0 m/s, but observe a steady-state speed 2.65 m/s.   
-![Surge speed in MAVProxy at full throttle](images/surge_drag_tune_init.png)
+![Surge speed in MAVProxy at full throttle](../vehicles/blueboat/images/surge_drag_tune_init.png)
 
-![World linear velocity of base_link in Gazebo](images/surge_drag_tune_init_gz.png)
+![World linear velocity of base_link in Gazebo](../vehicles/blueboat/images/surge_drag_tune_init_gz.png)
 
 ##### Select in test
 
 The referenced values give us a starting point.  We test and modify manually to get the desired but test the end-to-end behavior.  We reduce the quadratic drag so that there is a margin on necessary control authority to achieve closed loop speed of 3 m/s.
 
-![Surge speed after reducing the quadratic drag](images/surge_drag_sit.png)
+![Surge speed after reducing the quadratic drag](../vehicles/blueboat/images/surge_drag_sit.png)
 
 #### Yaw
 
@@ -96,14 +96,14 @@ rc 1 1900
 ```
 
 
-![Yaw rate in MAVProxy at full steering](images/yaw_drag_tune_init.png)
+![Yaw rate in MAVProxy at full steering](../vehicles/blueboat/images/yaw_drag_tune_init.png)
 
 
 ##### Select in test
 
  As expected the yaw-rate is less than the target, so we iteratively reduce the linear yaw drag term to get an open-loop response with sufficient control authority to achieve the desired closed-loop response.
 
-![Yaw rate in MAVProxy at full steering after SIT](images/yaw_drag_sit.png)
+![Yaw rate in MAVProxy at full steering after SIT](../vehicles/blueboat/images/yaw_drag_sit.png)
 
 ## The autopilot parameter file
 

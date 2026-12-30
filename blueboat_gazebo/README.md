@@ -14,4 +14,4 @@ ros2 launch blueboat_gazebo sim.launch.xml \
 Documentation: <https://honurobotics.github.io/bluerobotics_models/>, see
 [Launch and worlds](https://honurobotics.github.io/bluerobotics_models/lyrical/vehicles/blueboat/running.html),
 [Actuators](https://honurobotics.github.io/bluerobotics_models/lyrical/vehicles/blueboat/actuators.html)
-and [Gazebo composition](https://honurobotics.github.io/bluerobotics_models/lyrical/developers/design/gazebo-composition.html).
+and [Gazebo composition](https://honurobotics.github.io/bluerobotics_models/lyrical/design/gazebo-composition.html).

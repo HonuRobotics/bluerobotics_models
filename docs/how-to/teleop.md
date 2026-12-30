@@ -104,7 +104,7 @@ ros2 launch bluerobotics_teleop teleop.launch.py vehicle:=bluerov2
 ### A named instance, or two
 
 An instance spawned under another name
-([Several vehicles](namespaces.md#a-second-instance-in-the-same-world))
+([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html#a-second-instance-in-the-same-world))
 takes `name:=`. Two boats on one ocean, `boat_a` and `boat_b`, get one
 stack each, on two gamepads:
 

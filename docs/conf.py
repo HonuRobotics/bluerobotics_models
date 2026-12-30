@@ -14,6 +14,7 @@
 
 project = 'BlueRobotics Models'
 copyright = 'Honu Robotics'  # noqa: A001 Sphinx requires this name
+html_show_sphinx = False
 author = 'Honu Robotics'
 
 extensions = ['sphinx_honu']

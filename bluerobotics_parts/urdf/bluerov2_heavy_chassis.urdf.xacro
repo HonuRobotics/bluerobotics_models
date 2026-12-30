@@ -124,7 +124,7 @@
              vendor 3D model volumes in HDPE, R-3318 foam and ABS, and the
              kit's three 200 g ballast weights on the bottom panel. Bare
              hull: the T200 bodies and props are parts on the thruster_body
-             / thruster slots; docs/vehicles/bluerov2/parameters.md, Mass.
+             / thruster slots; docs/design/bluerov2-parameters.md, Mass.
 
              The origin is chosen so the assembled vehicle's center of mass
              is the center of pressure above, on the lines of the horizontal

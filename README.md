@@ -7,11 +7,13 @@ via `ros_gz`.
 
 **Documentation: <https://honurobotics.github.io/bluerobotics_models/>**
 
-The site covers quickstarts, walkthroughs, a reference manual for each vehicle and the design of the parts pipeline.
+The site covers a manual for each vehicle, how-to guides, reference and the design of the parts pipeline.
 
 ## Quick start
 
-Start with the [Quickstarts](https://honurobotics.github.io/bluerobotics_models/lyrical/quickstarts/index.html): they set up the drydock container and a source build, then run the BlueBoat and the BlueROV2, first on their own and then under ArduPilot SITL.
+1. [Set up the workspace](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/setup.html), in the gz-maritime docs: a source build of all the repositories.
+2. Run the [BlueBoat](https://honurobotics.github.io/bluerobotics_models/lyrical/vehicles/blueboat/running.html) or the [BlueROV2](https://honurobotics.github.io/bluerobotics_models/lyrical/vehicles/bluerov2/running.html) on its own.
+3. Run it under ArduPilot SITL: [Autopilots](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/index.html), in the gz-maritime docs.
 
 ## Contributing
 

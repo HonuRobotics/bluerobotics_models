@@ -2,11 +2,11 @@
 
 This walkthrough is to confirm that ArduSub's inner control loops (stabilization layer) drive the simulated BlueROV2 the way the hardware behaves. `STABILIZE` holds heading, `ALT_HOLD` adds depth.
 
-[Dive the BlueROV2 with ArduSub](../quickstarts/sitl-bluerov2.md) checks the ArduSub connections in MANUAL (open-loop) mode.  This should be done prior to this step to verify that the thruster allocation, channels, arming, etc. are working.  
+[Dive the BlueROV2 with ArduSub](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/bluerov2-ardusub.html) checks the ArduSub connections in MANUAL (open-loop) mode.  This should be done prior to this step to verify that the thruster allocation, channels, arming, etc. are working.  
 
 ## Prerequisites
 
-[Dive the BlueROV2 with ArduSub](../quickstarts/sitl-bluerov2.md) passes.
+[Dive the BlueROV2 with ArduSub](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/autopilot/bluerov2-ardusub.html) passes.
 
 ## Mode descriptions
 
@@ -29,7 +29,7 @@ For more detail on the yaw and depth hold controllers (ArduSub builds them from 
 
 
 ## Steps
-All commands are issued within the drydock dev container. Two shells, as in the SITL quickstart.
+Run every command in a shell with the workspace sourced. Two shells, as in the SITL quickstart.
 
 First, the simulation:
 
@@ -104,10 +104,10 @@ Send `rc all 1500` before each part. In both modes the sticks that are not under
    The rate brakes to zero over about 250 ms, ArduSub latches the heading it has at the end of that window, and the heading-hold loop takes over. Judge the hold against the heading at release, not the one you started from.
    
    This image shows the results of a test as described above to assess the transients.  While there is significant overshoot in the yaw-rate, the meaningful behavior of having yaw-hold is unaffected.
-  ![](./images/ardu_yaw_steps.png)
+  ![](images/ardu_yaw_steps.png)
    
   This image shows the yaw hold behavior.  We can see that the yaw position oscillates slowly +/- a few degrees.
-  ![](./images/ardu_yaw_ss.png)
+  ![](images/ardu_yaw_ss.png)
 
 
 Another end-to-end test at this point is to issue a sway command, e.g.,
@@ -164,14 +164,14 @@ The two images below show the resulting graphs for both the transient and steady
 1. The units on the ALT graph are obviously not depth below the water surface in meters.   For the ROV, drive-by-wire, situation, the absolute value of depth is not important, it is how the system allows the operator to make relative changes to the setpoint. ([#78](https://github.com/HonuRobotics/bluerobotics_models/issues/78))
 2. The graph of depth-rate desired and actual is not scaled correctly. ([#79](https://github.com/HonuRobotics/bluerobotics_models/issues/79))
 
-![](./images/ardu_depth_steps.png)
-![](./images/ardu_depth_ss.png)
+![](images/ardu_depth_steps.png)
+![](images/ardu_depth_ss.png)
 
 
 The approach here is worth considering.   Typically we tune controllers to compensate for the dynamics of a robot.  Here, because we know the controller (from Blue Robotics defaults) we tune the simulated dynamics to match the controller.   So for estimating the parameters, the ArduSub controller gains are considered fixed. Blue Robotics publish none for these loops,
 so the reference is ArduSub's own firmware defaults, written out explicitly
 in the parameter file — see
-[Parameters](../vehicles/bluerov2/parameters.md).  The reason we can use ArduSub's defaults, is because those are also Blue Robotics defaults. 
+[Parameters](../design/bluerov2-parameters.md).  The reason we can use ArduSub's defaults, is because those are also Blue Robotics defaults. 
 
 ## If a row is wrong
 
@@ -179,7 +179,7 @@ Each symptom belongs to a layer, and the point of the table is to send you to th
 
 | Symptom | Layer that owns it | Where to look |
 |---|---|---|
-| No motion at all on an axis | the frame, not a fault | `Vectored` mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see [Parameters](../vehicles/bluerov2/parameters.md) |
+| No motion at all on an axis | the frame, not a fault | `Vectored` mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see [Parameters](../design/bluerov2-parameters.md) |
 | Response settles, but too slowly | damping too high | `nRabsR` for yaw, `zWabsW` for heave |
 | Response overshoots and rings | damping too low | the same two coefficients, from the other side |
 | Demand is met but the vehicle is sluggish reaching it | thrust limits | the `drive` endpoints on `t200_prop_cw` / `t200_prop_ccw`. If `PID_TUNING` shows the output pinned, the loop is asking for thrust the model does not have |
