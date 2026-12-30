@@ -1,8 +1,9 @@
 # Sensors
 
 Sensors are parts fitted into slots. The concepts live in
-[Slots and assembly](../../design/slots.md), the vehicle's slots and their
-accepted types in the [configuration page](configuration.md), and new
+[Slots and assembly](../../design/slots.md), the vehicle's slots, and where
+the types each accepts are documented, are on the
+[configuration page](configuration.md), and new
 sensors can be added following the
 [Add a sensor part](../../contributing/add-sensor-part.md) walkthrough. The grippers
 live with the [actuators](actuators.md).

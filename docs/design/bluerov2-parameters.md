@@ -33,13 +33,13 @@ Their published chain for this vehicle is three files, and between them they set
 | `ArduSub/4.7/standard.params` | `FRAME_CONFIG 1`, `ATC_ANG_RLL_P 0.0` |
 | `navigator/Standard BlueROV2.params` | the `%include` lines and auxiliary output assignments |
 
-Our file already carries all of it. **There are no shipped gains for the loops this phase tests** — no yaw rate or angle gains, no depth gains. So "do the shipped gains work unmodified", the question phase 4 asked of the boat, cannot be asked the same way here.
+Our file already carries all of it. **There are no shipped gains for the loops tested here** — no yaw rate or angle gains, no depth gains. So "do the shipped gains work unmodified", the question asked of the BlueBoat, cannot be asked the same way here.
 
 What we do instead: treat ArduSub's compiled firmware defaults as the reference and write them into our file explicitly, so they are visible and cannot be changed by something we did not audit. Each value and the firmware constant it comes from is in the line-by-line table below, and the file repeats the constant in a comment beside every line.
 
 The one that makes this necessary: ArduPilot's own SITL test file, `sub.parm`, is loaded by the `gazebo-bluerov2` frame and retunes the depth loop. It sets `PSC_D_ACC_P 0.2`, `PSC_D_ACC_I 0.4` and `PSC_D_ACC_FF 0.075` where the ArduSub defaults are 0.05, 0.01 and no feedforward, and `PSC_D_JERK 8` where the default is 5. Without writing the defaults out, depth behavior in simulation is set by an ArduPilot autotest value rather than by anything anyone chose for this vehicle.
 
-The audit found the split is clean. `sub.parm` sets no `ATC_` parameter at all, so the yaw loops this phase tests were already running ArduSub's own gains; it is only the depth chain that was being retuned underneath us. It also sets the horizontal position gains `PSC_NE_*`, which do not apply here — with `EK3_SRC1_POSXY 0` there is no horizontal position estimate for them to act on, so our file leaves them alone rather than writing out a loop that cannot run.
+The audit found the split is clean. `sub.parm` sets no `ATC_` parameter at all, so the yaw loops tested here were already running ArduSub's own gains; it is only the depth chain that was being retuned underneath us. It also sets the horizontal position gains `PSC_NE_*`, which do not apply here — with `EK3_SRC1_POSXY 0` there is no horizontal position estimate for them to act on, so our file leaves them alone rather than writing out a loop that cannot run.
 
 ### Line by line
 
@@ -54,7 +54,7 @@ Every parameter in the file, where it came from, and whether it agrees with stoc
 | `ATC_INPUT_TC` | 0.1 | 0.1, `base.params` | 0.10 | Shipped, and already the stock value |
 | `EK3_SRC1_POSXY` | 0 | 0, `base.params` | 3, GPS | Shipped. No horizontal position source underwater |
 | `ATC_ANG_YAW_P` | 6.0 | — | 6.0 | Default written out. The outer heading loop |
-| `ATC_RAT_YAW_P` / `_I` / `_D` | 0.180 / 0.018 / 0.0 | — | same | Default written out. The loop this phase puts under test |
+| `ATC_RAT_YAW_P` / `_I` / `_D` | 0.180 / 0.018 / 0.0 | — | same | Default written out. The loop under test here |
 | `ATC_RAT_YAW_FF` | 0.0 | — | 0.0 | Default written out. No feedforward, which is why the boat's method of inferring the plant from a published FF does not transfer |
 | `ATC_RAT_YAW_IMAX` | 0.222 | — | same | Default written out |
 | `ATC_RAT_YAW_FLTT` / `_FLTD` | 5.0 / 5.0 | — | same | Default written out |

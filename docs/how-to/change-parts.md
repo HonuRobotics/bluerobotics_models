@@ -28,6 +28,8 @@ The Ping fills a slot of the bracket, so with `slot_defaults: false` it needs it
 
 ## Fit the other propellers
 
+These replace the two propeller entries of the shipped config; a slot can be listed only once.
+
 ```yaml
 parts:
   - {slot: prop_port, type: t200_prop_ccw}
@@ -36,7 +38,9 @@ parts:
 
 ## Leave the Ping2 kit off
 
-With `slot_defaults: true`:
+The shipped config has no bracket, only the Ping, placed on its own. Remove that entry to leave the Ping off.
+
+With `slot_defaults: true`, remove it too, and leave the bracket's slot empty:
 
 ```yaml
 parts:

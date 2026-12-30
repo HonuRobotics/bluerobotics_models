@@ -82,13 +82,14 @@
       collision         false fits the part without its contact geometry
                         (default: the slot's, else true)
   * A free placement in parts:
-      type, name, xyz   required; an entry without a type is skipped
+      name, xyz         required
+      type              the part; an entry without a type is skipped
       rpy               default zero
       parent            link to attach to (default: the base)
       joint, axis, collision
                         as in a slot entry, with no slot to default to
   * Either kind of entry, for a part with topics (a propeller, a sensor, a
-    gripper; ignored on any other part):
+    gripper; ignored on any other part, except sonar, which is an error there):
       topic             topic base on both the Gazebo and the ROS side; the
                         part's suffix (/range, /cmd) is appended
       gz_topic, ros_topic
