@@ -1,23 +1,25 @@
 # Design
 
-How the models are built and why, the plan they are being built to, and where the vehicle parameters come from.
+How the models are built and why, where the vehicle parameters come from, and how the autopilots connect.
 
-- [Architecture](architecture.md)
+- [Vehicle model architecture](architecture.md)
 - [Parts](parts.md)
 - [Slots and assembly](slots.md)
 - [Buoyancy: all up round mass and displacement](buoyancy.md)
 - [Gazebo composition](gazebo-composition.md)
 
-Specs:
+System identification:
 
-- [SITL spec](specs/SITL_SPEC.md)
-- [SITL integration for the BlueBoat: a roadmap](specs/SITL_SPEC_CONTEXT.md)
+- [BlueBoat: System identification](blueboat-parameters.md)
+- [BlueROV2: System identification](bluerov2-parameters.md)
 
-Vehicle models:
+Autopilot:
 
-- [BlueBoat parameters](blueboat-parameters.md)
-- [BlueROV2 parameters](bluerov2-parameters.md)
-- [BlueBoat visual asset commission](blueboat-visual-asset-commission.md)
+- [Autopilot integration and control](autopilot-integration.md)
+
+Visual assets:
+
+- [Commissioning materials for visual assets](blueboat-visual-asset-commission.md)
 
 Parked:
 
@@ -32,10 +34,9 @@ parts
 slots
 buoyancy
 gazebo-composition
-specs/SITL_SPEC
-specs/SITL_SPEC_CONTEXT
 blueboat-parameters
 bluerov2-parameters
+autopilot-integration
 blueboat-visual-asset-commission
 binary-install
 ```

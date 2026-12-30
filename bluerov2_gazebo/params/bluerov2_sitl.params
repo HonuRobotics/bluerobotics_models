@@ -32,7 +32,7 @@
 #     --add-param-file=$AP/default_params/sub.parm \
 #     --add-param-file=<this file>
 #
-# The explicit sub.parm repeats what `-f` already loaded. It is harmless and is kept so the command reads the same on newer ArduPilot, which stops loading frame defaults when `--model` is given.
+# The explicit sub.parm repeats what `-f` already loaded. It is harmless, and is kept because some ArduPilot versions after the pinned one (development versions from 2026-04 to 2026-11) do not load frame defaults when `--model` is given.
 #
 # sub-6dof.parm is not loaded by this frame, and should not be added. It sets FRAME_CONFIG 2 for the Heavy, which expects eight thrusters; this vehicle has six.
 
@@ -107,5 +107,5 @@ PSC_D_JERK       5.0        # POSCONTROL_JERK_D_MSSS, m/s/s/s; sub.parm sets 8
 # ---- Navigation sources ---------------------------------------------------
 # No horizontal position source: an ROV underwater has no GNSS, and this
 # vehicle carries no DVL or acoustic positioning. Shipped value, and the
-# reason waypoint navigation is out of scope for the ROV (see the SITL spec).
+# reason waypoint navigation is out of scope for the ROV (see docs/design/autopilot-integration.md).
 EK3_SRC1_POSXY   0

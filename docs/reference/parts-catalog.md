@@ -23,8 +23,8 @@ parts too: an assembly is a chassis plus whatever its slots carry.
 | `ping360` | Ping360 scanning sonar | [link](https://bluerobotics.com/store/sonars/imaging-sonars/ping360-sonar-r1-rp/) | planar scanning sensor |
 | `dvl_a50` | Water Linked DVL A50 | [link](https://bluerobotics.com/store/the-reef/dvl-a50/) | native DVL sensor; needs `gz-sim-dvl-system` in the world |
 | `explorehd_camera` | exploreHD underwater camera | [link](https://bluerobotics.com/store/sensors-cameras/cameras/deepwater-exploration-explorehd-usb-camera/) | camera sensor |
-| `marinesitu_c3` | MarineSitu C3 stereo camera | [link](https://bluerobotics.com/store/the-reef/marinesitu-c3-stereo-camera/) | rgbd sensor; macro pending delivery |
-| `newton_gripper` | Newton gripper | [link](https://bluerobotics.com/store/thrusters/grippers/newton-gripper-asm-r2-rp/) | one DOF claw with a position controller; macro pending delivery |
+| `marinesitu_c3` | MarineSitu C3 stereo camera | [link](https://bluerobotics.com/store/the-reef/marinesitu-c3-stereo-camera/) | rgbd sensor; placeholder geometry |
+| `newton_gripper` | Newton gripper | [link](https://bluerobotics.com/store/thrusters/grippers/newton-gripper-asm-r2-rp/) | one DOF claw with a position controller; placeholder geometry |
 | `sediment_sampler` | Newton sediment sampler attachment | [link](https://bluerobotics.com/store/thrusters/grippers/newton-sediment-sampler-attachment/) | one DOF claw with a position controller |
 | `payload_skid` | BlueROV2 payload skid | [link](https://bluerobotics.com/store/rov/bluerov2-accessories/brov-payload-skid/) | geometry |
 | `roof_rack` | ROV roof rack | [link](https://bluerobotics.com/store/rov/bluerov2-accessories/rov-roof-rack/) | geometry |
@@ -32,8 +32,7 @@ parts too: an assembly is a chassis plus whatever its slots carry.
 | `surveyor_multibeam` | Cerulean Surveyor 240-16 multibeam | [link](https://bluerobotics.com/store/sonars/echosounders/cerulean-surveyor-240-16-multibeam-echosounder/) | gz_sonar profiling sensor at its `beam` frame |
 | `sonoptix_echo_multibeam` | Sonoptix ECHO imaging sonar | [link](https://bluerobotics.com/store/sonars/imaging-sonars/sonoptix-echo/) | gz_sonar imaging sensor |
 
-Parts whose final mesh has not been delivered yet use placeholder geometry; a
-`type` marked pending delivery cannot be fitted until its macro lands.
+Parts whose final mesh has not been delivered yet use placeholder geometry.
 The BlueROV2 sensor parts (`explorehd_camera`, `ping360`, `dvl_a50`, `sonoptix_echo_multibeam`) carry no visual for now: accessory visuals are out of scope, and each sensor works from its part's frame.
 
 ## Slots
@@ -41,80 +40,44 @@ The BlueROV2 sensor parts (`explorehd_camera`, `ping360`, `dvl_a50`, `sonoptix_e
 Each slot is a TF frame named `<instance>_<slot>`; the occupant is named
 after the slot by default.
 
+The types a slot accepts, its default and its pose are declared by the part that carries it, in the part's source, `bluerobotics_parts/urdf/<part>.urdf.xacro`.
+
 ### BlueBoat chassis
 
-| Part | Slot | Accepts | Default | Joint |
-|---|---|---|---|---|
-| `blueboat_chassis` | `prop_port` | `m200_weedless_prop_ccw`, `t200_prop_ccw` | `m200_weedless_prop_ccw` | continuous |
-| | `prop_stbd` | `m200_weedless_prop_cw`, `t200_prop_cw` | `m200_weedless_prop_cw` | continuous |
-| | `flag` | `blueboat_flag` | `blueboat_flag` | fixed |
-| | `mast` | `blueboat_antenna_mast` | none | fixed |
-| | `payload` | `blueboat_payload_bracket` | none | fixed |
-| | `ping_mount` | `blueboat_ping_singlebeam_mount` | `blueboat_ping_singlebeam_mount` | fixed |
-| `blueboat_ping_singlebeam_mount` | `ping` | `ping_singlebeam` | `ping_singlebeam` | fixed |
+[`blueboat_chassis.urdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/blueboat_chassis.urdf.xacro) lists the slots: the two propellers, the flag, the antenna mast, the payload bracket and the Ping2 kit's bracket. The bracket, [`blueboat_ping_singlebeam_mount`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/blueboat_ping_singlebeam_mount.urdf.xacro), carries the Ping in its own `ping` slot.
 
 ### BlueROV2 chassis
 
-| Part | Slot | Accepts | Default | Joint |
-|---|---|---|---|---|
-| `bluerov2_chassis` | `thruster_1` … `thruster_6` | `t200_prop_ccw` or `t200_prop_cw` per position | the matching propeller | continuous |
-| | `thruster_body_1` … `thruster_body_6` | `t200_thruster` | `t200_thruster` | fixed |
-| | `camera` | `explorehd_camera`, `marinesitu_c3` | `explorehd_camera` | fixed |
-| | `sonar` | `ping360` | none | fixed |
-| | `dvl` | `dvl_a50` | none | fixed |
-| | `gripper` | `newton_gripper`, `sediment_sampler` | none | fixed |
-| | `payload` | `payload_skid` | none | fixed |
-| | `rack` | `roof_rack` | none | fixed |
-
-`bluerov2_heavy_chassis` extends the pattern to `thruster_1` …
-`thruster_8` and `thruster_body_1` … `thruster_body_8` and keeps the same
-accessory slots.
+[`bluerov2_chassis.urdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/bluerov2_chassis.urdf.xacro) lists the slots: the propellers (`thruster_1` and up) and their T200 bodies (`thruster_body_1` and up), the camera, the scanning sonar, the DVL, a gripper, the payload skid and the roof rack. [`bluerov2_heavy_chassis.urdf.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/bluerov2_heavy_chassis.urdf.xacro) has eight thruster and body slots, and the same accessory slots.
 
 ## Configuration keys
 
 The vehicle config (`<vehicle>_description/config/<vehicle>.yaml`, or any
 file passed as `config_file:=`) is one YAML document, identical in shape
-for both vehicles:
+for both vehicles. The BlueBoat's, in short:
 
-| Key | Required | Meaning |
-|---|---|---|
-| `topic_namespace` | no (the vehicle name) | prefix of every part topic: `/<name>/<name>/...` |
-| `base` | yes | the root part: `{type, name (default base_link), collision (default true)}` |
-| `slot_defaults` | no (`true`) | `false` leaves every slot without an entry empty, so `parts` lists every fitted part |
-| `parts` | no (`[]`) | slot entries and free placements, see below |
-| `slots` | no | ad hoc slots: `{of (instance, default base_link), name, xyz, rpy (default "0 0 0"), accepts (list, optional), default (type or none), joint, axis}` |
-| `hull_displacement` | BlueBoat | the box pontoons the Gazebo composition places on the `hull_displacement` link: `{length, width, height, x, y, z, segments}` |
-| `buoyancy` | BlueROV2 | `{net_buoyancy (kg), cob_offset, cob_frame (com/base_link), fluid_density, footprint}`, realized as a dedicated displacement link solved from the assembled mass; see [Buoyancy](../design/buoyancy.md) |
-| `extra_bridge_topics` | no | list appended verbatim to the generated ros_gz bridge config (native syntax) |
+```yaml
+topic_namespace: blueboat
+base: {type: blueboat_chassis, name: base_link}
+slot_defaults: false
+parts:
+  - {slot: prop_port, type: m200_weedless_prop_ccw}
+  - {slot: prop_stbd, type: m200_weedless_prop_cw}
+  - {type: ping_singlebeam, name: ping, xyz: "0 -0.259 0", rpy: "0 0 0"}
+```
 
-A **slot entry** in `parts` (has `slot`):
+- `topic_namespace`: the prefix of every part topic, `/<topic_namespace>/<part name>/...`. The launch sets it to the instance's `name`.
+- `base`: the root part, which is the chassis.
+- `slot_defaults`: `false` leaves every slot without an entry empty, so `parts` lists every fitted part.
+- `parts`: the fitted parts. An entry with `slot` is a **slot entry**, which fits a type in a slot (`type: none` leaves it empty). An entry without one is a **free placement**, which puts a part at a pose (`xyz`, `rpy`) on a parent link.
+- `of`, in a slot entry: the instance that carries the slot, when it is not the base. It is not `on`, which YAML reads as `true`.
+- `topic`, in an entry for a part with topics: renames its topics.
 
-| Key | Meaning |
-|---|---|
-| `slot` | slot name on the carrying instance |
-| `of` | instance carrying the slot (default: the base). Not `on`: YAML reads a bare `on` as `true` |
-| `type` | a type the slot accepts, or `none` to leave it empty |
-| `name` | instance name (default: the slot name); must be unique across the vehicle |
-| `xyz`, `rpy` | offset from the slot pose (default zero) |
-| `joint` | joint type for the occupant (default: the slot's, else `continuous` for a propeller, else `fixed`) |
-| `axis` | joint axis override (default: the slot's, else the part's own spin axis) |
-| `collision` | `false` to fit the part without its contact geometry |
-| `topic`, `gz_topic`, `ros_topic`, `bridge` | parts with topics (propellers, sensors): topic base for both sides / one side, under the namespace unless it starts with a slash; native bridge keys merged into the entry |
-
-A **free placement** (no `slot`):
-
-| Key | Meaning |
-|---|---|
-| `type`, `name` | required |
-| `xyz`, `rpy` | pose relative to `parent` (`xyz` required) |
-| `parent` | link to attach to (default: the base) |
-| `joint`, `axis`, `collision`, topic keys | as above |
+Every key, including those for joints, collision, the bridge and ad hoc slots, is documented in the source, in [`assembly.xacro`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_parts/urdf/assembly.xacro). The keys of the displacement blocks, `hull_displacement` on the BlueBoat and `buoyancy` on the BlueROV2, are in [`blueboat.yaml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/blueboat_description/config/blueboat.yaml) and [`bluerov2.yaml`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerov2_description/config/bluerov2.yaml).
 
 Resolution rules, including how defaults fill, are in
 [Slots and assembly](../design/slots.md). Errors name the problem and fail
-the build or launch; a key outside these tables is reported as a typo.
-Avoid the other YAML 1.1 boolean words (`yes`, `no`, `off`, `y`, `n`) as
-bare values too, or quote them.
+the build or launch; an unknown key is reported as a typo.
 
 ## Frames
 
@@ -134,6 +97,3 @@ boat, `buoyancy_displacement` on the ROV). In Gazebo every fixed joint is
 lumped into `base_link`; the names survive as SDF frames, which is how
 sensors are placed. See
 [Gazebo composition](../design/gazebo-composition.md).
-
-Slot poses, accepted types and defaults live in each part's `<part>_info`
-macro (`bluerobotics_parts/urdf/<part>.urdf.xacro`); this page mirrors them.

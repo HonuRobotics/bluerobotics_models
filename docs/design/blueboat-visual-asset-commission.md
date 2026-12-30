@@ -1,4 +1,4 @@
-#  Commissioning materials for visual assets
+# Commissioning materials for visual assets
 
 This document has details, beyond the commission YAML file, to describe the visual 3D asset as described gltf-robotics.
 

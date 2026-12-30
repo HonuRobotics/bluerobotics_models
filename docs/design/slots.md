@@ -80,8 +80,9 @@ The knowledge of where a Ping2 kit bolts on is a property of the BlueBoat
 hull (it has the holes) and of the bracket (it has the ring), not of any
 particular user's config. Putting the slot, its accepted types and its
 default where the knowledge is means every vehicle that uses the part gets it
-right, the shipped config configures nothing, and a user who wants the Ping
-writes nothing, while one who wants it elsewhere writes one line. Batteries
+right. With the slot defaults on, a config can be empty, and a user who wants
+the Ping elsewhere writes one line. The shipped BlueBoat config turns them off
+and lists its parts instead. Batteries
 will follow the same path: the chassis declares the bays with a default
 capacity, a battery is a part like any other, and the composed mass and
 trim follow.

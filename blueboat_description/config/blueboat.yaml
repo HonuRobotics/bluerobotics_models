@@ -4,7 +4,7 @@
 # composed Gazebo model AND the ros_gz bridge config. To try a config without
 # rebuilding, pass config_file:=<your.yaml> to the launches.
 #
-# The BlueBoat is exactly what parts: lists, because slot_defaults is false: a slot with no entry stays empty, including the slots of fitted parts (the Ping2 kit's bracket brings no Ping unless the Ping is listed too). With slot_defaults true, or left out, every unlisted slot fills with its default instead: the chassis fits its two propellers, the flag and the Ping2 integration kit, and the kit's bracket fits the Ping. See bluerobotics_parts/urdf/assembly.xacro for the full rules and the site (vehicles/blueboat/configuration) for the slots and the catalog.
+# The BlueBoat is exactly what parts: lists, because slot_defaults is false: a slot with no entry stays empty, including the slots of fitted parts (the Ping2 kit's bracket brings no Ping unless the Ping is listed too). With slot_defaults true, or left out, every unlisted slot fills with its default instead: the chassis fits its two propellers, the flag and the Ping2 integration kit, and the kit's bracket fits the Ping. See bluerobotics_parts/urdf/assembly.xacro for the full rules and every key, bluerobotics_parts/urdf/blueboat_chassis.urdf.xacro for the slots, and the site (reference/parts-catalog) for the catalog.
 #
 # Topic namespace: sensor topics default to /<topic_namespace>/<name>/...
 topic_namespace: blueboat
@@ -57,6 +57,13 @@ parts:
 # segments so a pitched waterplane is modeled per segment. The boat self
 # settles to a draft of roughly mass / (water_density * 2 * length * width).
 # (docs: design/buoyancy)
+#   length, width, height  each pontoon's box, m
+#   x, z                   where the pontoons are centered, m, in base_link
+#   y                      the port pontoon's center, m; starboard mirrors it
+#   segments               how many boxes each pontoon is split into, along
+#                          its length
+# Every key is required. The same boxes size the hulls for the wind. Without
+# the block the model has no displacement and no windage.
 hull_displacement: {length: 1.05, width: 0.18, height: 0.18, x: 0.027, y: 0.361, z: 0.059, segments: 6}
 
 # extra_bridge_topics: optional top level list, appended VERBATIM to the

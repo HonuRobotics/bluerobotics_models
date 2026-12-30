@@ -64,14 +64,11 @@ tool.
 
 Hold RB to drive. The thrust ceiling starts at 20%, so the vehicle is sluggish until you press D pad up, 10% per click.
 
-| Argument | Default | What |
-|---|---|---|
-| `vehicle` | `bluerov2` | Which mixer to load: `bluerov2`, `bluerov2_heavy` or `blueboat` |
-| `name` | the vehicle's own name | The instance to drive, the name it was spawned under; the stack runs under `/<name>` |
-| `device_id` | `0` | The gamepad `joy_node` opens; a second stack takes a second pad |
+- `vehicle`: which mixer to load, `bluerov2`, `bluerov2_heavy` or `blueboat`.
+- `name`: the instance to drive, the name it was spawned under. Without it, the stack drives the instance the vehicle's own `sim.launch.xml` spawns: `blueboat`, or `bluerov2` for both ROV loadouts.
+- `device_id`: the gamepad to read, for a second stack on a second pad.
 
-Without `name:=`, the stack drives the instance the vehicle's own
-`sim.launch.xml` spawns: `blueboat`, or `bluerov2` for both ROV loadouts.
+`ros2 launch bluerobotics_teleop teleop.launch.py --show-args` prints the arguments with their defaults, as declared in [`teleop.launch.py`](https://github.com/HonuRobotics/bluerobotics_models/blob/lyrical/bluerobotics_teleop/launch/teleop.launch.py).
 
 ### BlueBoat
 
@@ -104,7 +101,7 @@ ros2 launch bluerobotics_teleop teleop.launch.py vehicle:=bluerov2
 ### A named instance, or two
 
 An instance spawned under another name
-([Several vehicles](https://honurobotics.github.io/gz-maritime/lyrical/tutorials/worlds/several-vehicles.html#a-second-instance-in-the-same-world))
+([Multiple vehicles](https://honurobotics.github.io/gz-maritime/lyrical/how-to/several-vehicles.html#a-second-instance-in-the-same-world))
 takes `name:=`. Two boats on one ocean, `boat_a` and `boat_b`, get one
 stack each, on two gamepads:
 

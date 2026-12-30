@@ -298,10 +298,10 @@
        SERVO1..6 to Motor1..6 automatically from FRAME_CONFIG, and our
        thruster_N slots sit where ArduSub's Vectored frame expects Motor N
        (AP_Motors6DOF.cpp, SUB_FRAME_VECTORED).
-       test_model_generation.py, in
-       test_ardupilot_controls_follow_the_thrusters, asserts that
-       correspondence; if a slot moves, it fails there rather than as a
-       vehicle that swims sideways. -->
+       test_ardupilot_controls_follow_the_thrusters, in
+       test_model_generation.py, checks the numbering and the topics, not
+       where the slots sit. A slot that moves shows up when each axis is
+       driven under ArduSub, as a vehicle that swims sideways. -->
   <xacro:macro name="ap_control" params="ptype name parent xyz rpy collision joint axis info">
     <xacro:if value="${'drive' in info and joint != 'fixed'}">
       <xacro:part_entry name="${name}"/>
@@ -538,7 +538,7 @@
         <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
         <lock_step>1</lock_step>
 
-        <!-- base_link is x forward, y left, z up (docs reference/frames), and
+        <!-- base_link is x forward, y left, z up (docs reference/parts-catalog, Frames), and
              ArduPilot wants x forward, y right, z down: roll 180. The world
              transform is the usual Gazebo-ENU to NED. Both are the standard
              values because this model follows the ordinary convention - the
