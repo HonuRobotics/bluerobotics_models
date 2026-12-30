@@ -35,7 +35,7 @@ Each vehicle is assembled from a shared library of parts (hulls, thrusters, prop
     - [BlueROV2](vehicles/bluerov2/index.md)
 - [How-to guides](how-to/index.md): change the fitted parts, tune the vehicles under ArduPilot, teleoperate with a gamepad.
 - [Reference](reference/index.md): the parts catalog and slots.
-- [Design](design/index.md): how the models are built and why, the SITL spec and the vehicle parameter derivations.
+- [Design](design/index.md): how the models are built and why, how the vehicle parameters were identified, and how the autopilots connect.
 - [Contributing](contributing/index.md): the workflow, and how to add a part.
 
 These models target **ROS 2 Lyrical** and **Gazebo Jetty** on Ubuntu 26.04, built from source. Use the version flyout (lower left) to switch documentation between ROS distributions.
