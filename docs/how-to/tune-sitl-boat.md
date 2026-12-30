@@ -1,4 +1,4 @@
-# Tuning of closed-loop response for BlueBoat
+# BlueBoat: Tune ArduRover control
 
 Test the closed-loop response of the simulated BlueBoat, to confirm that ArduRover's inner control loops (stabilization layer) drive it the way the hardware behaves, under Blue Robotics' published gains. 
 
@@ -94,7 +94,7 @@ Results:
 
 ![Yaw closed-loop response, full](images/yaw_acro_tuned.png)
 
-Note: when first developed (see open-loop tuning in [BlueBoat parameters](../design/blueboat-parameters.md)) the closed-loop yaw response held a constant bias - the achieved rate was above the setpoint.  This suggests that the FF term was not a match with the open-loop plant DC gain. 
+Note: when first developed (see open-loop tuning in [BlueBoat: System identification](../design/blueboat-parameters.md)) the closed-loop yaw response held a constant bias - the achieved rate was above the setpoint.  This suggests that the FF term was not a match with the open-loop plant DC gain. 
 
 With `ATC_STR_RAT_I` at 0 there is no integrator to adapt to the mismatch between FF and DC Gain. Writing `G` for the plant's DC gain in rad/s per unit steering output:
 
@@ -115,4 +115,4 @@ and with linear damping the plant gain is `G = k / nR`. Setting `G = 1/FF` gives
 
 ## Summary
 
-This guide demonstrates and verifies the tuning of the various boat and autopilot parameters to achieve the desired closed-loop performance in `ACRO` mode that mimics the closed-loop behavior of the hardware.   Because there are many more model parameters than test cases, we have many "colinear regressors" and an infinite number of parameter sets equally "correct" in terms of closed-loop behavior.  Our approach, discussed more in [Parameters](../design/blueboat-parameters.md), is to leave fixed what we know (a few physical parameters, thruster characteristics and autopilot settings) to modify the unknowns (hydrodynamic parameters) to design the closed-loop response. 
+This guide demonstrates and verifies the tuning of the various boat and autopilot parameters to achieve the desired closed-loop performance in `ACRO` mode that mimics the closed-loop behavior of the hardware.   Because there are many more model parameters than test cases, we have many "colinear regressors" and an infinite number of parameter sets equally "correct" in terms of closed-loop behavior.  Our approach, discussed more in [BlueBoat: System identification](../design/blueboat-parameters.md), is to leave fixed what we know (a few physical parameters, thruster characteristics and autopilot settings) to modify the unknowns (hydrodynamic parameters) to design the closed-loop response. 

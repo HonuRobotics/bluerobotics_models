@@ -1,4 +1,4 @@
-# BlueROV2 Parameters
+# BlueROV2: System identification
 
 Where the BlueROV2's autopilot parameters and vehicle dynamics come from, so a reviewer can confirm we run the manufacturer's configuration where one exists and ArduSub's own where it does not.
 

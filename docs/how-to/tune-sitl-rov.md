@@ -1,4 +1,4 @@
-# Tuning of closed-loop response for BlueROV2
+# BlueROV2: Tune ArduSub control
 
 Test the closed-loop response of the simulated BlueROV2, to confirm that ArduSub's inner control loops (stabilization layer) drive it the way the hardware behaves. `STABILIZE` holds heading, `ALT_HOLD` adds depth.
 
@@ -171,7 +171,7 @@ The two images below show the resulting graphs for both the transient and steady
 The approach here is worth considering.   Typically we tune controllers to compensate for the dynamics of a robot.  Here, because we know the controller (from Blue Robotics defaults) we tune the simulated dynamics to match the controller.   So for estimating the parameters, the ArduSub controller gains are considered fixed. Blue Robotics publish none for these loops,
 so the reference is ArduSub's own firmware defaults, written out explicitly
 in the parameter file — see
-[Parameters](../design/bluerov2-parameters.md).  The reason we can use ArduSub's defaults, is because those are also Blue Robotics defaults. 
+[BlueROV2: System identification](../design/bluerov2-parameters.md).  The reason we can use ArduSub's defaults, is because those are also Blue Robotics defaults. 
 
 ## Troubleshooting
 
@@ -179,7 +179,7 @@ Each symptom belongs to a layer, and the point of the table is to send you to th
 
 | Symptom | Layer that owns it | Where to look |
 |---|---|---|
-| No motion at all on an axis | the frame, not a fault | `Vectored` mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see [Parameters](../design/bluerov2-parameters.md) |
+| No motion at all on an axis | the frame, not a fault | `Vectored` mixes no pitch, and roll has no angle gain. Confirm the axis is one the vehicle closes before treating it as broken — see [BlueROV2: System identification](../design/bluerov2-parameters.md) |
 | Response settles, but too slowly | damping too high | `nRabsR` for yaw, `zWabsW` for heave |
 | Response overshoots and rings | damping too low | the same two coefficients, from the other side |
 | Demand is met but the vehicle is sluggish reaching it | thrust limits | the `drive` endpoints on `t200_prop_cw` / `t200_prop_ccw`. If `PID_TUNING` shows the output pinned, the loop is asking for thrust the model does not have |

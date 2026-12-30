@@ -1,4 +1,4 @@
-# BlueBoat Parameters
+# BlueBoat: System identification
 
 This documents the sources and methods used to define the default BlueBoat vehicle dynamic and autopilot parameters.  
 
