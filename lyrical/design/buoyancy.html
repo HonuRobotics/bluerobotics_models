@@ -446,11 +446,12 @@ edit.</p>
 <section id="constraints">
 <h2>Constraints<a class="headerlink" href="#constraints" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>URDF cannot express <code class="docutils literal notranslate"><span class="pre">&lt;fluid_added_mass&gt;</span></code>; added mass stays out of the
-description. The hydrodynamics plugin’s coefficients (<code class="docutils literal notranslate"><span class="pre">&lt;xDotU&gt;</span></code> and the
-rest) are where it would go, kept well below the rigid mass, since the
-plugin applies it as acceleration feedback; <code class="docutils literal notranslate"><span class="pre">&lt;fluid_added_mass&gt;</span></code> is no
-alternative, as only DART implements it.</p></li>
+<li><p>URDF cannot express <code class="docutils literal notranslate"><span class="pre">&lt;fluid_added_mass&gt;</span></code>, so added mass stays out of the
+description, and both vehicles leave it out for now. It would go in the
+<code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code> of the displacement link, with that link named in the
+Hydrodynamics plugin’s <code class="docutils literal notranslate"><span class="pre">&lt;link_name&gt;</span></code>. The plugin’s own coefficients
+(<code class="docutils literal notranslate"><span class="pre">&lt;xDotU&gt;</span></code> and the rest) are unstable near the rigid mass
+(<a class="reference external" href="https://honurobotics.github.io/gz-maritime/lyrical/explanation/hydrodynamics.html#added-mass">Added mass</a>).</p></li>
 <li><p>Graded buoyancy accepts only box and sphere collisions; both vehicles
 therefore realize displacement as boxes on a dedicated enabled link,
 separate from the parts’ contact geometry. Displacement has to be
