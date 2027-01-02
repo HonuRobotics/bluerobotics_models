@@ -80,11 +80,12 @@ edit.
 
 ## Constraints
 
-- URDF cannot express `<fluid_added_mass>`; added mass stays out of the
-  description. The hydrodynamics plugin's coefficients (`<xDotU>` and the
-  rest) are where it would go, kept well below the rigid mass, since the
-  plugin applies it as acceleration feedback; `<fluid_added_mass>` is no
-  alternative, as only DART implements it.
+- URDF cannot express `<fluid_added_mass>`, so added mass stays out of the
+  description, and both vehicles leave it out for now. It would go in the
+  `<inertial>` of the displacement link, with that link named in the
+  Hydrodynamics plugin's `<link_name>`. The plugin's own coefficients
+  (`<xDotU>` and the rest) are unstable near the rigid mass
+  ([Added mass](https://honurobotics.github.io/gz-maritime/lyrical/explanation/hydrodynamics.html#added-mass)).
 - Graded buoyancy accepts only box and sphere collisions; both vehicles
   therefore realize displacement as boxes on a dedicated enabled link,
   separate from the parts' contact geometry. Displacement has to be

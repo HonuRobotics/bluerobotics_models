@@ -73,7 +73,7 @@
 
        The ROV spec declares bollard pull force values.  These values not consistent
        with the bench thrust values of the individual thrusters.
-       So we introduce a derived factor to correct for this as a 
+       So we introduce a derived factor to correct for this as a
        multiplier on the bench thrust. The Heavy
        has no published bollard figures and takes the same factor as an
        assumption. Derivation: docs/design/bluerov2-parameters.md. -->
@@ -466,9 +466,10 @@
          Added mass (xDotU etc., e.g. von Benzon 2022) is intentionally left at
          zero: the plugin applies it as explicit acceleration feedback, which
          diverges when added mass exceeds rigid mass (heave: 18.68 vs 11.5 kg).
-         If it is ever wanted, it goes in these coefficients, kept well below
-         the rigid mass, not in SDF <fluid_added_mass>: only DART implements
-         that, so it would tie the ROV to one physics engine. No
+         If it is ever wanted, it goes in <fluid_added_mass> in the inertial
+         of buoyancy_displacement, since base_link comes from the URDF, and
+         <link_name> below then names that link. Only DART implements it,
+         and the worlds here run DART. No
          <water_density>: the plugin never reads it, the coefficients carry
          their units. -->
     <plugin filename="gz-maritime-hydrodynamics-system"
