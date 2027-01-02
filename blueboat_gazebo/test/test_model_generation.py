@@ -322,6 +322,45 @@ def test_one_windage_box_per_hull_on_its_own_link():
         assert not [e for e in enabled if 'windage' in e], f'{world.name} floats the windage link'
 
 
+def test_the_boat_leaves_a_wake_from_its_pontoons():
+    """
+    gz-maritime's wake plugin, one hull per pontoon at the waterline.
+
+    As long and as wide as the hull_displacement boxes, at their x and either
+    y, with no draft: the hulls' hollows hold the boat's weight. A config
+    without hull_displacement has no pontoons and leaves no wake.
+    """
+    root, _ = xacro(MODEL_XACRO, DEFAULT_CONFIG)
+    wakes = plugins(root, 'gz-maritime-wake-system')
+    assert len(wakes) == 1
+    assert wakes[0].get('name') == 'gz::sim::maritime::Wake'
+    hulls = wakes[0].findall('hull')
+    assert len(hulls) == 2
+    ys = []
+    for h in hulls:
+        x, y, z, *_ = (float(v) for v in h.find('pose').text.split())
+        assert (x, z) == pytest.approx((HULL['x'], 0.0))
+        ys.append(y)
+        assert float(h.find('length').text) == pytest.approx(HULL['length'])
+        assert float(h.find('beam').text) == pytest.approx(HULL['width'])
+        assert h.find('draft') is None, 'a draft overrides the weight'
+    assert sorted(ys) == pytest.approx([-HULL['y'], HULL['y']])
+
+    cfg = yaml.safe_load(DEFAULT_CONFIG)
+    del cfg['hull_displacement']
+    bare, _ = xacro(MODEL_XACRO, yaml.safe_dump(cfg))
+    assert not plugins(bare, 'gz-maritime-wake-system')
+
+
+def test_the_waves_world_feels_the_wakes():
+    """The waves world runs the wake system with the wave buoyancy."""
+    world = ET.parse(GZ_SHARE / 'worlds' / 'blueboat_waves.sdf').getroot()
+    loaded = {(p.get('filename'), p.get('name')) for p in world.iter('plugin')}
+    assert ('gz-maritime-wake-system', 'gz::sim::maritime::WakeWaves') in loaded
+    assert ('gz-maritime-wave-buoyancy-system',
+            'gz::sim::maritime::WaveBuoyancy') in loaded
+
+
 def test_pontoons_tile_and_float_the_boat():
     """Segmented pontoons mirror across y, tile, and give positive reserve buoyancy."""
     root, _ = xacro(MODEL_XACRO, DEFAULT_CONFIG)

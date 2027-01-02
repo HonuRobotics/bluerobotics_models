@@ -289,6 +289,29 @@
     </joint>
   </xacro:macro>
 
+  <!-- ===================== Wake =====================
+       gz-maritime's wake plugin (gz_wake): the boat leaves a wake on the
+       water, drawn by the water surface and, in a world that floats boats
+       on the waves and runs the wake system, felt by other boats. One hull
+       per pontoon, at the waterline (base_link's origin), as long and as
+       wide as the hull_displacement boxes. No draft: the hulls' hollows
+       hold the boat's weight, its mass, which sets how high the wake is. -->
+  <xacro:macro name="wake" params="hull">
+    <plugin filename="gz-maritime-wake-system"
+            name="gz::sim::maritime::Wake">
+      <hull>
+        <pose>${hull['x']} ${hull['y']} 0 0 0 0</pose>
+        <length>${hull['length']}</length>
+        <beam>${hull['width']}</beam>
+      </hull>
+      <hull>
+        <pose>${hull['x']} ${-hull['y']} 0 0 0 0</pose>
+        <length>${hull['length']}</length>
+        <beam>${hull['width']}</beam>
+      </hull>
+    </plugin>
+  </xacro:macro>
+
   <!-- Named after the instance (the config's topic_namespace, or the name option):
        the model name, the topic namespace and, in the launch, the ROS
        namespace are one name. A spawn may still rename it. -->
@@ -300,6 +323,7 @@
     <xacro:if value="${'hull_displacement' in cfg}">
       <xacro:hull_displacement hull="${cfg['hull_displacement']}"/>
       <xacro:windage hull="${cfg['hull_displacement']}"/>
+      <xacro:wake hull="${cfg['hull_displacement']}"/>
     </xacro:if>
 
     <!-- Hydrodynamic drag/damping coefficient (derivative terms) 

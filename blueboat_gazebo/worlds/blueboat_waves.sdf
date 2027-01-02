@@ -109,6 +109,12 @@
       <water_level>0</water_level>
     </plugin>
 
+    <!-- The boats' wakes on the server (gz-maritime's gz_wake), which the
+         wave buoyancy adds to the waves: a boat rocks in another's wake,
+         never in its own. -->
+    <plugin filename="gz-maritime-wake-system"
+            name="gz::sim::maritime::WakeWaves"/>
+
     <!-- gz-maritime's ocean current (gz_ocean_current), slack here, as in
          blueboat_water.sdf; the vehicle damps against it plus the waves. -->
     <plugin filename="gz-maritime-ocean-current-system"
